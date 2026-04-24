@@ -46,9 +46,8 @@ public class BossSelectUI : MonoBehaviour
         {
             GameManager.Instance.selectedBoss = bossName;
 
-            // Ensure combat style is set before entering the fight
-            if (string.IsNullOrEmpty(GameManager.Instance.selectedCombatStyle))
-                GameManager.Instance.SetDefaultCombatStyle();
+            // Ensure playable character + style (or legacy combat style) is set before entering the fight
+            GameManager.Instance.EnsureDefaultPlayerSelection();
 
             // Save the boss fight scene to the current save slot so Continue works later
             GameManager.Instance.SaveCurrentScene(sceneName);

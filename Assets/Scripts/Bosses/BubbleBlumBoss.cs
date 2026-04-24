@@ -5,7 +5,7 @@ using UnityEngine;
 /// Bubble Blum Boss - AI controller for the Bubble Blum boss fight.
 /// Updated to use the new CharacterAnimator system with Light/Heavy attacks.
 /// </summary>
-public class BubbleBlumBoss : MonoBehaviour
+public class BubbleBlumBoss : BaseBossDamageable
 {
     [Header("References")]
     public Transform groundCheck;               // small transform at boss feet
@@ -957,7 +957,7 @@ public class BubbleBlumBoss : MonoBehaviour
         TakeDamage(amount, default, 0f);
     }
 
-    public void TakeDamage(int amount, Vector2 hitFromPosition, float knockbackForceOverride)
+    public override void TakeDamage(int amount, Vector2 hitFromPosition, float knockbackForceOverride)
     {
         Debug.Log($"[BubbleBlumBoss] TakeDamage called. amount={amount}, hitFrom={hitFromPosition}, knockbackOverride={knockbackForceOverride}");
         if (currentHealth <= 0) return;
@@ -966,8 +966,6 @@ public class BubbleBlumBoss : MonoBehaviour
         {
             cancelBigBubbleToSlam = true;
         }
-        if (CoreManager.Instance != null)
-            CoreManager.Instance.AddCorePoint();
         currentHealth -= amount;
         Debug.Log("Boss takes " + amount + " damage. HP left: " + currentHealth);
 

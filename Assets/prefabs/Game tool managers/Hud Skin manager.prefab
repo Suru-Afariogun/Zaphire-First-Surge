@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2458169921244505088
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8817306041170298563}
+  - component: {fileID: 1220167845288258057}
+  m_Layer: 0
+  m_Name: Hud Skin manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8817306041170298563
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2458169921244505088}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 400.67407, y: 154.45792, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1220167845288258057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2458169921244505088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f530189f1a993a4da3ebfb5021feda3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterHUDSkinManager
+  fallbackPlayableCharacterId: Zaphire
+  characterUISkins:
+  - playableCharacterId: Zaphire
+    uiSkinKind: 0
+    lifeBarSprites:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    coreChargedSprite: {fileID: 0}
+    coreDischargedSprite: {fileID: 0}
+    powerBarSprites: []
+  - playableCharacterId: Bubble Blum
+    uiSkinKind: 1
+    lifeBarSprites:
+    - {fileID: -1616954009197085599, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: 1435886985174277723, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: -5725841463947015315, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: -5471561111960017343, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: 372008653924691083, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: 6595374479647082024, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: -9144219689092762564, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: 9038386539538589834, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: -8359205676076057359, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: 1667351350523410187, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    coreChargedSprite: {fileID: 285950627038267605, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    coreDischargedSprite: {fileID: 4555377525403025985, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    powerBarSprites:
+    - {fileID: -7000060972463030825, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: -3185353120257832516, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: 7322763611142754705, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: 1067246722637131148, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: -8030249662961132173, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}
+    - {fileID: 7596247710796150521, guid: 92ed8a0491c9e194d90e5e98b15a4469, type: 3}

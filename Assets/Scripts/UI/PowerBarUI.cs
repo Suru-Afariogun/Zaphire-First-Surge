@@ -15,6 +15,8 @@ public class PowerBarUI : MonoBehaviour
     public Image powerBarImage;
 
     private int lastPowerLevel = -1;
+    private string _lastCharacterId = "";
+    private Sprite[] _activePowerBarSprites;
 
     private void Start()
     {
@@ -24,11 +26,13 @@ public class PowerBarUI : MonoBehaviour
             Debug.LogError("PowerBarUI: No Image component found!");
         if (powerBarSprites.Length != 6)
             Debug.LogWarning($"PowerBarUI: Expected 6 sprites (0-5 power level), found {powerBarSprites.Length}.");
+        _activePowerBarSprites = powerBarSprites;
         Refresh();
     }
 
     private void Update()
     {
+        RefreshCharacterSkin();
         Refresh();
     }
 
@@ -40,9 +44,26 @@ public class PowerBarUI : MonoBehaviour
         lastPowerLevel = level;
 
         int index = Mathf.Clamp(level, 0, 5);
-        if (index < powerBarSprites.Length && powerBarSprites[index] != null)
-            powerBarImage.sprite = powerBarSprites[index];
+        if (_activePowerBarSprites != null && index < _activePowerBarSprites.Length && _activePowerBarSprites[index] != null)
+            powerBarImage.sprite = _activePowerBarSprites[index];
         else
             Debug.LogWarning($"PowerBarUI: No sprite for power level {level} (index {index}).");
+    }
+
+    void RefreshCharacterSkin()
+    {
+        if (CharacterHUDSkinManager.Instance == null) return;
+        string id = CharacterHUDSkinManager.Instance.GetResolvedPlayableCharacterId() ?? "";
+        if (id == _lastCharacterId) return;
+        _lastCharacterId = id;
+
+        _activePowerBarSprites = powerBarSprites;
+        if (CharacterHUDSkinManager.Instance.TryGetCharacterUISkinDefinition(id, out CharacterUISkinDefinition skin))
+        {
+            if (skin.powerBarSprites != null && skin.powerBarSprites.Length > 0)
+                _activePowerBarSprites = skin.powerBarSprites;
+        }
+
+        lastPowerLevel = -1;
     }
 }

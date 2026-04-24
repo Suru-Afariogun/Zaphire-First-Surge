@@ -3,6 +3,23 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// One playable character entry. <see cref="GameManager.selectedPlayableCharacterId"/> picks the character;
+/// <see cref="GameManager.selectedCombatStyle"/> picks among <see cref="styleVariantPrefabs"/> when that array is non-empty (same naming as today).
+/// </summary>
+[System.Serializable]
+public class PlayableCharacterDefinition
+{
+    [Tooltip("Stable id for selection (e.g. \"Zaphire\"). If empty, the name of playerPrefab is used.")]
+    public string characterId;
+
+    [Tooltip("Spawn this prefab when the character has no style variants, or as a fallback.")]
+    public GameObject playerPrefab;
+
+    [Tooltip("Combat-style variants for this character only (weapon loadouts, etc.). When empty, playerPrefab is always spawned.")]
+    public GameObject[] styleVariantPrefabs;
+}
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -13,8 +30,24 @@ public class GameManager : MonoBehaviour
     [Header("Selection Info")]
     public string selectedSaveFile;
     public string selectedBoss;
+
+    [Header("Playable characters")]
+    [Tooltip("When non-empty, the player spawn uses this roster. Bubble Blum belongs here, not under legacy global combat styles.")]
+    public PlayableCharacterDefinition[] playableCharacters;
+
+    [Tooltip("Must match PlayableCharacterDefinition.characterId, or the playerPrefab name if characterId is empty.")]
+    public string selectedPlayableCharacterId;
+
+    [Header("Combat styles (per character or legacy)")]
+    [Tooltip("When using playableCharacters: name of the style variant prefab to spawn (from the current character's styleVariantPrefabs). When legacy mode: name in CombatStylePrefabs.")]
     public string selectedCombatStyle;
-    public GameObject[] CombatStylePrefabs; // assign in Inspector
+
+    [Tooltip("Legacy: flat list of style prefabs used when playableCharacters is empty. Prefer playableCharacters + per-character styleVariantPrefabs for new work.")]
+    public GameObject[] CombatStylePrefabs;
+
+    [Header("Testing (temporary)")]
+    [Tooltip("Appended to CombatStylePrefabs when the GameManager awakens so combat-style cycling includes extra builds (e.g. Playable Bubble Blum). Remove when you have a character-select flow.")]
+    public GameObject[] additionalCombatStylesForTesting;
 
     [Header("Global UI Prefabs")]
     [Tooltip("Game Over popup prefab (the panel only — no Canvas). Spawned as a child of the scene's Game Over Canvas.")]
@@ -47,6 +80,44 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    /// <summary>
+    /// Legacy helper kept for backward compatibility.
+    /// Temporary test-style merging is currently disabled so roster-based playable characters are the source of truth.
+    /// </summary>
+    void MergeAdditionalCombatStylesForTesting()
+    {
+        if (additionalCombatStylesForTesting == null || additionalCombatStylesForTesting.Length == 0)
+            return;
+
+        var list = new List<GameObject>();
+        if (CombatStylePrefabs != null)
+        {
+            foreach (GameObject p in CombatStylePrefabs)
+            {
+                if (p != null)
+                    list.Add(p);
+            }
+        }
+
+        foreach (GameObject add in additionalCombatStylesForTesting)
+        {
+            if (add == null) continue;
+            bool dup = false;
+            foreach (GameObject x in list)
+            {
+                if (x != null && x.name == add.name)
+                {
+                    dup = true;
+                    break;
+                }
+            }
+            if (!dup)
+                list.Add(add);
+        }
+
+        CombatStylePrefabs = list.ToArray();
     }
 
     private void OnEnable()
@@ -133,31 +204,159 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets the default combat style prefab (first one in the array) if none is selected
+    /// True when <see cref="playableCharacters"/> is configured (first entry non-null).
+    /// </summary>
+    public bool UsesPlayableCharacterRoster()
+    {
+        return playableCharacters != null && playableCharacters.Length > 0 && playableCharacters[0] != null;
+    }
+
+    /// <summary>Effective character id for a definition (characterId, else playerPrefab.name).</summary>
+    public static string GetEffectiveCharacterId(PlayableCharacterDefinition def)
+    {
+        if (def == null) return "";
+        if (!string.IsNullOrWhiteSpace(def.characterId))
+            return def.characterId.Trim();
+        return def.playerPrefab != null ? def.playerPrefab.name : "";
+    }
+
+    /// <summary>
+    /// Sets default character + style when nothing is selected. Call when starting a session or as a fallback.
     /// </summary>
     public void SetDefaultCombatStyle()
     {
-        if (CombatStylePrefabs != null && CombatStylePrefabs.Length > 0)
+        if (UsesPlayableCharacterRoster())
+        {
+            PlayableCharacterDefinition first = playableCharacters[0];
+            selectedPlayableCharacterId = GetEffectiveCharacterId(first);
+
+            if (first.styleVariantPrefabs != null && first.styleVariantPrefabs.Length > 0)
+            {
+                GameObject p0 = FirstNonNullInArray(first.styleVariantPrefabs);
+                if (p0 != null)
+                {
+                    selectedCombatStyle = p0.name;
+                    Debug.Log("Default playable character set to: " + selectedPlayableCharacterId + ", style: " + selectedCombatStyle);
+                    return;
+                }
+            }
+
+            if (first.playerPrefab != null)
+            {
+                selectedCombatStyle = first.playerPrefab.name;
+                Debug.Log("Default playable character set to: " + selectedPlayableCharacterId + " (no style variants).");
+                return;
+            }
+
+            Debug.LogWarning("Playable characters roster: first entry has no playerPrefab or style variants.");
+            return;
+        }
+
+        if (CombatStylePrefabs != null && CombatStylePrefabs.Length > 0 && CombatStylePrefabs[0] != null)
         {
             selectedCombatStyle = CombatStylePrefabs[0].name;
-            Debug.Log("Default combat style set to: " + selectedCombatStyle);
+            Debug.Log("Default combat style set to (legacy): " + selectedCombatStyle);
         }
         else
         {
-            Debug.LogWarning("No combat style prefabs assigned in GameManager!");
+            Debug.LogWarning("No playable characters or legacy CombatStylePrefabs assigned in GameManager!");
         }
     }
 
-    public GameObject GetSelectedCombatStylePrefab()
+    /// <summary>
+    /// Ensures character + style strings are valid before gameplay (e.g. boss fight load).
+    /// </summary>
+    public void EnsureDefaultPlayerSelection()
     {
-        // If no combat style is selected, use the default (first prefab)
-        if (string.IsNullOrEmpty(selectedCombatStyle))
+        if (UsesPlayableCharacterRoster())
         {
-            SetDefaultCombatStyle();
+            if (string.IsNullOrEmpty(selectedPlayableCharacterId))
+                SetDefaultCombatStyle();
+
+            PlayableCharacterDefinition def = GetSelectedPlayableCharacterDefinition();
+            if (def == null)
+            {
+                SetDefaultCombatStyle();
+                return;
+            }
+
+            if (def.styleVariantPrefabs != null && def.styleVariantPrefabs.Length > 0)
+            {
+                if (string.IsNullOrEmpty(selectedCombatStyle) || IndexOfStyleInCharacter(def, selectedCombatStyle) < 0)
+                {
+                    GameObject p = FirstNonNullInArray(def.styleVariantPrefabs);
+                    if (p != null)
+                        selectedCombatStyle = p.name;
+                }
+            }
+            else if (def.playerPrefab != null)
+            {
+                selectedCombatStyle = def.playerPrefab.name;
+            }
+
+            return;
         }
 
-        // Try to find the selected combat style prefab
-        if (!string.IsNullOrEmpty(selectedCombatStyle))
+        if (string.IsNullOrEmpty(selectedCombatStyle))
+            SetDefaultCombatStyle();
+    }
+
+    /// <summary>
+    /// Prefab to spawn for the player. Uses the playable character roster when configured; otherwise legacy <see cref="CombatStylePrefabs"/>.
+    /// </summary>
+    public GameObject GetSelectedPlayerPrefab()
+    {
+        if (UsesPlayableCharacterRoster())
+        {
+            if (string.IsNullOrEmpty(selectedPlayableCharacterId))
+                SetDefaultCombatStyle();
+
+            PlayableCharacterDefinition def = GetSelectedPlayableCharacterDefinition();
+            if (def == null)
+            {
+                Debug.LogError("[GameManager] playableCharacters is invalid.");
+                return null;
+            }
+
+            if (string.IsNullOrEmpty(selectedCombatStyle))
+                EnsureDefaultPlayerSelection();
+
+            if (def.styleVariantPrefabs != null && def.styleVariantPrefabs.Length > 0)
+            {
+                int idx = IndexOfStyleInCharacter(def, selectedCombatStyle);
+                if (idx >= 0 && def.styleVariantPrefabs[idx] != null)
+                    return def.styleVariantPrefabs[idx];
+
+                GameObject fallback = FirstNonNullInArray(def.styleVariantPrefabs);
+                if (fallback != null)
+                {
+                    Debug.LogWarning("[GameManager] Style \"" + selectedCombatStyle + "\" not found for character \"" + selectedPlayableCharacterId + "\". Using first variant.");
+                    return fallback;
+                }
+            }
+
+            if (def.playerPrefab != null)
+                return def.playerPrefab;
+
+            Debug.LogError("[GameManager] Playable character \"" + selectedPlayableCharacterId + "\" has no playerPrefab.");
+            return null;
+        }
+
+        return GetSelectedCombatStylePrefab_Legacy();
+    }
+
+    /// <summary>Same as <see cref="GetSelectedPlayerPrefab"/>; kept for older call sites.</summary>
+    public GameObject GetSelectedCombatStylePrefab()
+    {
+        return GetSelectedPlayerPrefab();
+    }
+
+    GameObject GetSelectedCombatStylePrefab_Legacy()
+    {
+        if (string.IsNullOrEmpty(selectedCombatStyle))
+            SetDefaultCombatStyle();
+
+        if (!string.IsNullOrEmpty(selectedCombatStyle) && CombatStylePrefabs != null)
         {
             foreach (GameObject prefab in CombatStylePrefabs)
             {
@@ -167,15 +366,70 @@ public class GameManager : MonoBehaviour
             Debug.LogWarning("No matching prefab found for: " + selectedCombatStyle);
         }
 
-        // Fallback: return the first prefab if available
         if (CombatStylePrefabs != null && CombatStylePrefabs.Length > 0 && CombatStylePrefabs[0] != null)
         {
-            Debug.LogWarning("Using default prefab as fallback");
+            Debug.LogWarning("Using default prefab as fallback (legacy CombatStylePrefabs).");
             return CombatStylePrefabs[0];
         }
 
-        Debug.LogError("No combat style prefabs available!");
+        Debug.LogError("No combat style prefabs available (legacy).");
         return null;
+    }
+
+    PlayableCharacterDefinition GetSelectedPlayableCharacterDefinition()
+    {
+        if (!UsesPlayableCharacterRoster())
+            return null;
+
+        for (int i = 0; i < playableCharacters.Length; i++)
+        {
+            PlayableCharacterDefinition def = playableCharacters[i];
+            if (def == null) continue;
+            if (string.Equals(GetEffectiveCharacterId(def), selectedPlayableCharacterId, System.StringComparison.OrdinalIgnoreCase))
+                return def;
+        }
+
+        return playableCharacters[0];
+    }
+
+    static GameObject FirstNonNullInArray(GameObject[] arr)
+    {
+        if (arr == null) return null;
+        for (int i = 0; i < arr.Length; i++)
+        {
+            if (arr[i] != null)
+                return arr[i];
+        }
+        return null;
+    }
+
+    static int IndexOfStyleInCharacter(PlayableCharacterDefinition def, string stylePrefabName)
+    {
+        if (def?.styleVariantPrefabs == null || string.IsNullOrEmpty(stylePrefabName))
+            return -1;
+        for (int i = 0; i < def.styleVariantPrefabs.Length; i++)
+        {
+            GameObject p = def.styleVariantPrefabs[i];
+            if (p != null && p.name == stylePrefabName)
+                return i;
+        }
+        return -1;
+    }
+
+    int GetCurrentPlayableCharacterIndex()
+    {
+        if (!UsesPlayableCharacterRoster())
+            return 0;
+        if (string.IsNullOrEmpty(selectedPlayableCharacterId))
+            SetDefaultCombatStyle();
+        for (int i = 0; i < playableCharacters.Length; i++)
+        {
+            PlayableCharacterDefinition def = playableCharacters[i];
+            if (def == null) continue;
+            if (string.Equals(GetEffectiveCharacterId(def), selectedPlayableCharacterId, System.StringComparison.OrdinalIgnoreCase))
+                return i;
+        }
+        return 0;
     }
 
     /// <summary>
@@ -319,23 +573,26 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void CycleToNextCombatStyle()
     {
+        if (UsesPlayableCharacterRoster())
+        {
+            CyclePlayableCharacterOrStyle(+1);
+            return;
+        }
+
         if (CombatStylePrefabs == null || CombatStylePrefabs.Length == 0)
         {
             Debug.LogWarning("No combat styles available to cycle!");
             return;
         }
 
-        // Find current index
-        int currentIndex = GetCurrentCombatStyleIndex();
-        
-        // Move to next (wrap around)
+        int currentIndex = GetLegacyCombatStyleIndex();
         int nextIndex = (currentIndex + 1) % CombatStylePrefabs.Length;
-        
-        // Set the new combat style
+
         if (CombatStylePrefabs[nextIndex] != null)
         {
             selectedCombatStyle = CombatStylePrefabs[nextIndex].name;
             Debug.Log("Switched to combat style: " + selectedCombatStyle);
+            RespawnPlayerAfterCombatStyleChange();
         }
     }
 
@@ -344,49 +601,118 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void CycleToPreviousCombatStyle()
     {
+        if (UsesPlayableCharacterRoster())
+        {
+            CyclePlayableCharacterOrStyle(-1);
+            return;
+        }
+
         if (CombatStylePrefabs == null || CombatStylePrefabs.Length == 0)
         {
             Debug.LogWarning("No combat styles available to cycle!");
             return;
         }
 
-        // Find current index
-        int currentIndex = GetCurrentCombatStyleIndex();
-        
-        // Move to previous (wrap around)
+        int currentIndex = GetLegacyCombatStyleIndex();
         int previousIndex = currentIndex - 1;
         if (previousIndex < 0)
             previousIndex = CombatStylePrefabs.Length - 1;
-        
-        // Set the new combat style
+
         if (CombatStylePrefabs[previousIndex] != null)
         {
             selectedCombatStyle = CombatStylePrefabs[previousIndex].name;
             Debug.Log("Switched to combat style: " + selectedCombatStyle);
+            RespawnPlayerAfterCombatStyleChange();
         }
     }
 
     /// <summary>
-    /// Gets the current index of the selected combat style in the array
+    /// With a playable roster, combat-style inputs temporarily cycle playable characters only.
+    /// (Per-character style variant cycling is intentionally disabled for now.)
     /// </summary>
-    private int GetCurrentCombatStyleIndex()
+    void CyclePlayableCharacterOrStyle(int delta)
     {
-        // Ensure we have a selected style
-        if (string.IsNullOrEmpty(selectedCombatStyle))
+        int charIdx = GetCurrentPlayableCharacterIndex();
+
+        int n = playableCharacters.Length;
+        for (int step = 0; step < n; step++)
         {
-            SetDefaultCombatStyle();
+            charIdx = (charIdx + delta + n) % n;
+            if (playableCharacters[charIdx] != null)
+                break;
         }
 
-        // Find the index
+        PlayableCharacterDefinition nextDef = playableCharacters[charIdx];
+        selectedPlayableCharacterId = GetEffectiveCharacterId(nextDef);
+
+        if (nextDef.styleVariantPrefabs != null && nextDef.styleVariantPrefabs.Length > 0)
+        {
+            GameObject p = FirstNonNullInArray(nextDef.styleVariantPrefabs);
+            selectedCombatStyle = p != null ? p.name : (nextDef.playerPrefab != null ? nextDef.playerPrefab.name : "");
+        }
+        else
+        {
+            selectedCombatStyle = nextDef.playerPrefab != null ? nextDef.playerPrefab.name : "";
+        }
+
+        Debug.Log("Switched playable character to: " + selectedPlayableCharacterId + ", spawn name: " + selectedCombatStyle);
+        RespawnPlayerAfterCombatStyleChange();
+    }
+
+    /// <summary>
+    /// Respawns the player from <see cref="PlayerSpawner"/> so the new combat style / character prefab is active in the scene.
+    /// </summary>
+    void RespawnPlayerAfterCombatStyleChange()
+    {
+        if (PlayerSpawner.Instance != null)
+        {
+            PlayerSpawner.Instance.RespawnForCurrentSelection();
+            return;
+        }
+
+        PlayerSpawner spawner = Object.FindFirstObjectByType<PlayerSpawner>();
+        if (spawner != null)
+            spawner.RespawnForCurrentSelection();
+    }
+
+    static int CountNonNull(GameObject[] arr)
+    {
+        if (arr == null) return 0;
+        int c = 0;
+        for (int i = 0; i < arr.Length; i++)
+        {
+            if (arr[i] != null) c++;
+        }
+        return c;
+    }
+
+    static int AdvanceToNonNullIndex(GameObject[] styles, int startIndex, int delta)
+    {
+        int n = styles.Length;
+        int idx = startIndex;
+        for (int tries = 0; tries < n; tries++)
+        {
+            idx = (idx + delta + n) % n;
+            if (styles[idx] != null)
+                return idx;
+        }
+        return startIndex;
+    }
+
+    int GetLegacyCombatStyleIndex()
+    {
+        if (string.IsNullOrEmpty(selectedCombatStyle))
+            SetDefaultCombatStyle();
+
+        if (CombatStylePrefabs == null)
+            return 0;
+
         for (int i = 0; i < CombatStylePrefabs.Length; i++)
         {
             if (CombatStylePrefabs[i] != null && CombatStylePrefabs[i].name == selectedCombatStyle)
-            {
                 return i;
-            }
         }
 
-        // If not found, return 0 (first style)
         return 0;
     }
 }

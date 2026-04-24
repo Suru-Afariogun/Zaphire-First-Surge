@@ -176,7 +176,7 @@ public class GameOverPopupUI : MonoBehaviour
     void RespawnPlayer()
     {
         if (_spawner == null)
-            _spawner = FindObjectOfType<PlayerSpawner>();
+            _spawner = FindFirstObjectByType<PlayerSpawner>();
 
         Vector3 spawnPos = Vector3.zero;
         if (_spawner != null && _spawner.spawnPoint != null)

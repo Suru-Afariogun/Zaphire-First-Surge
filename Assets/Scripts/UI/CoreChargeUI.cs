@@ -25,6 +25,9 @@ public class CoreChargeUI : MonoBehaviour
     private float shakeAmplitude = 5f;
     private float shakeFrequency = 25f;
     private bool originCaptured = false;
+    private string _lastCharacterId = "";
+    private Sprite _activeChargedSprite;
+    private Sprite _activeDischargedSprite;
 
     private void Start()
     {
@@ -38,8 +41,19 @@ public class CoreChargeUI : MonoBehaviour
             }
         }
 
-        // Start discharged
-        SetCharged(false);
+        // Start from actual core state when available (avoids mismatches on init order).
+        _activeChargedSprite = chargedSprite;
+        _activeDischargedSprite = dischargedSprite;
+
+        if (CoreManager.Instance != null)
+        {
+            int needed = (coreIndex + 1) * 2;
+            SetCharged(CoreManager.Instance.GetCorePoints() >= needed);
+        }
+        else
+        {
+            SetCharged(false);
+        }
 
         // Capture original position after any layout groups have positioned the UI
         _rect = GetComponent<RectTransform>();
@@ -60,13 +74,13 @@ public class CoreChargeUI : MonoBehaviour
         if (coreImage == null) return;
 
         // Switch sprite based on charge state
-        if (charged && chargedSprite != null)
+        if (charged && _activeChargedSprite != null)
         {
-            coreImage.sprite = chargedSprite;
+            coreImage.sprite = _activeChargedSprite;
         }
-        else if (!charged && dischargedSprite != null)
+        else if (!charged && _activeDischargedSprite != null)
         {
-            coreImage.sprite = dischargedSprite;
+            coreImage.sprite = _activeDischargedSprite;
         }
         else
         {
@@ -76,6 +90,8 @@ public class CoreChargeUI : MonoBehaviour
 
     private void Update()
     {
+        RefreshCharacterSkin();
+
         if (!originCaptured && _rect != null)
         {
             originalLocalPos = _rect.localPosition;
@@ -119,5 +135,23 @@ public class CoreChargeUI : MonoBehaviour
     public bool IsCharged()
     {
         return isCharged;
+    }
+
+    void RefreshCharacterSkin()
+    {
+        if (CharacterHUDSkinManager.Instance == null) return;
+        string id = CharacterHUDSkinManager.Instance.GetResolvedPlayableCharacterId() ?? "";
+        if (id == _lastCharacterId) return;
+        _lastCharacterId = id;
+
+        _activeChargedSprite = chargedSprite;
+        _activeDischargedSprite = dischargedSprite;
+        if (CharacterHUDSkinManager.Instance.TryGetCharacterUISkinDefinition(id, out CharacterUISkinDefinition skin))
+        {
+            if (skin.coreChargedSprite != null) _activeChargedSprite = skin.coreChargedSprite;
+            if (skin.coreDischargedSprite != null) _activeDischargedSprite = skin.coreDischargedSprite;
+        }
+
+        SetCharged(isCharged);
     }
 }

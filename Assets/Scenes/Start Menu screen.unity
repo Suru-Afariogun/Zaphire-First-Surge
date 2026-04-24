@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 299877956}
   - component: {fileID: 299877955}
   - component: {fileID: 299877958}
+  - component: {fileID: 299877959}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -256,6 +257,25 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &299877959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299877954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e24bb90825b05e44a890c8a52e94f5c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  target: {fileID: 0}
+  offset: {x: 0, y: 0, z: -10}
+  smoothTime: 0.15
+  smallShakeDuration: 0.15
+  smallShakeAmplitude: 0.1
+  scaleViewportWithWindow: 0
+  targetAspectRatio: 1.7777778
 --- !u!1 &438910869
 GameObject:
   m_ObjectHideFlags: 0
@@ -598,6 +618,8 @@ MonoBehaviour:
   selectedCombatStyle: 
   CombatStylePrefabs:
   - {fileID: 4449590928875546672, guid: 364c9d836b086eb49bd7c626a88b92af, type: 3}
+  additionalCombatStylesForTesting:
+  - {fileID: 5529368781075787984, guid: c668286dd2723b04cacbfdb85ec33049, type: 3}
   gameOverPopupPrefab: {fileID: 2426545818996130557, guid: e3cebcceb0bf7ab4384c4a5e2c3a4f61, type: 3}
   gameOverCanvasName: Game Over Canvas
   pausePopupPrefab: {fileID: 4668981586548408773, guid: baec8f5bb98aaab46bbafda8f7d0d35f, type: 3}

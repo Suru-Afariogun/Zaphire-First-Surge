@@ -62,6 +62,10 @@ public class CharacterAnimator : MonoBehaviour
         isGrounded = value;
         if (value)
             SetBoolSafe(anim, "IsInAir", false);
+        else
+            // Any State air-attack transitions (e.g. LightAttackAir) often require IsInAir; walking off a ledge
+            // never fired Jump, so IsInAir would stay false unless we sync it here.
+            SetBoolSafe(anim, "IsInAir", true);
     }
 
     /// <summary>
@@ -95,6 +99,21 @@ public class CharacterAnimator : MonoBehaviour
         return false;
     }
 
+    static bool ResetTriggerSafe(Animator a, string name)
+    {
+        if (a == null) return false;
+        for (int i = 0; i < a.parameterCount; i++)
+        {
+            var p = a.GetParameter(i);
+            if (p.name == name && p.type == AnimatorControllerParameterType.Trigger)
+            {
+                a.ResetTrigger(name);
+                return true;
+            }
+        }
+        return false;
+    }
+
     /// <summary>
     /// Fire a trigger by name. Used by bosses (e.g. Bubble Blum) for custom animation triggers
     /// like BubbleShotCharge, BubbleShieldSlam, etc. No-op if the Animator has no parameter with that name.
@@ -106,9 +125,18 @@ public class CharacterAnimator : MonoBehaviour
             Debug.LogWarning($"[CharacterAnimator] TriggerByName(\"{triggerName}\"): Animator is null.");
             return;
         }
-        bool found = SetTriggerSafe(anim, triggerName);
+        bool found = false;
+        for (int i = 0; i < anim.parameterCount; i++)
+        {
+            var p = anim.GetParameter(i);
+            if (p.type != AnimatorControllerParameterType.Trigger) continue;
+            if (!string.Equals(p.name, triggerName, System.StringComparison.OrdinalIgnoreCase)) continue;
+            anim.SetTrigger(p.name);
+            found = true;
+            break;
+        }
         if (found)
-            Debug.Log($"[CharacterAnimator] Trigger set: \"{triggerName}\"");
+            Debug.Log($"[CharacterAnimator] Trigger set: \"{triggerName}\" (case-insensitive match supported)");
         else
             Debug.LogWarning($"[CharacterAnimator] TriggerByName(\"{triggerName}\"): No Trigger parameter with this name on Animator. Add \"{triggerName}\" (Trigger) to the Animator.");
     }
@@ -117,6 +145,27 @@ public class CharacterAnimator : MonoBehaviour
     {
         if (anim == null) return;
         SetBoolSafe(anim, "IsDashing", true);
+        SetTriggerSafe(anim, "Dash");
+    }
+
+    /// <summary>
+    /// Triggers dash with explicit charged-vs-regular intent.
+    /// - If charged and a "ChargedDash" trigger exists, that trigger is used.
+    /// - Otherwise, falls back to "Dash" and relies on IsCharged bool conditions.
+    /// </summary>
+    public void TriggerDashVariant(bool charged)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsDashing", true);
+        SetBoolSafe(anim, "IsCharged", charged);
+
+        // Clear both triggers first so we don't accidentally reuse stale trigger state.
+        ResetTriggerSafe(anim, "Dash");
+        ResetTriggerSafe(anim, "ChargedDash");
+
+        if (charged && SetTriggerSafe(anim, "ChargedDash"))
+            return;
+
         SetTriggerSafe(anim, "Dash");
     }
 
@@ -138,6 +187,69 @@ public class CharacterAnimator : MonoBehaviour
     {
         if (anim == null) return;
         SetBoolSafe(anim, "IsSprinting", value);
+    }
+
+    /// <summary>
+    /// Sets IsCharged (used by charged-dash animation variants).
+    /// </summary>
+    public void SetCharged(bool value)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsCharged", value);
+    }
+
+    /// <summary>
+    /// Sets IsBubbled (Bubble Blum empowered state). Safe no-op if parameter does not exist.
+    /// </summary>
+    public void SetBubbled(bool value)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsBubbled", value);
+    }
+
+    /// <summary>
+    /// Sets the IsDucking bool. PlayerController calls this when crouch/duck input is pressed or released.
+    /// </summary>
+    public void SetDucking(bool value)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsDucking", value);
+    }
+
+    /// <summary>
+    /// Sets IsHurtStunned so hurt animation/state can persist for the full stun duration.
+    /// </summary>
+    public void SetHurtStunned(bool value)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsHurtStunned", value);
+    }
+
+    /// <summary>
+    /// Force-plays an animator state if it exists (useful when transition conditions block triggers).
+    /// Returns true if a matching state was found and played.
+    /// </summary>
+    public bool TryPlayStateByNameIfExists(string stateName, float normalizedTime = 0f)
+    {
+        if (anim == null || string.IsNullOrEmpty(stateName)) return false;
+
+        // Try exact name first (e.g. "Base Layer.State"), then base-layer shorthand ("State").
+        int hashExact = Animator.StringToHash(stateName);
+        if (anim.HasState(0, hashExact))
+        {
+            anim.Play(hashExact, 0, normalizedTime);
+            return true;
+        }
+
+        string baseLayerName = $"Base Layer.{stateName}";
+        int hashBaseLayer = Animator.StringToHash(baseLayerName);
+        if (anim.HasState(0, hashBaseLayer))
+        {
+            anim.Play(hashBaseLayer, 0, normalizedTime);
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -168,6 +280,33 @@ public class CharacterAnimator : MonoBehaviour
     }
 
     /// <summary>
+    /// Re-triggers light attack so a new swing can start mid-chain.
+    /// If useAirVariant is true, force LightAttackAir even if grounded state still reads true.
+    /// </summary>
+    public void RestartLightAttack(bool useAirVariant = false)
+    {
+        if (anim == null) return;
+        anim.ResetTrigger("LightAttackGround");
+        anim.ResetTrigger("LightAttackAir");
+        SetBoolSafe(anim, "IsAttacking", true);
+        if (useAirVariant)
+        {
+            // Bubble Blum controller Any State -> air light requires !IsGrounded + IsInAir + trigger.
+            SetBoolSafe(anim, "IsGrounded", false);
+            SetBoolSafe(anim, "IsInAir", true);
+            isGrounded = false;
+            SetTriggerSafe(anim, "LightAttackAir");
+        }
+        else if (isGrounded)
+            SetTriggerSafe(anim, "LightAttackGround");
+        else
+            SetTriggerSafe(anim, "LightAttackAir");
+
+        // Consume trigger immediately so input timing doesn't delay state change.
+        anim.Update(0f);
+    }
+
+    /// <summary>
     /// Heavy attack - uses ground or air animation and sets IsAttacking so we can exit when EndAttack runs.
     /// </summary>
     public void TriggerHeavyAttack()
@@ -178,6 +317,26 @@ public class CharacterAnimator : MonoBehaviour
             SetTriggerSafe(anim, "HeavyAttackGround");
         else
             SetTriggerSafe(anim, "HeavyAttackAir");
+    }
+
+    /// <summary>
+    /// Re-triggers heavy attack for rapid same-button presses.
+    /// If useAirVariant is true, force HeavyAttackAir.
+    /// </summary>
+    public void RestartHeavyAttack(bool useAirVariant = false)
+    {
+        if (anim == null) return;
+        anim.ResetTrigger("HeavyAttackGround");
+        anim.ResetTrigger("HeavyAttackAir");
+        SetBoolSafe(anim, "IsAttacking", true);
+        if (useAirVariant)
+            SetTriggerSafe(anim, "HeavyAttackAir");
+        else if (isGrounded)
+            SetTriggerSafe(anim, "HeavyAttackGround");
+        else
+            SetTriggerSafe(anim, "HeavyAttackAir");
+
+        anim.Update(0f);
     }
 
     // -----------------------------
@@ -283,6 +442,16 @@ public class CharacterAnimator : MonoBehaviour
     {
         if (anim == null) return;
         SetBoolSafe(anim, "IsBubbleJumping", isJumpingBubble);
+    }
+
+    /// <summary>
+    /// Sets IsHammerSlam (Bubble Blum heavy-slam hold bool).
+    /// Safe no-op if the parameter does not exist on this Animator.
+    /// </summary>
+    public void SetHammerSlamActive(bool isActive)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsHammerSlam", isActive);
     }
 
         // Commented out for now - going for snappy, instant recovery rather than smooth recovery animations

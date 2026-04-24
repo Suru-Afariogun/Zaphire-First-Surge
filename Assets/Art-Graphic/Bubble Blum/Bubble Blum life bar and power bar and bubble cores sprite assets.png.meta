@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 92ed8a0491c9e194d90e5e98b15a4469
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1616954009197085599
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_0
+  - first:
+      213: 1435886985174277723
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_1
+  - first:
+      213: -5725841463947015315
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_2
+  - first:
+      213: -5471561111960017343
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_3
+  - first:
+      213: 372008653924691083
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_4
+  - first:
+      213: 6595374479647082024
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_5
+  - first:
+      213: -7000060972463030825
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_6
+  - first:
+      213: -3185353120257832516
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_7
+  - first:
+      213: 7322763611142754705
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_8
+  - first:
+      213: -9144219689092762564
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_9
+  - first:
+      213: 9038386539538589834
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_10
+  - first:
+      213: -8359205676076057359
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_11
+  - first:
+      213: 1067246722637131148
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_12
+  - first:
+      213: -8030249662961132173
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_13
+  - first:
+      213: 7596247710796150521
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_14
+  - first:
+      213: 1667351350523410187
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_15
+  - first:
+      213: 285950627038267605
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_16
+  - first:
+      213: 4555377525403025985
+    second: Bubble Blum life bar and power bar and bubble cores sprite assets_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 2718
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16cf9a745ec6f89e0800000000000000
+      internalID: -1616954009197085599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_1
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 2732
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e5be8fa9b4de310800000000000000
+      internalID: 1435886985174277723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_2
+      rect:
+        serializedVersion: 2
+        x: 2207
+        y: 2743
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b4c3d7689b980b0800000000000000
+      internalID: -5725841463947015315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_3
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 2042
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14628c2882c1114b0800000000000000
+      internalID: -5471561111960017343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_4
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 2057
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c6d8656e3a92500800000000000000
+      internalID: 372008653924691083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_5
+      rect:
+        serializedVersion: 2
+        x: 2257
+        y: 2046
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8268a0c352a778b50800000000000000
+      internalID: 6595374479647082024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_6
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 1778
+        width: 507
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ddf34a22a9cade90800000000000000
+      internalID: -7000060972463030825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_7
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 1774
+        width: 507
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb989deb63a5bc3d0800000000000000
+      internalID: -3185353120257832516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_8
+      rect:
+        serializedVersion: 2
+        x: 2530
+        y: 1788
+        width: 507
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1911258e4beaf9560800000000000000
+      internalID: 7322763611142754705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_9
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 1308
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c343e7314a4391180800000000000000
+      internalID: -9144219689092762564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_10
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 1348
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88aed79bacce6d70800000000000000
+      internalID: 9038386539538589834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_11
+      rect:
+        serializedVersion: 2
+        x: 2286
+        y: 1350
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fcbe010ab22efb80800000000000000
+      internalID: -8359205676076057359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_12
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 1082
+        width: 507
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d6c7e5d3f9fce00800000000000000
+      internalID: 1067246722637131148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_13
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1057
+        width: 507
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d50854a72de8090800000000000000
+      internalID: -8030249662961132173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_14
+      rect:
+        serializedVersion: 2
+        x: 2536
+        y: 1063
+        width: 507
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6f0ebdb0b4b6960800000000000000
+      internalID: 7596247710796150521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_15
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 565
+        width: 935
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0737b3283f932710800000000000000
+      internalID: 1667351350523410187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_16
+      rect:
+        serializedVersion: 2
+        x: 1823
+        y: 528
+        width: 104
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d88aeb8496e7f300800000000000000
+      internalID: 285950627038267605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum life bar and power bar and bubble cores sprite assets_17
+      rect:
+        serializedVersion: 2
+        x: 2238
+        y: 530
+        width: 104
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142027359b3f73f30800000000000000
+      internalID: 4555377525403025985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bubble Blum life bar and power bar and bubble cores sprite assets_0: -1616954009197085599
+      Bubble Blum life bar and power bar and bubble cores sprite assets_1: 1435886985174277723
+      Bubble Blum life bar and power bar and bubble cores sprite assets_10: 9038386539538589834
+      Bubble Blum life bar and power bar and bubble cores sprite assets_11: -8359205676076057359
+      Bubble Blum life bar and power bar and bubble cores sprite assets_12: 1067246722637131148
+      Bubble Blum life bar and power bar and bubble cores sprite assets_13: -8030249662961132173
+      Bubble Blum life bar and power bar and bubble cores sprite assets_14: 7596247710796150521
+      Bubble Blum life bar and power bar and bubble cores sprite assets_15: 1667351350523410187
+      Bubble Blum life bar and power bar and bubble cores sprite assets_16: 285950627038267605
+      Bubble Blum life bar and power bar and bubble cores sprite assets_17: 4555377525403025985
+      Bubble Blum life bar and power bar and bubble cores sprite assets_2: -5725841463947015315
+      Bubble Blum life bar and power bar and bubble cores sprite assets_3: -5471561111960017343
+      Bubble Blum life bar and power bar and bubble cores sprite assets_4: 372008653924691083
+      Bubble Blum life bar and power bar and bubble cores sprite assets_5: 6595374479647082024
+      Bubble Blum life bar and power bar and bubble cores sprite assets_6: -7000060972463030825
+      Bubble Blum life bar and power bar and bubble cores sprite assets_7: -3185353120257832516
+      Bubble Blum life bar and power bar and bubble cores sprite assets_8: 7322763611142754705
+      Bubble Blum life bar and power bar and bubble cores sprite assets_9: -9144219689092762564
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

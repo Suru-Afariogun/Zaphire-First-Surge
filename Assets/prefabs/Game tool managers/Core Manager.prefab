@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4413538196688546715
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 18779922596558022}
+  - component: {fileID: 5401829588561013842}
+  m_Layer: 0
+  m_Name: Core Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &18779922596558022
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413538196688546715}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 541.32794, y: 237.37212, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5401829588561013842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413538196688546715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 628b8ab77e3ca484981dedc3f6566ca0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoreManager
+  cores:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  autoFindCoreUI: 1
+  logCoreUIAutoLink: 1
+  healPerCore: 20
+  powerDamageStepMultiplier: 1.5
+  coreShakeAmplitude: 5
+  coreShakeFrequency: 25
+  shotsPerBarAt5: 2
+  shotsPerBarAt4: 4
+  shotsPerBarLow: 10
+  hitsToLoseBarHigh: 3
+  hitsToLoseBarLow: 5
+  coreBurstRequiredChargedCores: 5
+  coreBurstDamageMultiplier: 9
+  coreBurstMoveSpeedMode: 1
+  coreBurstMoveSpeedMultiplier: 2
+  coreBurstMoveSpeedAdd: 16
+  coreBurstIncomingDamageMultiplier: 0.5
+  coreBurstDuration: 10
+  overrideResourcesAfterCoreBurst: 1
+  corePointsAfterCoreBurst: 0
+  powerLevelAfterCoreBurst: 0
+  weakenedMoveSpeedMultiplier: 5
+  weakenedDamageMultiplier: 0.5
+  weakenedDuration: 9
+  fallbackPlayableCharacterId: Zaphire
+  characterShields:
+  - playableCharacterId: Zaphire
+    shieldKind: 2
+    shieldVisualPrefab: {fileID: 6395067996024183006, guid: f2a7d96c1aee8214fbe28319c74fc625, type: 3}
+  - playableCharacterId: Bubble Blum
+    shieldKind: 1
+    shieldVisualPrefab: {fileID: 34883738826739319, guid: e068ea579c82bc841beb7e6fbb69c36f, type: 3}
+  characterCoreMechanics:
+  - playableCharacterId: Bubble Blum
+    mechanics: 1
+    powerDamageStepMultiplier: 1.2
+    shotsPerBarAt5: 7
+    shotsPerBarAt4: 14
+    shotsPerBarLow: 24
+    hitsToLoseBarHigh: 2
+    hitsToLoseBarLow: 4

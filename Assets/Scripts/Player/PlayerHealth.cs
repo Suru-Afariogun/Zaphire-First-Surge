@@ -19,23 +19,27 @@ public class PlayerHealth : MonoBehaviour
     /// <summary>Number of "bars" (each bar = maxHealth/10). Used by life bar UI.</summary>
     public const int HealthBarsCount = 10;
 
-    [Header("Damage Flicker (when taking damage)")]
-    [Tooltip("How long the damage flicker lasts.")]
+    [Header("Damage Glow (when taking damage)")]
+    [Tooltip("How long the damage glow lasts.")]
     public float damageFlickerDuration = 0.12f;
-    [Tooltip("Color to tint the sprite when taking damage.")]
+    [Tooltip("Glow color shown when taking damage.")]
     public Color damageFlickerColor = Color.red;
 
-    [Header("HealingCore Flicker")]
-    [Tooltip("How long the flicker lasts when HealingCore activates.")]
+    [Header("HealingCore Glow")]
+    [Tooltip("How long the glow lasts when HealingCore activates.")]
     public float healingCoreFlickerDuration = 0.12f;
-    [Tooltip("Color to tint the sprite when HealingCore activates.")]
+    [Tooltip("Glow color shown when HealingCore activates.")]
     public Color healingCoreFlickerColor = Color.green;
 
-    [Header("PowerCore Flicker")]
-    [Tooltip("How long the flicker lasts when PowerCore activates.")]
+    [Header("PowerCore Glow")]
+    [Tooltip("How long the glow lasts when PowerCore activates.")]
     public float powerCoreFlickerDuration = 0.12f;
-    [Tooltip("Color to tint the sprite when PowerCore activates.")]
+    [Tooltip("Glow color shown when PowerCore activates.")]
     public Color powerCoreFlickerColor = Color.cyan;
+    [Tooltip("Scale multiplier for the temporary glow sprite.")]
+    public float flickerGlowScale = 1.08f;
+    [Tooltip("How fast the glow flickers (cycles per second) while active.")]
+    public float flickerRate = 12f;
     [Tooltip("Default knockback force when not specified by caller. Upgrades can change this.")]
     public float defaultKnockbackForce = 12f;
     [Tooltip("Optional. Assign if not on same GameObject.")]
@@ -47,8 +51,8 @@ public class PlayerHealth : MonoBehaviour
     public System.Action<int> OnHealthChanged;  // Called when health changes (passes new health value)
     public System.Action OnDeath;              // Called when health reaches 0
 
-    private Color _originalColor;
     private Coroutine _flickerCoroutine;
+    private SpriteRenderer _flickerGlowRenderer;
 
     private void Awake()
     {
@@ -65,7 +69,12 @@ public class PlayerHealth : MonoBehaviour
         if (rb == null) rb = GetComponent<Rigidbody2D>();
         if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (spriteRenderer != null) _originalColor = spriteRenderer.color;
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>Returns how many bars are filled (0–10). Used by life bar to pick the correct image.</summary>
@@ -93,7 +102,29 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log($"[PlayerHealth] TakeDamage called. damage={damage}, hitFrom={hitFromPosition}, knockbackForce={knockbackForce}");
         if (currentHealth <= 0) return;
 
-        currentHealth = Mathf.Max(0, currentHealth - damage);
+        var controllerInvuln = GetComponent<BasePlayerController>();
+        if (controllerInvuln != null && controllerInvuln.OnIncomingDamageAttempt(damage, hitFromPosition))
+        {
+            Debug.Log("[PlayerHealth] Incoming damage was consumed by controller-specific defense.");
+            return;
+        }
+
+        if (controllerInvuln != null && controllerInvuln.IsInvincible())
+        {
+            Debug.Log("[PlayerHealth] Damage ignored (player currently invincible).");
+            return;
+        }
+
+        // Allow CoreManager to modify how much damage actually comes through (Core Burst durability, etc.)
+        int finalDamage = damage;
+        if (CoreManager.Instance != null)
+        {
+            float mult = Mathf.Max(0f, CoreManager.Instance.GetIncomingDamageMultiplier());
+            finalDamage = Mathf.Max(1, Mathf.RoundToInt(damage * mult));
+            CoreManager.Instance.OnPlayerTookHit();
+        }
+
+        currentHealth = Mathf.Max(0, currentHealth - finalDamage);
         OnHealthChanged?.Invoke(currentHealth);
 
         PlayDamageFlicker();
@@ -104,14 +135,22 @@ public class PlayerHealth : MonoBehaviour
 
         // Knockback away from hit source
         float force = knockbackForce > 0f ? knockbackForce : defaultKnockbackForce;
-        if (force > 0f && rb != null && hitFromPosition != default)
+        bool handledByController = false;
+        var controller = GetComponent<BasePlayerController>();
+        if (controller != null && hitFromPosition != default)
+        {
+            controller.ApplyHurtReaction(hitFromPosition);
+            handledByController = true;
+        }
+
+        if (!handledByController && force > 0f && rb != null && hitFromPosition != default)
         {
             Vector2 dir = ((Vector2)transform.position - hitFromPosition).normalized;
             if (dir.sqrMagnitude < 0.01f) dir = Vector2.left; // fallback
             rb.linearVelocity = dir * force;
         }
 
-        Debug.Log($"Player took {damage} damage. Health: {currentHealth}/{maxHealth}");
+        Debug.Log($"Player took {finalDamage} damage. Health: {currentHealth}/{maxHealth}");
 
         if (currentHealth <= 0)
             Die();
@@ -136,10 +175,61 @@ public class PlayerHealth : MonoBehaviour
     private IEnumerator FlickerTint(Color color, float duration)
     {
         if (spriteRenderer == null) yield break;
-        spriteRenderer.color = color;
-        yield return new WaitForSeconds(duration);
-        spriteRenderer.color = _originalColor;
+        EnsureFlickerGlowRenderer();
+        if (_flickerGlowRenderer == null) yield break;
+
+        _flickerGlowRenderer.enabled = true;
+        _flickerGlowRenderer.sprite = spriteRenderer.sprite;
+        _flickerGlowRenderer.flipX = spriteRenderer.flipX;
+        _flickerGlowRenderer.flipY = spriteRenderer.flipY;
+        _flickerGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+        _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
+        _flickerGlowRenderer.transform.localPosition = Vector3.zero;
+        _flickerGlowRenderer.transform.localScale = Vector3.one * Mathf.Max(1f, flickerGlowScale);
+        
+        float timer = 0f;
+        float rate = Mathf.Max(0.1f, flickerRate);
+        while (timer < duration)
+        {
+            // Pulse alpha from bright to dim to create visible flicker at adjustable rate.
+            float pulse = Mathf.PingPong(timer * rate, 1f);
+            Color c = color;
+            c.a = Mathf.Lerp(0.15f, color.a, pulse);
+            _flickerGlowRenderer.color = c;
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        _flickerGlowRenderer.enabled = false;
         _flickerCoroutine = null;
+    }
+
+    void EnsureFlickerGlowRenderer()
+    {
+        if (_flickerGlowRenderer != null) return;
+
+        Transform child = transform.Find("HitFlickerGlow");
+        GameObject glowGO;
+        if (child != null)
+            glowGO = child.gameObject;
+        else
+        {
+            glowGO = new GameObject("HitFlickerGlow");
+            glowGO.transform.SetParent(transform, false);
+        }
+
+        _flickerGlowRenderer = glowGO.GetComponent<SpriteRenderer>();
+        if (_flickerGlowRenderer == null)
+            _flickerGlowRenderer = glowGO.AddComponent<SpriteRenderer>();
+
+        if (spriteRenderer != null)
+        {
+            _flickerGlowRenderer.sharedMaterial = spriteRenderer.sharedMaterial;
+            _flickerGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+            _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
+        }
+        _flickerGlowRenderer.enabled = false;
     }
 
     /// <summary>

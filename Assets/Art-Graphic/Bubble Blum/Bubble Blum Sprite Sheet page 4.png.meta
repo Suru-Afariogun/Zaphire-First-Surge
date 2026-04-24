@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: c4e97db657f28964ab5f58b616a6cfda
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3160876115710629824
+    second: Bubble Blum Sprite Sheet page 4_0
+  - first:
+      213: -672977188550916320
+    second: Bubble Blum Sprite Sheet page 4_1
+  - first:
+      213: 7566240096021554766
+    second: Bubble Blum Sprite Sheet page 4_2
+  - first:
+      213: -1100610622189296152
+    second: Bubble Blum Sprite Sheet page 4_3
+  - first:
+      213: 7186434844616598597
+    second: Bubble Blum Sprite Sheet page 4_4
+  - first:
+      213: 202801114555761757
+    second: Bubble Blum Sprite Sheet page 4_5
+  - first:
+      213: -776636325883824033
+    second: Bubble Blum Sprite Sheet page 4_6
+  - first:
+      213: -8936017092582874498
+    second: Bubble Blum Sprite Sheet page 4_7
+  - first:
+      213: -1678152594833300060
+    second: Bubble Blum Sprite Sheet page 4_8
+  - first:
+      213: -184512013561334359
+    second: Bubble Blum Sprite Sheet page 4_9
+  - first:
+      213: -6846323329675609537
+    second: Bubble Blum Sprite Sheet page 4_10
+  - first:
+      213: 1683094747883353899
+    second: Bubble Blum Sprite Sheet page 4_11
+  - first:
+      213: 9085806604565263907
+    second: Bubble Blum Sprite Sheet page 4_12
+  - first:
+      213: 6208596618869522700
+    second: Bubble Blum Sprite Sheet page 4_13
+  - first:
+      213: 3812993585533882389
+    second: Bubble Blum Sprite Sheet page 4_14
+  - first:
+      213: -3426736833367856713
+    second: Bubble Blum Sprite Sheet page 4_15
+  - first:
+      213: 9032134707680334234
+    second: Bubble Blum Sprite Sheet page 4_16
+  - first:
+      213: 2726848749291076876
+    second: Bubble Blum Sprite Sheet page 4_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_0
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 3554
+        width: 213
+        height: 320
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c7d2f78410bddb20800000000000000
+      internalID: 3160876115710629824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_1
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 3564
+        width: 313
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0274b7600da19a6f0800000000000000
+      internalID: -672977188550916320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_2
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 3569
+        width: 313
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46aea8974fa00960800000000000000
+      internalID: 7566240096021554766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_3
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 2921
+        width: 218
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5a26c6878d9b0f0800000000000000
+      internalID: -1100610622189296152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_4
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 2943
+        width: 240
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544acd27a685bb360800000000000000
+      internalID: 7186434844616598597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_5
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 2954
+        width: 240
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5446290a8e70d200800000000000000
+      internalID: 202801114555761757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_6
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 2288
+        width: 218
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f58b70c5065d835f0800000000000000
+      internalID: -776636325883824033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_7
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 2348
+        width: 74
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7267c1acc3ecf380800000000000000
+      internalID: -8936017092582874498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_8
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 2344
+        width: 73
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a5af023b1106b8e0800000000000000
+      internalID: -1678152594833300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_9
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 2355
+        width: 88
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a572ee1d4b707df0800000000000000
+      internalID: -184512013561334359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_10
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 2351
+        width: 81
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a373d7439fcf0a0800000000000000
+      internalID: -6846323329675609537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_11
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1483
+        width: 213
+        height: 320
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27b9ea71cd8b5710800000000000000
+      internalID: 1683094747883353899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_12
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 1493
+        width: 313
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 326b20bd7f4471e70800000000000000
+      internalID: 9085806604565263907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_13
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 1498
+        width: 313
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01c865fabd592650800000000000000
+      internalID: 6208596618869522700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_14
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 850
+        width: 218
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5101794c6797ae430800000000000000
+      internalID: 3812993585533882389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_15
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 872
+        width: 240
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b9ac547109c170d0800000000000000
+      internalID: -3426736833367856713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_16
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 883
+        width: 240
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9153ce89a6985d70800000000000000
+      internalID: 9032134707680334234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble Blum Sprite Sheet page 4_17
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 217
+        width: 218
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d76b17d76b7d520800000000000000
+      internalID: 2726848749291076876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bubble Blum Sprite Sheet page 4_0: 3160876115710629824
+      Bubble Blum Sprite Sheet page 4_1: -672977188550916320
+      Bubble Blum Sprite Sheet page 4_10: -6846323329675609537
+      Bubble Blum Sprite Sheet page 4_11: 1683094747883353899
+      Bubble Blum Sprite Sheet page 4_12: 9085806604565263907
+      Bubble Blum Sprite Sheet page 4_13: 6208596618869522700
+      Bubble Blum Sprite Sheet page 4_14: 3812993585533882389
+      Bubble Blum Sprite Sheet page 4_15: -3426736833367856713
+      Bubble Blum Sprite Sheet page 4_16: 9032134707680334234
+      Bubble Blum Sprite Sheet page 4_17: 2726848749291076876
+      Bubble Blum Sprite Sheet page 4_2: 7566240096021554766
+      Bubble Blum Sprite Sheet page 4_3: -1100610622189296152
+      Bubble Blum Sprite Sheet page 4_4: 7186434844616598597
+      Bubble Blum Sprite Sheet page 4_5: 202801114555761757
+      Bubble Blum Sprite Sheet page 4_6: -776636325883824033
+      Bubble Blum Sprite Sheet page 4_7: -8936017092582874498
+      Bubble Blum Sprite Sheet page 4_8: -1678152594833300060
+      Bubble Blum Sprite Sheet page 4_9: -184512013561334359
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

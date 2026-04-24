@@ -21,6 +21,8 @@ public class HealthBarUI : MonoBehaviour
     private Coroutine _damageShakeCoroutine;
     private RectTransform _rect;
     private Vector3 _originalLocalPos;
+    private string _lastCharacterId = "";
+    private Sprite[] _activeLifeBarSprites;
 
     [Header("Heal Flash")]
     [Tooltip("Color to tint the life bar briefly when health increases (e.g., HealingCore).")]
@@ -43,6 +45,7 @@ public class HealthBarUI : MonoBehaviour
 
         if (lifeBarSprites.Length != 10)
             Debug.LogWarning($"HealthBarUI: Expected 10 life bar sprites (0-9 bars filled), found {lifeBarSprites.Length}.");
+        _activeLifeBarSprites = lifeBarSprites;
 
         if (lifeBarImage != null)
             _originalColor = lifeBarImage.color;
@@ -54,6 +57,8 @@ public class HealthBarUI : MonoBehaviour
 
     private void Update()
     {
+        RefreshCharacterSkin();
+
         if (_subscribed) return;
         if (PlayerHealth.Instance == null) return;
 
@@ -84,8 +89,8 @@ public class HealthBarUI : MonoBehaviour
         // Image index 0 = 0 bars, 5 = 5 bars, 9 = 10 bars (full). So index = min(9, barsFilled).
         int spriteIndex = Mathf.Min(9, barsFilled);
 
-        if (spriteIndex < lifeBarSprites.Length && lifeBarSprites[spriteIndex] != null)
-            lifeBarImage.sprite = lifeBarSprites[spriteIndex];
+        if (_activeLifeBarSprites != null && spriteIndex < _activeLifeBarSprites.Length && _activeLifeBarSprites[spriteIndex] != null)
+            lifeBarImage.sprite = _activeLifeBarSprites[spriteIndex];
         else
             Debug.LogWarning($"HealthBarUI: No sprite for bars filled {barsFilled} (index {spriteIndex}).");
 
@@ -127,5 +132,23 @@ public class HealthBarUI : MonoBehaviour
         }
         _rect.localPosition = _originalLocalPos;
         _damageShakeCoroutine = null;
+    }
+
+    void RefreshCharacterSkin()
+    {
+        if (CharacterHUDSkinManager.Instance == null) return;
+        string id = CharacterHUDSkinManager.Instance.GetResolvedPlayableCharacterId() ?? "";
+        if (id == _lastCharacterId) return;
+        _lastCharacterId = id;
+
+        _activeLifeBarSprites = lifeBarSprites;
+        if (CharacterHUDSkinManager.Instance.TryGetCharacterUISkinDefinition(id, out CharacterUISkinDefinition skin))
+        {
+            if (skin.lifeBarSprites != null && skin.lifeBarSprites.Length > 0)
+                _activeLifeBarSprites = skin.lifeBarSprites;
+        }
+
+        if (PlayerHealth.Instance != null)
+            UpdateLifeBar(PlayerHealth.Instance.currentHealth);
     }
 }

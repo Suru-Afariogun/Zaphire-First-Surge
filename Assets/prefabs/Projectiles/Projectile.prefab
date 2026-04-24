@@ -184,7 +184,7 @@ MonoBehaviour:
   animator: {fileID: 2151086890950803526}
   triggerFiredProjectile: FiredProjectile
   triggerAirborneProjectile: AirborneProjectile
-  triggerImpactedProjectile: ImpactedProjectile
+  triggerOnHit: OnHit
   impactDestroyDelay: 0.15
 --- !u!95 &2151086890950803526
 Animator:

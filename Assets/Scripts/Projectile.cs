@@ -5,13 +5,26 @@ using UnityEngine;
 /// <summary>
 /// Reusable projectile for player and bosses. One script for many prefabs.
 /// - Adjustable damage, travel distance/time, and max of this type on screen.
-/// - Three animation states: firedProjectile, airborneProjectile, impactedProjectile.
+/// - Optional Animator triggers (see <see cref="autoDriveAnimatorTriggers"/>); hit/destroy uses <see cref="triggerOnHit"/> only when enabled.
 /// - Dissipates if it doesn't hit anything before max time (or max distance).
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
 public class Projectile : MonoBehaviour
 {
+    public enum ProjectileTravelType
+    {
+        Straight = 0,
+        Bouncing = 1,
+    }
+
+    public enum ProjectileBouncePattern
+    {
+        LowForward = 0,      // LightAttack + down
+        HighForward = 1,     // LightAttack + up
+        RicochetReverse = 2, // LightAttack neutral/left/right
+    }
+
     [Header("Damage & Owner")]
     [Tooltip("Damage dealt when this projectile hits a valid target.")]
     public int damage = 10;
@@ -25,6 +38,15 @@ public class Projectile : MonoBehaviour
     public float knockbackForceOnEnemy = 6f;
 
     [Header("Movement")]
+    [Tooltip("How this projectile moves. Straight or bouncing.")]
+    public ProjectileTravelType travelType = ProjectileTravelType.Straight;
+
+    [Tooltip("When enabled, this bouncing projectile supports all bounce forms; input/runtime can select Low/High/Ricochet per shot.")]
+    public bool useAllBounceForms = true;
+
+    [Tooltip("Fallback bounce form used when no runtime override is supplied.")]
+    public ProjectileBouncePattern defaultBouncePattern = ProjectileBouncePattern.RicochetReverse;
+
     [Tooltip("Speed in units per second.")]
     public float speed = 15f;
     [Tooltip("Direction is set by the spawner via SetDirection or Initialize. Defaults to right.")]
@@ -34,6 +56,16 @@ public class Projectile : MonoBehaviour
     [Tooltip("Max distance in units before dissipating. 0 = no distance limit (use max lifetime).")]
     public float maxDistance = 0f;
 
+    [Header("Bounce Settings")]
+    [Tooltip("Bounce height used for LowForward mode.")]
+    public float lowForwardBounceHeight = 1f;
+    [Tooltip("Bounce height used for HighForward mode.")]
+    public float highForwardBounceHeight = 2f;
+    [Tooltip("Distance between bounce peaks for forward-bounce modes.")]
+    public float forwardBounceWavelength = 1.25f;
+    [Tooltip("Max number of ricochet reversals for RicochetReverse mode.")]
+    public int maxRicochetReversals = 12;
+
     [Header("On-Screen Limit (per type)")]
     [Tooltip("Unique id for this projectile type (e.g. \"PlayerBullet\", \"BossBubble\"). Used to cap how many can exist at once.")]
     public string projectileTypeId = "Default";
@@ -42,26 +74,54 @@ public class Projectile : MonoBehaviour
 
     [Header("Animation")]
     public Animator animator;
+    [Tooltip("If false, this script will not set any Animator triggers. Use Animator transitions/events manually.")]
+    public bool autoDriveAnimatorTriggers = false;
     [Tooltip("Animator trigger for fired state (played once at spawn).")]
     public string triggerFiredProjectile = "FiredProjectile";
     [Tooltip("Animator trigger or state for airborne (optional; can rely on transition from Fired).")]
     public string triggerAirborneProjectile = "AirborneProjectile";
-    [Tooltip("Animator trigger when hitting something or dissipating.")]
-    public string triggerImpactedProjectile = "ImpactedProjectile";
+    [Tooltip("Animator trigger for hit, dissipate, and destroy-delay flow (only when autoDriveAnimatorTriggers is true).")]
+    public string triggerOnHit = "OnHit";
     [Tooltip("Seconds to wait after playing impact animation before destroying.")]
     public float impactDestroyDelay = 0.15f;
 
+    [Header("Debug")]
+    [Tooltip("Draws projectile trajectory lines in Scene/Game view (development only).")]
+    public bool debugDrawTrajectory = false;
+    [Tooltip("Color used for trajectory debug lines.")]
+    public Color debugTrajectoryColor = Color.cyan;
+    [Tooltip("How long each debug line segment remains visible.")]
+    public float debugLineDuration = 0.35f;
+
     private Rigidbody2D _rb;
+    private ContactFilter2D _castFilter;
+    private readonly RaycastHit2D[] _castHits = new RaycastHit2D[8];
     private float _spawnTime;
     private float _distanceTraveled;
     private bool _impacted;
+    private int _ricochetReversalCount;
+    private float _bounceHorizontalTravel;
+    private float _bounceBaseY;
+    private ProjectileBouncePattern _activeBouncePattern;
     private static Dictionary<string, int> s_activeCountByType = new Dictionary<string, int>();
+    private static bool s_warnedMissingCoreManagerForPoints;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         if (_rb != null)
+        {
             _rb.gravityScale = 0f;
+            // Fast projectiles can tunnel through colliders at high speeds.
+            // Continuous mode + explicit cast below makes hit detection reliable.
+            _rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        }
+
+        _castFilter = new ContactFilter2D();
+        _castFilter.useTriggers = true;
+        _castFilter.useLayerMask = false;
+        _castFilter.useDepth = false;
+        _castFilter.useNormalAngle = false;
     }
 
     private void OnEnable()
@@ -75,9 +135,13 @@ public class Projectile : MonoBehaviour
         _spawnTime = Time.time;
         _distanceTraveled = 0f;
         _impacted = false;
+        _ricochetReversalCount = 0;
+        _bounceHorizontalTravel = 0f;
+        _bounceBaseY = transform.position.y;
+        _activeBouncePattern = defaultBouncePattern;
         moveDirection = moveDirection.normalized;
 
-        if (animator != null)
+        if (autoDriveAnimatorTriggers && animator != null)
         {
             SetAnimatorTriggerSafe(triggerFiredProjectile);
             SetAnimatorTriggerSafe(triggerAirborneProjectile);
@@ -125,13 +189,45 @@ public class Projectile : MonoBehaviour
         if (speedOverride.HasValue) speed = speedOverride.Value;
     }
 
+    /// <summary>
+    /// Overrides bounce behavior for this spawned projectile instance.
+    /// Useful when input determines bounce mode at fire time.
+    /// </summary>
+    public void SetBouncePattern(ProjectileBouncePattern pattern)
+    {
+        if (travelType != ProjectileTravelType.Bouncing) return;
+        _activeBouncePattern = pattern;
+    }
+
     private void FixedUpdate()
     {
         if (_impacted) return;
 
-        float step = speed * Time.fixedDeltaTime;
-        _rb.MovePosition(_rb.position + moveDirection * step);
-        _distanceTraveled += step;
+        float moveStep = speed * Time.fixedDeltaTime;
+        if (moveStep > 0f)
+        {
+            Vector2 startPos = _rb.position;
+            Vector2 moveDelta = GetMoveDelta(moveStep);
+            float castDistance = moveDelta.magnitude;
+            Vector2 castDir = castDistance > 0.0001f ? moveDelta / castDistance : moveDirection;
+            int hitCount = castDistance > 0.0001f ? _rb.Cast(castDir, _castFilter, _castHits, castDistance) : 0;
+            for (int i = 0; i < hitCount; i++)
+            {
+                Collider2D hitCol = _castHits[i].collider;
+                if (hitCol == null) continue;
+                HandleHit(hitCol, "Rigidbody2D.Cast");
+                if (_impacted) return;
+            }
+            if (_impacted) return;
+            _rb.MovePosition(_rb.position + moveDelta);
+            _distanceTraveled += castDistance;
+
+            if (debugDrawTrajectory)
+            {
+                Vector2 endPos = _rb.position + moveDelta;
+                Debug.DrawLine(startPos, endPos, debugTrajectoryColor, Mathf.Max(0f, debugLineDuration));
+            }
+        }
 
         bool timeout = maxLifetime > 0f && (Time.time - _spawnTime) >= maxLifetime;
         bool overDistance = maxDistance > 0f && _distanceTraveled >= maxDistance;
@@ -179,9 +275,30 @@ public class Projectile : MonoBehaviour
                     Debug.Log($"Projectile bounced off shielded Boss '{boss.name}'");
                     return;
                 }
+            }
 
-                Debug.Log($"Projectile dealing {damage} damage to Boss '{boss.name}'");
-                boss.TakeDamage(damage, transform.position, knockbackForceOnEnemy);
+            // Generic enemy damage path (works for BubbleBlumBoss and any future enemy implementing IPlayerDamageable).
+            var damageable = other.GetComponentInParent<IPlayerDamageable>();
+            if (damageable != null)
+            {
+                // Apply player's current attack multipliers (Power Gear, Core Burst, weakened state).
+                int finalDamage = damage;
+                if (CoreManager.Instance != null)
+                {
+                    float mult = Mathf.Max(0f, CoreManager.Instance.GetAttackMultiplier());
+                    finalDamage = Mathf.Max(1, Mathf.RoundToInt(damage * mult));
+                }
+
+                damageable.TakeDamage(finalDamage, transform.position, knockbackForceOnEnemy);
+                if (CoreManager.Instance != null)
+                {
+                    CoreManager.Instance.AddCorePoint();
+                }
+                else if (!s_warnedMissingCoreManagerForPoints)
+                {
+                    s_warnedMissingCoreManagerForPoints = true;
+                    Debug.LogWarning("[Projectile] CoreManager.Instance is null, so enemy hits cannot award core points in this scene.");
+                }
                 Impact();
                 return;
             }
@@ -191,12 +308,23 @@ public class Projectile : MonoBehaviour
             var playerHealth = other.GetComponentInParent<PlayerHealth>();
             if (playerHealth != null)
             {
+                BasePlayerController playerController = playerHealth.GetComponent<BasePlayerController>();
+                if (playerController != null && playerController.OnIncomingProjectile(this, other))
+                    return;
+
                 Debug.Log($"Projectile dealing {damage} damage to Player");
                 playerHealth.TakeDamage(damage, transform.position, knockbackForceOnPlayer);
                 Impact();
                 return;
             }
         }
+
+        if (TryHandleEnvironmentBounce(other))
+            return;
+
+        // Non-bouncing projectiles dissipate when colliding with non-target colliders.
+        if (travelType != ProjectileTravelType.Bouncing || _activeBouncePattern != ProjectileBouncePattern.RicochetReverse)
+            Dissipate();
     }
 
     private void Impact()
@@ -217,7 +345,54 @@ public class Projectile : MonoBehaviour
 
     void SetImpactTriggerSafe()
     {
-        SetAnimatorTriggerSafe(triggerImpactedProjectile);
+        if (!autoDriveAnimatorTriggers) return;
+        SetAnimatorTriggerSafe(triggerOnHit);
+    }
+
+    Vector2 GetMoveDelta(float step)
+    {
+        if (travelType != ProjectileTravelType.Bouncing)
+            return moveDirection * step;
+
+        if (!useAllBounceForms)
+            _activeBouncePattern = defaultBouncePattern;
+
+        if (_activeBouncePattern == ProjectileBouncePattern.RicochetReverse)
+            return moveDirection * step;
+
+        // Forward bounce modes: keep forward horizontal travel and add procedural vertical hop.
+        float horizontalSign = moveDirection.x >= 0f ? 1f : -1f;
+        float horizontalStep = step * horizontalSign;
+        _bounceHorizontalTravel += Mathf.Abs(horizontalStep);
+
+        float wavelength = Mathf.Max(0.1f, forwardBounceWavelength);
+        float bounceHeight = _activeBouncePattern == ProjectileBouncePattern.HighForward
+            ? Mathf.Max(0f, highForwardBounceHeight)
+            : Mathf.Max(0f, lowForwardBounceHeight);
+        float bouncePhase = (_bounceHorizontalTravel / wavelength) * Mathf.PI;
+        float yOffset = Mathf.Abs(Mathf.Sin(bouncePhase)) * bounceHeight;
+        float targetY = _bounceBaseY + yOffset;
+        float deltaY = targetY - _rb.position.y;
+        return new Vector2(horizontalStep, deltaY);
+    }
+
+    bool TryHandleEnvironmentBounce(Collider2D other)
+    {
+        if (travelType != ProjectileTravelType.Bouncing) return false;
+        if (_activeBouncePattern != ProjectileBouncePattern.RicochetReverse) return false;
+        if (other == null) return false;
+
+        int maxReversals = Mathf.Max(1, maxRicochetReversals);
+        if (_ricochetReversalCount >= maxReversals)
+        {
+            Dissipate();
+            return true;
+        }
+
+        _ricochetReversalCount++;
+        moveDirection = -moveDirection;
+        SetDirection(moveDirection);
+        return true;
     }
 
     // --- Static limit per type ---

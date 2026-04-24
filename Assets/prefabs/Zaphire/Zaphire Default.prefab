@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 879548081328515302}
   m_Layer: 0
-  m_Name: FirePoint
+  m_Name: FirePoint 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69,6 +69,7 @@ Transform:
   m_Children:
   - {fileID: 6570562420950346419}
   - {fileID: 879548081328515302}
+  - {fileID: 285838694461015838}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2326043476232701159
@@ -120,7 +121,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6650192905301674001, guid: 25441ccbf894b1949ba687e6c7e3d5e8, type: 3}
+  m_Sprite: {fileID: 7030599524256203621, guid: c7138346416d2c544945c4dd51f65349, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -168,13 +169,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.26, y: 3.4004529}
+    oldSize: {x: 2.62, y: 3.7909257}
     newSize: {x: 3.26, y: 3.4004529}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 3}
+  m_Size: {x: 1, y: 3.3}
   m_EdgeRadius: 0
 --- !u!50 &9008292680296763661
 Rigidbody2D:
@@ -225,14 +226,82 @@ MonoBehaviour:
   fallMultiplier: 5
   groundCheckRadius: 0.8
   sprintMoveSpeed: 17
-  dashSpeed: 50
-  dashDuration: 0.2
+  regularDashSpeed: 70
+  regularDashDistance: 10
   dashCooldown: 0.001
+  chargedDashSpeed: 80
+  chargedDashDistance: 21
+  chargedDashDamage: 20
+  chargedDashKnockbackForceOnEnemy: 8
+  chargedDashPhaseThroughLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  chargedDashHitRadius: 0.7
+  chargedDashDamageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   attackCooldown: 0
   lightAttackProjectilePrefab: {fileID: 2801636139909453805, guid: 2231fa5debf24e4478c72132c4f9f3e9, type: 3}
+  heavyAttackProjectilePrefab: {fileID: 2801636139909453805, guid: 8d2ba3c7d24f63a459e49fb58201757a, type: 3}
   projectileFirePoint: {fileID: 879548081328515302}
+  projectileFirePoint2: {fileID: 285838694461015838}
+  lightAttackEndDelay: 0.6
+  heavyAttackEndDelay: 0.8
+  lightAttackInputMinInterval: 0.05
+  lightAttackChainAttackTimer: 0.12
+  heavyAttackInputMinInterval: 0.05
+  heavyAttackChainAttackTimer: 0.15
+  airAttackVerticalSpeedThreshold: 0.12
+  hurtStunDuration: 2
+  hurtKnockbackDistance: 2
+  hurtKnockbackTravelTime: 0.2
+  hurtTriggerName: Hurt
+  hurtStateName: Zaphire got hit
+  hurtAnimationReplayInterval: 0.2
+  heavyAttackFirePoint1ProjectilePrefab: {fileID: 2801636139909453805, guid: 8d2ba3c7d24f63a459e49fb58201757a, type: 3}
+  heavyAttackFirePoint2ProjectilePrefab: {fileID: 2801636139909453805, guid: 8d2ba3c7d24f63a459e49fb58201757a, type: 3}
+  heavyAttackStrongProjectilePrefab: {fileID: 2801636139909453805, guid: 8d2ba3c7d24f63a459e49fb58201757a, type: 3}
+  heavyProjectileCount: 2
+  heavyAttackCoreCost: 2
+  heavyProjectileVerticalSpacing: 4
+  heavyProjectileDelayAfterAnimation: 0.000001
+  heavyFreezeMinDuration: 0.3
+  heavyUnfreezeDelayAfterSpawn: 0.3
+  useDelayedHeavyProjectileSpawn: 1
+  heavyFreezePhaseThroughLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   healingCoreHoldDuration: 1.5
   powerCoreHoldDuration: 1.5
+  showCoreBurstOutline: 1
+  coreBurstOutlineColor: {r: 0, g: 1, b: 0, a: 1}
+  coreBurstOutlineMinAlpha: 0.25
+  coreBurstOutlineMaxAlpha: 1.5
+  coreBurstOutlinePulseSpeed: 2.5
+  coreBurstOutlineScale: 1.06
+  showWeakenedOutline: 1
+  weakenedOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  weakenedOutlineMinAlpha: 0.2
+  weakenedOutlineMaxAlpha: 1.2
+  weakenedOutlinePulseSpeed: 2
+  weakenedOutlineScale: 1.05
+  coreBurstAirFallDelayAfterAnimation: 0.5
+  coreBurstAnimationDuration: 1
+  coreBurstCastFreezeDuration: 0.2
+  coreBurstCastReplayInterval: 0.05
+  showCoreBurstAfterimages: 1
+  coreBurstAfterimageColor: {r: 0, g: 1, b: 0, a: 1}
+  coreBurstAfterimage1Delay: 0.1
+  coreBurstAfterimage2Delay: 0.2
+  coreBurstAfterimage1Alpha: 0.636
+  coreBurstAfterimage2Alpha: 0.429
+  coreBurstAfterimage1Brightness: 1
+  coreBurstAfterimage2Brightness: 1
+  showCoreBurstAfterimageGlow: 1
+  coreBurstAfterimageGlowColor: {r: 0, g: 1, b: 0, a: 1}
+  coreBurstAfterimageGlowScale: 1.186
+  coreBurstAfterimage1GlowStrength: 2.57
+  coreBurstAfterimage2GlowStrength: 2.12
 --- !u!95 &7473531857077365538
 Animator:
   serializedVersion: 7
@@ -282,12 +351,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
   currentHealth: 100
-  damageFlickerDuration: 0.7
+  damageFlickerDuration: 1
   damageFlickerColor: {r: 1, g: 0, b: 0, a: 1}
   healingCoreFlickerDuration: 0.6
   healingCoreFlickerColor: {r: 0, g: 1, b: 0, a: 1}
   powerCoreFlickerDuration: 0.6
   powerCoreFlickerColor: {r: 0.96183205, g: 1, b: 0, a: 1}
+  flickerGlowScale: 1.6
+  flickerRate: 12
   defaultKnockbackForce: 2
   rb: {fileID: 9008292680296763661}
   spriteRenderer: {fileID: 2326043476232701159}
@@ -316,7 +387,38 @@ Transform:
   m_GameObject: {fileID: 7993359923800147972}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.69, y: -1.82, z: 0}
+  m_LocalPosition: {x: 0.69, y: -1.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2940096264278116919}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8018270996463346426
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 285838694461015838}
+  m_Layer: 0
+  m_Name: FirePoint 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &285838694461015838
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8018270996463346426}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.37, y: -0.333, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
