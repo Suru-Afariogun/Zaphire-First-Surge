@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 5c377a446c9dd0d418e8b887476a5b98
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5757453703058326833
+    second: Character Select screen components choose your character text_0
+  - first:
+      213: -770258206599615338
+    second: Character Select screen components choose your character text_1
+  - first:
+      213: -8414975234522529250
+    second: Character Select screen components choose your character text_2
+  - first:
+      213: 1910442299192120878
+    second: Character Select screen components choose your character text_3
+  - first:
+      213: -527311346433131074
+    second: Character Select screen components choose your character text_4
+  - first:
+      213: -1832299072153782557
+    second: Character Select screen components choose your character text_5
+  - first:
+      213: -9211781352262541040
+    second: Character Select screen components choose your character text_6
+  - first:
+      213: -2248266848293988995
+    second: Character Select screen components choose your character text_7
+  - first:
+      213: -2239085546048531753
+    second: Character Select screen components choose your character text_8
+  - first:
+      213: -7631343110769022474
+    second: Character Select screen components choose your character text_9
+  - first:
+      213: 6536546313006371960
+    second: Character Select screen components choose your character text_10
+  - first:
+      213: 7278241171842319988
+    second: Character Select screen components choose your character text_11
+  - first:
+      213: -379008774499902481
+    second: Character Select screen components choose your character text_12
+  - first:
+      213: 6519958313950935073
+    second: Character Select screen components choose your character text_13
+  - first:
+      213: 2176149780911052281
+    second: Character Select screen components choose your character text_14
+  - first:
+      213: 7526043142478450610
+    second: Character Select screen components choose your character text_15
+  - first:
+      213: -3403082140979502865
+    second: Character Select screen components choose your character text_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_0
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 893
+        width: 83
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1358c8d73a596ef40800000000000000
+      internalID: 5757453703058326833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_1
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 895
+        width: 91
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cec4afd3e7f45f0800000000000000
+      internalID: -770258206599615338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_2
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 893
+        width: 81
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e124390db90083b80800000000000000
+      internalID: -8414975234522529250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_3
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 893
+        width: 81
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e261a3f2621438a10800000000000000
+      internalID: 1910442299192120878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_4
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 893
+        width: 78
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdf1ddcf1d9ea8f0800000000000000
+      internalID: -527311346433131074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_5
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 895
+        width: 73
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6fef9a3bd5296e0800000000000000
+      internalID: -1832299072153782557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_6
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 895
+        width: 73
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 011e2dd8aad292080800000000000000
+      internalID: -9211781352262541040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_7
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 893
+        width: 81
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d75562b963d8cc0e0800000000000000
+      internalID: -2248266848293988995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_8
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 893
+        width: 87
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2d01e1f8b2de0e0800000000000000
+      internalID: -2239085546048531753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_9
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 895
+        width: 84
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9ec739fd5081690800000000000000
+      internalID: -7631343110769022474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_10
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 893
+        width: 83
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87452a45d3a76ba50800000000000000
+      internalID: 6536546313006371960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_11
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 895
+        width: 91
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476c845b8c1810560800000000000000
+      internalID: 7278241171842319988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_12
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 895
+        width: 159
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb5d25178d7dbaf0800000000000000
+      internalID: -379008774499902481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_13
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 895
+        width: 82
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1287665da8b8b7a50800000000000000
+      internalID: 6519958313950935073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_14
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 893
+        width: 152
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f55f3d22bc333e10800000000000000
+      internalID: 2176149780911052281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_15
+      rect:
+        serializedVersion: 2
+        x: 1563
+        y: 895
+        width: 73
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf41b70d50e17860800000000000000
+      internalID: 7526043142478450610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Character Select screen components choose your character text_16
+      rect:
+        serializedVersion: 2
+        x: 1619
+        y: 895
+        width: 84
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe0e075b2d2d5c0d0800000000000000
+      internalID: -3403082140979502865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Character Select screen components choose your character text_0: 5757453703058326833
+      Character Select screen components choose your character text_1: -770258206599615338
+      Character Select screen components choose your character text_10: 6536546313006371960
+      Character Select screen components choose your character text_11: 7278241171842319988
+      Character Select screen components choose your character text_12: -379008774499902481
+      Character Select screen components choose your character text_13: 6519958313950935073
+      Character Select screen components choose your character text_14: 2176149780911052281
+      Character Select screen components choose your character text_15: 7526043142478450610
+      Character Select screen components choose your character text_16: -3403082140979502865
+      Character Select screen components choose your character text_2: -8414975234522529250
+      Character Select screen components choose your character text_3: 1910442299192120878
+      Character Select screen components choose your character text_4: -527311346433131074
+      Character Select screen components choose your character text_5: -1832299072153782557
+      Character Select screen components choose your character text_6: -9211781352262541040
+      Character Select screen components choose your character text_7: -2248266848293988995
+      Character Select screen components choose your character text_8: -2239085546048531753
+      Character Select screen components choose your character text_9: -7631343110769022474
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

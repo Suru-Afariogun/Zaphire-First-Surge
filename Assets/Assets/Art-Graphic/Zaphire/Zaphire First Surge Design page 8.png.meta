@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 3b2db87c8cbf2734991121bfb515a3a4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4706441966124881638
+    second: Zaphire First Surge Design page 8_0
+  - first:
+      213: -7326505431120841444
+    second: Zaphire First Surge Design page 8_1
+  - first:
+      213: -1132493313115621255
+    second: Zaphire First Surge Design page 8_2
+  - first:
+      213: 4584405706078598529
+    second: Zaphire First Surge Design page 8_3
+  - first:
+      213: -9055772789887679438
+    second: Zaphire First Surge Design page 8_4
+  - first:
+      213: -3799757966068694033
+    second: Zaphire First Surge Design page 8_5
+  - first:
+      213: -2051736006521312746
+    second: Zaphire First Surge Design page 8_6
+  - first:
+      213: -282336373879570832
+    second: Zaphire First Surge Design page 8_7
+  - first:
+      213: -2547699939344862535
+    second: Zaphire First Surge Design page 8_8
+  - first:
+      213: 5011842947487083353
+    second: Zaphire First Surge Design page 8_9
+  - first:
+      213: 3354266371661794863
+    second: Zaphire First Surge Design page 8_10
+  - first:
+      213: 3801946883430018022
+    second: Zaphire First Surge Design page 8_11
+  - first:
+      213: 2293023049421410471
+    second: Zaphire First Surge Design page 8_12
+  - first:
+      213: 4756338066128383782
+    second: Zaphire First Surge Design page 8_13
+  - first:
+      213: 7264020109313751185
+    second: Zaphire First Surge Design page 8_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_0
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 3586
+        width: 423
+        height: 369
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e65dda4804a05140800000000000000
+      internalID: 4706441966124881638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_1
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 3582
+        width: 374
+        height: 369
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c15721db026035a90800000000000000
+      internalID: -7326505431120841444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_2
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 3577
+        width: 349
+        height: 370
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 978fc39f4539840f0800000000000000
+      internalID: -1132493313115621255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_3
+      rect:
+        serializedVersion: 2
+        x: 1553
+        y: 3572
+        width: 374
+        height: 369
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185b61153b41f9f30800000000000000
+      internalID: 4584405706078598529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_4
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 2779
+        width: 589
+        height: 668
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 234c81c80ae635280800000000000000
+      internalID: -9055772789887679438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_5
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 2764
+        width: 684
+        height: 439
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe3c308034c844bc0800000000000000
+      internalID: -3799757966068694033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_6
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 2765
+        width: 615
+        height: 490
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a2b6ef8f4c683e0800000000000000
+      internalID: -2051736006521312746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_7
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 2123
+        width: 444
+        height: 262
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e7cb75090f41cf0800000000000000
+      internalID: -282336373879570832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_8
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 2109
+        width: 350
+        height: 318
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b2b0194760c4acd0800000000000000
+      internalID: -2547699939344862535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_9
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 1381
+        width: 807
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ba30b5b94ad8540800000000000000
+      internalID: 5011842947487083353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_10
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 1398
+        width: 795
+        height: 389
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e80fc4e7fbc8e20800000000000000
+      internalID: 3354266371661794863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_11
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 724
+        width: 366
+        height: 361
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ebefb10c8a33c430800000000000000
+      internalID: 3801946883430018022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_12
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 87
+        width: 413
+        height: 440
+      alignment: 9
+      pivot: {x: 0.45, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0db82805472df10800000000000000
+      internalID: 2293023049421410471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_13
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 73
+        width: 417
+        height: 440
+      alignment: 9
+      pivot: {x: 0.34, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62f204f5548e10240800000000000000
+      internalID: 4756338066128383782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Design page 8_14
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 66
+        width: 478
+        height: 440
+      alignment: 9
+      pivot: {x: 0.55, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 198b0f09dcbfec460800000000000000
+      internalID: 7264020109313751185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 56125405c1c81a84398d52a133c7db4c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Zaphire First Surge Design page 8_0: 4706441966124881638
+      Zaphire First Surge Design page 8_1: -7326505431120841444
+      Zaphire First Surge Design page 8_10: 3354266371661794863
+      Zaphire First Surge Design page 8_11: 3801946883430018022
+      Zaphire First Surge Design page 8_12: 2293023049421410471
+      Zaphire First Surge Design page 8_13: 4756338066128383782
+      Zaphire First Surge Design page 8_14: 7264020109313751185
+      Zaphire First Surge Design page 8_2: -1132493313115621255
+      Zaphire First Surge Design page 8_3: 4584405706078598529
+      Zaphire First Surge Design page 8_4: -9055772789887679438
+      Zaphire First Surge Design page 8_5: -3799757966068694033
+      Zaphire First Surge Design page 8_6: -2051736006521312746
+      Zaphire First Surge Design page 8_7: -282336373879570832
+      Zaphire First Surge Design page 8_8: -2547699939344862535
+      Zaphire First Surge Design page 8_9: 5011842947487083353
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

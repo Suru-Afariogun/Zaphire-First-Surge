@@ -1,0 +1,2582 @@
+fileFormatVersion: 2
+guid: 400b6c46dbf049d4aa458dd800ae8bdd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3062540297050745243
+    second: hit effects for Zaphire First Surge_0
+  - first:
+      213: -6485051401268069742
+    second: hit effects for Zaphire First Surge_1
+  - first:
+      213: -62922765781178749
+    second: hit effects for Zaphire First Surge_2
+  - first:
+      213: -7473904159223304
+    second: hit effects for Zaphire First Surge_3
+  - first:
+      213: 6168706647020955755
+    second: hit effects for Zaphire First Surge_4
+  - first:
+      213: -5086441526252725617
+    second: hit effects for Zaphire First Surge_5
+  - first:
+      213: 9127484712597338452
+    second: hit effects for Zaphire First Surge_6
+  - first:
+      213: -4905653282606439548
+    second: hit effects for Zaphire First Surge_7
+  - first:
+      213: -1458919607635126986
+    second: hit effects for Zaphire First Surge_8
+  - first:
+      213: 5273335357231815810
+    second: hit effects for Zaphire First Surge_9
+  - first:
+      213: 8457929879863483261
+    second: hit effects for Zaphire First Surge_10
+  - first:
+      213: 4052184760901334357
+    second: hit effects for Zaphire First Surge_11
+  - first:
+      213: -5211813737271567970
+    second: hit effects for Zaphire First Surge_12
+  - first:
+      213: 1007993661888308077
+    second: hit effects for Zaphire First Surge_13
+  - first:
+      213: -5364664601429623779
+    second: hit effects for Zaphire First Surge_14
+  - first:
+      213: -1716692568998086101
+    second: hit effects for Zaphire First Surge_15
+  - first:
+      213: -6271529546278616867
+    second: hit effects for Zaphire First Surge_16
+  - first:
+      213: -1227031946971981650
+    second: hit effects for Zaphire First Surge_17
+  - first:
+      213: -1569727844456999763
+    second: hit effects for Zaphire First Surge_18
+  - first:
+      213: -5018788524943802608
+    second: hit effects for Zaphire First Surge_19
+  - first:
+      213: -1271813316676522623
+    second: hit effects for Zaphire First Surge_20
+  - first:
+      213: -2471863033387171102
+    second: hit effects for Zaphire First Surge_21
+  - first:
+      213: 5261300260823689163
+    second: hit effects for Zaphire First Surge_22
+  - first:
+      213: 4685007720095706824
+    second: hit effects for Zaphire First Surge_23
+  - first:
+      213: 2645377384704753240
+    second: hit effects for Zaphire First Surge_24
+  - first:
+      213: 9168477266880083632
+    second: hit effects for Zaphire First Surge_25
+  - first:
+      213: 2695659081789128314
+    second: hit effects for Zaphire First Surge_26
+  - first:
+      213: -8282256823966037140
+    second: hit effects for Zaphire First Surge_27
+  - first:
+      213: -5626312291621475857
+    second: hit effects for Zaphire First Surge_28
+  - first:
+      213: 1748201330638014608
+    second: hit effects for Zaphire First Surge_29
+  - first:
+      213: -3073034094380915139
+    second: hit effects for Zaphire First Surge_30
+  - first:
+      213: 3069861994125529382
+    second: hit effects for Zaphire First Surge_31
+  - first:
+      213: 7725469083695490350
+    second: hit effects for Zaphire First Surge_32
+  - first:
+      213: -7987908466319809293
+    second: hit effects for Zaphire First Surge_33
+  - first:
+      213: -6953487762630746696
+    second: hit effects for Zaphire First Surge_34
+  - first:
+      213: -7649899073671261432
+    second: hit effects for Zaphire First Surge_35
+  - first:
+      213: -114836942084257600
+    second: hit effects for Zaphire First Surge_36
+  - first:
+      213: 1111915584798277330
+    second: hit effects for Zaphire First Surge_37
+  - first:
+      213: -1508454289902625241
+    second: hit effects for Zaphire First Surge_38
+  - first:
+      213: 1031728838568644986
+    second: hit effects for Zaphire First Surge_39
+  - first:
+      213: -5756833164523190111
+    second: hit effects for Zaphire First Surge_40
+  - first:
+      213: 6244329557554091113
+    second: hit effects for Zaphire First Surge_41
+  - first:
+      213: 8196214269149210174
+    second: hit effects for Zaphire First Surge_42
+  - first:
+      213: -4603834536630316104
+    second: hit effects for Zaphire First Surge_43
+  - first:
+      213: 5774695484347117009
+    second: hit effects for Zaphire First Surge_44
+  - first:
+      213: -6629961260737099487
+    second: hit effects for Zaphire First Surge_45
+  - first:
+      213: -991500666210395108
+    second: hit effects for Zaphire First Surge_46
+  - first:
+      213: -7980021280001379916
+    second: hit effects for Zaphire First Surge_47
+  - first:
+      213: 4733237193064285845
+    second: hit effects for Zaphire First Surge_48
+  - first:
+      213: 3861826405746620632
+    second: hit effects for Zaphire First Surge_49
+  - first:
+      213: 7355731321809252090
+    second: hit effects for Zaphire First Surge_50
+  - first:
+      213: -958257670843533947
+    second: hit effects for Zaphire First Surge_51
+  - first:
+      213: 907748412376713590
+    second: hit effects for Zaphire First Surge_52
+  - first:
+      213: -3340664768701842797
+    second: hit effects for Zaphire First Surge_53
+  - first:
+      213: 8017024153040460977
+    second: hit effects for Zaphire First Surge_54
+  - first:
+      213: -8259639050137681359
+    second: hit effects for Zaphire First Surge_55
+  - first:
+      213: -4711949123396646604
+    second: hit effects for Zaphire First Surge_56
+  - first:
+      213: -2239680824145509899
+    second: hit effects for Zaphire First Surge_57
+  - first:
+      213: -3906790455034137030
+    second: hit effects for Zaphire First Surge_58
+  - first:
+      213: -8594627449885490768
+    second: hit effects for Zaphire First Surge_59
+  - first:
+      213: 7786261619250156136
+    second: hit effects for Zaphire First Surge_60
+  - first:
+      213: 8240521386373327426
+    second: hit effects for Zaphire First Surge_61
+  - first:
+      213: -1238676094732019647
+    second: hit effects for Zaphire First Surge_62
+  - first:
+      213: 1946624209834460479
+    second: hit effects for Zaphire First Surge_63
+  - first:
+      213: 4526066583771678370
+    second: hit effects for Zaphire First Surge_64
+  - first:
+      213: 7933495385151438223
+    second: hit effects for Zaphire First Surge_65
+  - first:
+      213: 5130509951923831404
+    second: hit effects for Zaphire First Surge_66
+  - first:
+      213: -7162850608392550288
+    second: hit effects for Zaphire First Surge_67
+  - first:
+      213: -2344186485378697999
+    second: hit effects for Zaphire First Surge_68
+  - first:
+      213: -1916867235189161275
+    second: hit effects for Zaphire First Surge_69
+  - first:
+      213: -4543585437590811677
+    second: hit effects for Zaphire First Surge_70
+  - first:
+      213: -3250563846330517111
+    second: hit effects for Zaphire First Surge_71
+  - first:
+      213: 5267851735128059147
+    second: hit effects for Zaphire First Surge_72
+  - first:
+      213: 8366125516102491907
+    second: hit effects for Zaphire First Surge_73
+  - first:
+      213: 4077770204255211597
+    second: hit effects for Zaphire First Surge_74
+  - first:
+      213: -6408586159953536964
+    second: hit effects for Zaphire First Surge_75
+  - first:
+      213: -5961812617483800090
+    second: hit effects for Zaphire First Surge_76
+  - first:
+      213: 2664335900031699805
+    second: hit effects for Zaphire First Surge_77
+  - first:
+      213: -6223281621019672613
+    second: hit effects for Zaphire First Surge_78
+  - first:
+      213: -4799383119111932959
+    second: hit effects for Zaphire First Surge_79
+  - first:
+      213: -4608394355687205653
+    second: hit effects for Zaphire First Surge_80
+  - first:
+      213: 2423593005927101627
+    second: hit effects for Zaphire First Surge_81
+  - first:
+      213: 4250195395745741165
+    second: hit effects for Zaphire First Surge_82
+  - first:
+      213: -1176709434098865245
+    second: hit effects for Zaphire First Surge_83
+  - first:
+      213: -4675501640706527623
+    second: hit effects for Zaphire First Surge_84
+  - first:
+      213: 8802674041567196062
+    second: hit effects for Zaphire First Surge_85
+  - first:
+      213: 1395120709124695289
+    second: hit effects for Zaphire First Surge_86
+  - first:
+      213: -8608564573363705516
+    second: hit effects for Zaphire First Surge_87
+  - first:
+      213: 8388152830047623528
+    second: hit effects for Zaphire First Surge_88
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_0
+      rect:
+        serializedVersion: 2
+        x: 1802
+        y: 2742
+        width: 105
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9967049c24508a20800000000000000
+      internalID: 3062540297050745243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_1
+      rect:
+        serializedVersion: 2
+        x: 1988
+        y: 2706
+        width: 184
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a744d1c187006a0800000000000000
+      internalID: -6485051401268069742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_2
+      rect:
+        serializedVersion: 2
+        x: 2310
+        y: 2775
+        width: 41
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386e351f314702ff0800000000000000
+      internalID: -62922765781178749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_3
+      rect:
+        serializedVersion: 2
+        x: 2317
+        y: 2794
+        width: 95
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f11185168275eff0800000000000000
+      internalID: -7473904159223304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_4
+      rect:
+        serializedVersion: 2
+        x: 2419
+        y: 2794
+        width: 24
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6866432306ab9550800000000000000
+      internalID: 6168706647020955755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_5
+      rect:
+        serializedVersion: 2
+        x: 2443
+        y: 2777
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a19e881645969b0800000000000000
+      internalID: -5086441526252725617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_6
+      rect:
+        serializedVersion: 2
+        x: 3196
+        y: 2602
+        width: 158
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4593c239cf65bae70800000000000000
+      internalID: 9127484712597338452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_7
+      rect:
+        serializedVersion: 2
+        x: 2333
+        y: 2753
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483a30ba45e9bebb0800000000000000
+      internalID: -4905653282606439548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_8
+      rect:
+        serializedVersion: 2
+        x: 2435
+        y: 2715
+        width: 80
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6355e07b850e0cbe0800000000000000
+      internalID: -1458919607635126986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_9
+      rect:
+        serializedVersion: 2
+        x: 2458
+        y: 2757
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c5f4d6196ae2940800000000000000
+      internalID: 5273335357231815810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_10
+      rect:
+        serializedVersion: 2
+        x: 2949
+        y: 2668
+        width: 118
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bdc68e96a906570800000000000000
+      internalID: 8457929879863483261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_11
+      rect:
+        serializedVersion: 2
+        x: 3607
+        y: 2721
+        width: 27
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55576c512904c3830800000000000000
+      internalID: 4052184760901334357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_12
+      rect:
+        serializedVersion: 2
+        x: 2316
+        y: 2714
+        width: 46
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e995d62f40beba7b0800000000000000
+      internalID: -5211813737271567970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_13
+      rect:
+        serializedVersion: 2
+        x: 3516
+        y: 2627
+        width: 136
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63a2b815ec1dfd00800000000000000
+      internalID: 1007993661888308077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_14
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 2622
+        width: 137
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1cbcacd7f1ec85b0800000000000000
+      internalID: -5364664601429623779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_15
+      rect:
+        serializedVersion: 2
+        x: 2358
+        y: 2678
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2af05434351d28e0800000000000000
+      internalID: -1716692568998086101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_16
+      rect:
+        serializedVersion: 2
+        x: 2402
+        y: 2677
+        width: 42
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd042bb0b1d07f8a0800000000000000
+      internalID: -6271529546278616867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_17
+      rect:
+        serializedVersion: 2
+        x: 3510
+        y: 2666
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea8dda002f4b8fee0800000000000000
+      internalID: -1227031946971981650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_18
+      rect:
+        serializedVersion: 2
+        x: 3620
+        y: 2664
+        width: 44
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4d91d97d4373ae0800000000000000
+      internalID: -1569727844456999763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_19
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 2623
+        width: 123
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ffaef5d6ea95ab0800000000000000
+      internalID: -5018788524943802608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_20
+      rect:
+        serializedVersion: 2
+        x: 3519
+        y: 2546
+        width: 149
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d62eed68c995ee0800000000000000
+      internalID: -1271813316676522623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_21
+      rect:
+        serializedVersion: 2
+        x: 3645
+        y: 2618
+        width: 39
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2c989eaad22bdd0800000000000000
+      internalID: -2471863033387171102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_22
+      rect:
+        serializedVersion: 2
+        x: 3651
+        y: 2625
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7e01f26b4e30940800000000000000
+      internalID: 5261300260823689163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_23
+      rect:
+        serializedVersion: 2
+        x: 3508
+        y: 2550
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ce644ef2bd740140800000000000000
+      internalID: 4685007720095706824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_24
+      rect:
+        serializedVersion: 2
+        x: 3587
+        y: 2538
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ebd2037b446b420800000000000000
+      internalID: 2645377384704753240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_25
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 2136
+        width: 118
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6b1af5f79fc3f70800000000000000
+      internalID: 9168477266880083632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_26
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 2062
+        width: 157
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7eb89517a7e86520800000000000000
+      internalID: 2695659081789128314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_27
+      rect:
+        serializedVersion: 2
+        x: 2343
+        y: 2077
+        width: 134
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b03f4cc438f0d80800000000000000
+      internalID: -8282256823966037140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_28
+      rect:
+        serializedVersion: 2
+        x: 2435
+        y: 2172
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9ec7eb7c25be1b0800000000000000
+      internalID: -5626312291621475857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_29
+      rect:
+        serializedVersion: 2
+        x: 3547
+        y: 2115
+        width: 98
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0984b8c09dbd24810800000000000000
+      internalID: 1748201330638014608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_30
+      rect:
+        serializedVersion: 2
+        x: 3563
+        y: 2157
+        width: 30
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36e2c5d5c36a55d0800000000000000
+      internalID: -3073034094380915139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_31
+      rect:
+        serializedVersion: 2
+        x: 3627
+        y: 2147
+        width: 13
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621135508375a9a20800000000000000
+      internalID: 3069861994125529382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_32
+      rect:
+        serializedVersion: 2
+        x: 3219
+        y: 2027
+        width: 185
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25aee84331663b60800000000000000
+      internalID: 7725469083695490350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_33
+      rect:
+        serializedVersion: 2
+        x: 3641
+        y: 2148
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f42ca6529f352190800000000000000
+      internalID: -7987908466319809293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_34
+      rect:
+        serializedVersion: 2
+        x: 3651
+        y: 2116
+        width: 24
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd5e5698bf308f90800000000000000
+      internalID: -6953487762630746696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_35
+      rect:
+        serializedVersion: 2
+        x: 3669
+        y: 2133
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8031c3ac25916d590800000000000000
+      internalID: -7649899073671261432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_36
+      rect:
+        serializedVersion: 2
+        x: 2336
+        y: 2120
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8c9fbd864086ef0800000000000000
+      internalID: -114836942084257600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_37
+      rect:
+        serializedVersion: 2
+        x: 3532
+        y: 2117
+        width: 33
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de3f1c45515e6f00800000000000000
+      internalID: 1111915584798277330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_38
+      rect:
+        serializedVersion: 2
+        x: 3676
+        y: 2133
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e9072c0d4e01be0800000000000000
+      internalID: -1508454289902625241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_39
+      rect:
+        serializedVersion: 2
+        x: 2445
+        y: 2114
+        width: 45
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71196f89ef615e00800000000000000
+      internalID: 1031728838568644986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_40
+      rect:
+        serializedVersion: 2
+        x: 3034
+        y: 2063
+        width: 105
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a84865ecbe9b10b0800000000000000
+      internalID: -5756833164523190111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_41
+      rect:
+        serializedVersion: 2
+        x: 3541
+        y: 2097
+        width: 41
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964db7216a058a650800000000000000
+      internalID: 6244329557554091113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_42
+      rect:
+        serializedVersion: 2
+        x: 3674
+        y: 2098
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3660afc37dceb170800000000000000
+      internalID: 8196214269149210174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_43
+      rect:
+        serializedVersion: 2
+        x: 3693
+        y: 2100
+        width: 34
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3997f81e4eb10c0800000000000000
+      internalID: -4603834536630316104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_44
+      rect:
+        serializedVersion: 2
+        x: 3704
+        y: 2099
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ddef8682f6d32050800000000000000
+      internalID: 5774695484347117009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_45
+      rect:
+        serializedVersion: 2
+        x: 2342
+        y: 1997
+        width: 150
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1290a234c55adf3a0800000000000000
+      internalID: -6629961260737099487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_46
+      rect:
+        serializedVersion: 2
+        x: 2468
+        y: 2066
+        width: 40
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c57f3b56b7d32f0800000000000000
+      internalID: -991500666210395108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_47
+      rect:
+        serializedVersion: 2
+        x: 2475
+        y: 2074
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1b5710de4414190800000000000000
+      internalID: -7980021280001379916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_48
+      rect:
+        serializedVersion: 2
+        x: 3564
+        y: 2075
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596834a3626dfa140800000000000000
+      internalID: 4733237193064285845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_49
+      rect:
+        serializedVersion: 2
+        x: 3666
+        y: 2036
+        width: 81
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d830cab7a6f79530800000000000000
+      internalID: 3861826405746620632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_50
+      rect:
+        serializedVersion: 2
+        x: 3526
+        y: 2046
+        width: 43
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afea7a33aaec41660800000000000000
+      internalID: 7355731321809252090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_51
+      rect:
+        serializedVersion: 2
+        x: 3547
+        y: 2035
+        width: 46
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 585f316b9b593b2f0800000000000000
+      internalID: -958257670843533947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_52
+      rect:
+        serializedVersion: 2
+        x: 3704
+        y: 2035
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67983212f58f89c00800000000000000
+      internalID: 907748412376713590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_53
+      rect:
+        serializedVersion: 2
+        x: 2330
+        y: 2003
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a3ddba71393a1d0800000000000000
+      internalID: -3340664768701842797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_54
+      rect:
+        serializedVersion: 2
+        x: 2410
+        y: 1989
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc14bdbdf0324f60800000000000000
+      internalID: 8017024153040460977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_55
+      rect:
+        serializedVersion: 2
+        x: 3544
+        y: 1988
+        width: 43
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132499b9b0edf5d80800000000000000
+      internalID: -8259639050137681359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_56
+      rect:
+        serializedVersion: 2
+        x: 3589
+        y: 2001
+        width: 36
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439ca3cbc3bcb9eb0800000000000000
+      internalID: -4711949123396646604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_57
+      rect:
+        serializedVersion: 2
+        x: 3627
+        y: 1982
+        width: 6
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f18d82282e0be0e0800000000000000
+      internalID: -2239680824145509899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_58
+      rect:
+        serializedVersion: 2
+        x: 3631
+        y: 1998
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36bdcbb7ca48c9c0800000000000000
+      internalID: -3906790455034137030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_59
+      rect:
+        serializedVersion: 2
+        x: 3643
+        y: 1999
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b101c0eedfb9b880800000000000000
+      internalID: -8594627449885490768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_60
+      rect:
+        serializedVersion: 2
+        x: 3673
+        y: 1997
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862d9a770bb5e0c60800000000000000
+      internalID: 7786261619250156136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_61
+      rect:
+        serializedVersion: 2
+        x: 3681
+        y: 2013
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24aaace6a863c5270800000000000000
+      internalID: 8240521386373327426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_62
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 1344
+        width: 301
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148dab597a65fcee0800000000000000
+      internalID: -1238676094732019647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_63
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 1239
+        width: 529
+        height: 408
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f35cb5ab76cc30b10800000000000000
+      internalID: 1946624209834460479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_64
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 1441
+        width: 122
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a60a7be391dfce30800000000000000
+      internalID: 4526066583771678370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_65
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 1493
+        width: 274
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8df623f400791e60800000000000000
+      internalID: 7933495385151438223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_66
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 1496
+        width: 67
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62c6016e9b333740800000000000000
+      internalID: 5130509951923831404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_67
+      rect:
+        serializedVersion: 2
+        x: 1917
+        y: 1444
+        width: 79
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07842937251789c90800000000000000
+      internalID: -7162850608392550288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_68
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 1377
+        width: 32
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f43bb3cfc6c77fd0800000000000000
+      internalID: -2344186485378697999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_69
+      rect:
+        serializedVersion: 2
+        x: 1894
+        y: 1265
+        width: 361
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c207f4d76be565e0800000000000000
+      internalID: -1916867235189161275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_70
+      rect:
+        serializedVersion: 2
+        x: 1958
+        y: 1391
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eb03c11e11f1f0c0800000000000000
+      internalID: -4543585437590811677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_71
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 1262
+        width: 130
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989fdbb676da3e2d0800000000000000
+      internalID: -3250563846330517111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_72
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1161
+        width: 99
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0dabb92e3b2b1940800000000000000
+      internalID: 5267851735128059147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_73
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 1164
+        width: 90
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30fde9dc4d27a1470800000000000000
+      internalID: 8366125516102491907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_74
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 1227
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40dd445566279830800000000000000
+      internalID: 4077770204255211597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_75
+      rect:
+        serializedVersion: 2
+        x: 1799
+        y: 1156
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c381c7777d02017a0800000000000000
+      internalID: -6408586159953536964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_76
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 476
+        width: 351
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1bf6de203634da0800000000000000
+      internalID: -5961812617483800090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_77
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 256
+        width: 468
+        height: 586
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5bc5b3826f99f420800000000000000
+      internalID: 2664335900031699805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_78
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 298
+        width: 399
+        height: 378
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfb7e9865672a9a0800000000000000
+      internalID: -6223281621019672613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_79
+      rect:
+        serializedVersion: 2
+        x: 2008
+        y: 582
+        width: 78
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3b35c3b7a256db0800000000000000
+      internalID: -4799383119111932959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_80
+      rect:
+        serializedVersion: 2
+        x: 3197
+        y: 626
+        width: 152
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be45954ffb1bb00c0800000000000000
+      internalID: -4608394355687205653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_81
+      rect:
+        serializedVersion: 2
+        x: 3613
+        y: 627
+        width: 142
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb4f7668ff452a120800000000000000
+      internalID: 2423593005927101627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_82
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 425
+        width: 39
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69fc65a13abbfa30800000000000000
+      internalID: 4250195395745741165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_83
+      rect:
+        serializedVersion: 2
+        x: 2035
+        y: 410
+        width: 134
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abafa0110d7bafe0800000000000000
+      internalID: -1176709434098865245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_84
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 63
+        width: 447
+        height: 238
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e6ee697084d1fb0800000000000000
+      internalID: -4675501640706527623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_85
+      rect:
+        serializedVersion: 2
+        x: 2106
+        y: 268
+        width: 117
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e933a29f661692a70800000000000000
+      internalID: 8802674041567196062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_86
+      rect:
+        serializedVersion: 2
+        x: 3062
+        y: 144
+        width: 918
+        height: 242
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f42b2ea4e67c5310800000000000000
+      internalID: 1395120709124695289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_87
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 80
+        width: 81
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459e4a2712c388880800000000000000
+      internalID: -8608564573363705516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_88
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 39
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8691dac7e84b86470800000000000000
+      internalID: 8388152830047623528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_89
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 1075
+        width: 811
+        height: 665
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0511261b630ef7a48bf713bfb273ad61
+      internalID: -997993867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_90
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 10
+        width: 613
+        height: 765
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9950c50e45b9e1478add3698bc60e83
+      internalID: -1029489436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_91
+      rect:
+        serializedVersion: 2
+        x: 2293
+        y: 1945
+        width: 246
+        height: 339
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f53cba8758920324488f1dbfb36cc074
+      internalID: 1127316393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_92
+      rect:
+        serializedVersion: 2
+        x: 2246
+        y: 2624
+        width: 326
+        height: 332
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef5f511560f033b41b6317bbddacc1aa
+      internalID: -743031616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_93
+      rect:
+        serializedVersion: 2
+        x: 3484
+        y: 2497
+        width: 246
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 486cd0285ab73974da3ca56b520c262a
+      internalID: -1776850923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hit effects for Zaphire First Surge_94
+      rect:
+        serializedVersion: 2
+        x: 3504
+        y: 1945
+        width: 292
+        height: 299
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a586588f07ef55e44a1152857a9474ad
+      internalID: 2078760929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 53b83ed501922de489ae23da7659a22b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hit effects for Zaphire First Surge_0: 3062540297050745243
+      hit effects for Zaphire First Surge_1: -6485051401268069742
+      hit effects for Zaphire First Surge_10: 8457929879863483261
+      hit effects for Zaphire First Surge_11: 4052184760901334357
+      hit effects for Zaphire First Surge_12: -5211813737271567970
+      hit effects for Zaphire First Surge_13: 1007993661888308077
+      hit effects for Zaphire First Surge_14: -5364664601429623779
+      hit effects for Zaphire First Surge_15: -1716692568998086101
+      hit effects for Zaphire First Surge_16: -6271529546278616867
+      hit effects for Zaphire First Surge_17: -1227031946971981650
+      hit effects for Zaphire First Surge_18: -1569727844456999763
+      hit effects for Zaphire First Surge_19: -5018788524943802608
+      hit effects for Zaphire First Surge_2: -62922765781178749
+      hit effects for Zaphire First Surge_20: -1271813316676522623
+      hit effects for Zaphire First Surge_21: -2471863033387171102
+      hit effects for Zaphire First Surge_22: 5261300260823689163
+      hit effects for Zaphire First Surge_23: 4685007720095706824
+      hit effects for Zaphire First Surge_24: 2645377384704753240
+      hit effects for Zaphire First Surge_25: 9168477266880083632
+      hit effects for Zaphire First Surge_26: 2695659081789128314
+      hit effects for Zaphire First Surge_27: -8282256823966037140
+      hit effects for Zaphire First Surge_28: -5626312291621475857
+      hit effects for Zaphire First Surge_29: 1748201330638014608
+      hit effects for Zaphire First Surge_3: -7473904159223304
+      hit effects for Zaphire First Surge_30: -3073034094380915139
+      hit effects for Zaphire First Surge_31: 3069861994125529382
+      hit effects for Zaphire First Surge_32: 7725469083695490350
+      hit effects for Zaphire First Surge_33: -7987908466319809293
+      hit effects for Zaphire First Surge_34: -6953487762630746696
+      hit effects for Zaphire First Surge_35: -7649899073671261432
+      hit effects for Zaphire First Surge_36: -114836942084257600
+      hit effects for Zaphire First Surge_37: 1111915584798277330
+      hit effects for Zaphire First Surge_38: -1508454289902625241
+      hit effects for Zaphire First Surge_39: 1031728838568644986
+      hit effects for Zaphire First Surge_4: 6168706647020955755
+      hit effects for Zaphire First Surge_40: -5756833164523190111
+      hit effects for Zaphire First Surge_41: 6244329557554091113
+      hit effects for Zaphire First Surge_42: 8196214269149210174
+      hit effects for Zaphire First Surge_43: -4603834536630316104
+      hit effects for Zaphire First Surge_44: 5774695484347117009
+      hit effects for Zaphire First Surge_45: -6629961260737099487
+      hit effects for Zaphire First Surge_46: -991500666210395108
+      hit effects for Zaphire First Surge_47: -7980021280001379916
+      hit effects for Zaphire First Surge_48: 4733237193064285845
+      hit effects for Zaphire First Surge_49: 3861826405746620632
+      hit effects for Zaphire First Surge_5: -5086441526252725617
+      hit effects for Zaphire First Surge_50: 7355731321809252090
+      hit effects for Zaphire First Surge_51: -958257670843533947
+      hit effects for Zaphire First Surge_52: 907748412376713590
+      hit effects for Zaphire First Surge_53: -3340664768701842797
+      hit effects for Zaphire First Surge_54: 8017024153040460977
+      hit effects for Zaphire First Surge_55: -8259639050137681359
+      hit effects for Zaphire First Surge_56: -4711949123396646604
+      hit effects for Zaphire First Surge_57: -2239680824145509899
+      hit effects for Zaphire First Surge_58: -3906790455034137030
+      hit effects for Zaphire First Surge_59: -8594627449885490768
+      hit effects for Zaphire First Surge_6: 9127484712597338452
+      hit effects for Zaphire First Surge_60: 7786261619250156136
+      hit effects for Zaphire First Surge_61: 8240521386373327426
+      hit effects for Zaphire First Surge_62: -1238676094732019647
+      hit effects for Zaphire First Surge_63: 1946624209834460479
+      hit effects for Zaphire First Surge_64: 4526066583771678370
+      hit effects for Zaphire First Surge_65: 7933495385151438223
+      hit effects for Zaphire First Surge_66: 5130509951923831404
+      hit effects for Zaphire First Surge_67: -7162850608392550288
+      hit effects for Zaphire First Surge_68: -2344186485378697999
+      hit effects for Zaphire First Surge_69: -1916867235189161275
+      hit effects for Zaphire First Surge_7: -4905653282606439548
+      hit effects for Zaphire First Surge_70: -4543585437590811677
+      hit effects for Zaphire First Surge_71: -3250563846330517111
+      hit effects for Zaphire First Surge_72: 5267851735128059147
+      hit effects for Zaphire First Surge_73: 8366125516102491907
+      hit effects for Zaphire First Surge_74: 4077770204255211597
+      hit effects for Zaphire First Surge_75: -6408586159953536964
+      hit effects for Zaphire First Surge_76: -5961812617483800090
+      hit effects for Zaphire First Surge_77: 2664335900031699805
+      hit effects for Zaphire First Surge_78: -6223281621019672613
+      hit effects for Zaphire First Surge_79: -4799383119111932959
+      hit effects for Zaphire First Surge_8: -1458919607635126986
+      hit effects for Zaphire First Surge_80: -4608394355687205653
+      hit effects for Zaphire First Surge_81: 2423593005927101627
+      hit effects for Zaphire First Surge_82: 4250195395745741165
+      hit effects for Zaphire First Surge_83: -1176709434098865245
+      hit effects for Zaphire First Surge_84: -4675501640706527623
+      hit effects for Zaphire First Surge_85: 8802674041567196062
+      hit effects for Zaphire First Surge_86: 1395120709124695289
+      hit effects for Zaphire First Surge_87: -8608564573363705516
+      hit effects for Zaphire First Surge_88: 8388152830047623528
+      hit effects for Zaphire First Surge_89: -997993867
+      hit effects for Zaphire First Surge_9: 5273335357231815810
+      hit effects for Zaphire First Surge_90: -1029489436
+      hit effects for Zaphire First Surge_91: 1127316393
+      hit effects for Zaphire First Surge_92: -743031616
+      hit effects for Zaphire First Surge_93: -1776850923
+      hit effects for Zaphire First Surge_94: 2078760929
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

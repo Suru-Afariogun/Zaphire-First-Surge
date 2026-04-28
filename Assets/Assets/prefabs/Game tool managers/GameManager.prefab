@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2690505096438320613
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 503253189810908909}
+  - component: {fileID: 812031139966989356}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &503253189810908909
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2690505096438320613}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 520.08795, y: 175.34727, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &812031139966989356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2690505096438320613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80bcc3dfab4a4b64abea67ee7a044e9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  selectedSaveFile: 
+  selectedBoss: 
+  playableCharacters:
+  - characterId: Zaphire
+    playerPrefab: {fileID: 4449590928875546672, guid: 364c9d836b086eb49bd7c626a88b92af, type: 3}
+    styleVariantPrefabs:
+    - {fileID: 4449590928875546672, guid: 364c9d836b086eb49bd7c626a88b92af, type: 3}
+  - characterId: Bubble Blum
+    playerPrefab: {fileID: 5529368781075787984, guid: c668286dd2723b04cacbfdb85ec33049, type: 3}
+    styleVariantPrefabs:
+    - {fileID: 5529368781075787984, guid: c668286dd2723b04cacbfdb85ec33049, type: 3}
+  selectedPlayableCharacterId: 
+  selectedCombatStyle: 
+  CombatStylePrefabs:
+  - {fileID: 4449590928875546672, guid: 364c9d836b086eb49bd7c626a88b92af, type: 3}
+  - {fileID: 5529368781075787984, guid: c668286dd2723b04cacbfdb85ec33049, type: 3}
+  additionalCombatStylesForTesting: []
+  gameOverPopupPrefab: {fileID: 2426545818996130557, guid: e3cebcceb0bf7ab4384c4a5e2c3a4f61, type: 3}
+  gameOverCanvasName: Game Over Canvas
+  pausePopupPrefab: {fileID: 4668981586548408773, guid: baec8f5bb98aaab46bbafda8f7d0d35f, type: 3}
+  pauseCanvasName: Pause Canvas
+  currentLives: 3
+  currentSceneName: 
