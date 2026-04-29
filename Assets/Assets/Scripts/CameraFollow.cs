@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Simple 2D camera follow for the player.
@@ -32,12 +31,9 @@ public class CameraFollow : MonoBehaviour
     [Tooltip("Target aspect ratio (width/height). 16:9 ≈ 1.78.")]
     public float targetAspectRatio = 16f / 9f;
 
-    [Header("Test room — background bounds")]
-    [Tooltip("When the active scene name matches, apply clamp + edge freeze (see below).")]
-    public string testRoomSceneName = "Test room";
-
-    [Tooltip("SpriteRenderer, Collider2D, or Renderer whose world bounds define the playable art. Assign on the Test room camera.")]
-    public Component backgroundBoundsSource;
+    [Header("Background bounds")]
+    [Tooltip("GameObject that defines playable background bounds. The camera will use SpriteRenderer, Renderer, Collider2D, or Collider on this object (or children).")]
+    public GameObject backgroundBoundsObject;
 
     [Tooltip("Camera view must stay inside this rect; player follow is clamped so the orthographic frustum does not show past the art.")]
     public bool clampCameraViewToBackgroundBounds = true;
@@ -109,11 +105,10 @@ public class CameraFollow : MonoBehaviour
         }
 
         Camera cam = GetComponent<Camera>();
-        bool testRoom = IsTestRoom();
         Bounds bg = default;
-        bool haveBounds = testRoom && TryGetBackgroundBounds(out bg) && backgroundBoundsSource != null;
+        bool haveBounds = TryGetBackgroundBounds(out bg);
 
-        if (!testRoom || !haveBounds)
+        if (!haveBounds)
             _followFrozen = false;
 
         float distToEdge = -1f;
@@ -162,34 +157,33 @@ public class CameraFollow : MonoBehaviour
             transform.position = ClampCameraCenterToBackground(transform.position, bg, cam);
     }
 
-    bool IsTestRoom()
-    {
-        return string.Equals(SceneManager.GetActiveScene().name, testRoomSceneName, System.StringComparison.Ordinal);
-    }
-
     bool TryGetBackgroundBounds(out Bounds bounds)
     {
         bounds = default;
-        if (backgroundBoundsSource == null) return false;
+        if (backgroundBoundsObject == null) return false;
 
-        if (backgroundBoundsSource is SpriteRenderer sr)
+        SpriteRenderer sr = backgroundBoundsObject.GetComponentInChildren<SpriteRenderer>(true);
+        if (sr != null)
         {
             bounds = sr.bounds;
             return true;
         }
-        if (backgroundBoundsSource is Renderer r)
-        {
-            bounds = r.bounds;
-            return true;
-        }
-        if (backgroundBoundsSource is Collider2D c2)
+        Collider2D c2 = backgroundBoundsObject.GetComponentInChildren<Collider2D>(true);
+        if (c2 != null)
         {
             bounds = c2.bounds;
             return true;
         }
-        if (backgroundBoundsSource is Collider c3)
+        Collider c3 = backgroundBoundsObject.GetComponentInChildren<Collider>(true);
+        if (c3 != null)
         {
             bounds = c3.bounds;
+            return true;
+        }
+        Renderer r = backgroundBoundsObject.GetComponentInChildren<Renderer>(true);
+        if (r != null)
+        {
+            bounds = r.bounds;
             return true;
         }
         return false;

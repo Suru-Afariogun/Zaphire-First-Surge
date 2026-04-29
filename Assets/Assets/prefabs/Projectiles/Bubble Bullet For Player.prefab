@@ -241,6 +241,7 @@ MonoBehaviour:
   fallingBombGroundFuseTrigger: OnHit
   projectileTypeId: Bubble Bullet
   maxOnScreen: 4
+  playerSortingOrderOffset: 0
   animator: {fileID: 7214470054768035529}
   autoDriveAnimatorTriggers: 1
   triggerFiredProjectile: FiredProjectile

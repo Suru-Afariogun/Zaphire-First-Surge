@@ -185,7 +185,7 @@ MonoBehaviour:
   knockbackForceOnPlayer: 12
   knockbackForceOnEnemy: 6
   travelType: 3
-  useAllBounceForms: 1
+  useAllBounceForms: 0
   defaultBouncePattern: 2
   speed: 15
   moveDirection: {x: 1, y: 0}
@@ -210,7 +210,7 @@ MonoBehaviour:
   groundBounceGravity: 45
   groundBounceLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 64
   groundBounceHalvingApexCount: 2
   lowForwardGroundBounce:
     maxBounces: 12
@@ -227,7 +227,7 @@ MonoBehaviour:
   boulderGravity: 50
   boulderGroundLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   boulderHorizontalSpeed: 2
   boulderBounceHeight: 2.5
   boulderCameraShakeAmplitude: 0.12
@@ -250,6 +250,7 @@ MonoBehaviour:
   fallingBombGroundFuseTrigger: OnHit
   projectileTypeId: Default
   maxOnScreen: 3
+  playerSortingOrderOffset: 0
   animator: {fileID: 0}
   autoDriveAnimatorTriggers: 0
   triggerFiredProjectile: FiredProjectile

@@ -624,8 +624,7 @@ MonoBehaviour:
   smallShakeAmplitude: 0.1
   scaleViewportWithWindow: 0
   targetAspectRatio: 0
-  testRoomSceneName: Test room
-  backgroundBoundsSource: {fileID: 0}
+  backgroundBoundsObject: {fileID: 0}
   clampCameraViewToBackgroundBounds: 1
   edgeFreezeDistance: 2.5
   edgeResumeDistance: 5
@@ -988,54 +987,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: characterUISkins.Array.data[0].coreChargedSprite
-      value: 
-      objectReference: {fileID: 6080259036468306598, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: characterUISkins.Array.data[0].coreDischargedSprite
-      value: 
-      objectReference: {fileID: 6215175630728055528, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8498087590302425925, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[1]'
-      value: 
-      objectReference: {fileID: 7023350944169688745, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2815783903897529053, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[3]'
-      value: 
-      objectReference: {fileID: -6875122689818154097, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[4]'
-      value: 
-      objectReference: {fileID: 4464564417251545853, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[5]'
-      value: 
-      objectReference: {fileID: -3612600621728500525, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[6]'
-      value: 
-      objectReference: {fileID: -7603397520905283131, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[7]'
-      value: 
-      objectReference: {fileID: 8839160654479623292, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[8]'
-      value: 
-      objectReference: {fileID: 4574389853717104566, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
-    - target: {fileID: 1220167845288258057, guid: fe20705907e29d148b5de091e5b134af, type: 3}
-      propertyPath: 'characterUISkins.Array.data[0].lifeBarSprites.Array.data[9]'
-      value: 
-      objectReference: {fileID: -5804754667617451585, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
     - target: {fileID: 2458169921244505088, guid: fe20705907e29d148b5de091e5b134af, type: 3}
       propertyPath: m_Name
       value: Hud Skin manager

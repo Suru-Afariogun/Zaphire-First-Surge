@@ -380,6 +380,7 @@ public class PlayerController : BasePlayerController
         ApplyFirePointLayoutForFacing();
         UpdateCoreBurstOutline();
         UpdateCoreBurstAfterimages();
+        SyncSpriteSortingWithGround();
     }
 
     /// <summary>
@@ -1376,7 +1377,7 @@ public class PlayerController : BasePlayerController
         _coreBurstOutlineRenderer.flipX = sr.flipX;
         _coreBurstOutlineRenderer.flipY = sr.flipY;
         _coreBurstOutlineRenderer.sortingLayerID = sr.sortingLayerID;
-        _coreBurstOutlineRenderer.sortingOrder = sr.sortingOrder - 1;
+        _coreBurstOutlineRenderer.sortingOrder = sr.sortingOrder + visualSorting.coreBurstOutlineSortingOrderOffset;
         _coreBurstOutlineRenderer.transform.localPosition = Vector3.zero;
         
         Color outlineColor;
@@ -1453,7 +1454,7 @@ public class PlayerController : BasePlayerController
             Mathf.Clamp01(coreBurstAfterimage1Alpha),
             Mathf.Max(0f, coreBurstAfterimage1Brightness),
             Mathf.Max(0f, coreBurstAfterimage1GlowStrength),
-            -2
+            visualSorting.coreBurstAfterimage1SortingOrderOffset
         );
         ApplyCoreBurstAfterimage(
             _coreBurstAfterimage2Renderer,
@@ -1462,7 +1463,7 @@ public class PlayerController : BasePlayerController
             Mathf.Clamp01(coreBurstAfterimage2Alpha),
             Mathf.Max(0f, coreBurstAfterimage2Brightness),
             Mathf.Max(0f, coreBurstAfterimage2GlowStrength),
-            -3
+            visualSorting.coreBurstAfterimage2SortingOrderOffset
         );
     }
 
@@ -1508,7 +1509,7 @@ public class PlayerController : BasePlayerController
         glowTarget.flipX = snap.flipX;
         glowTarget.flipY = snap.flipY;
         glowTarget.sortingLayerID = sr.sortingLayerID;
-        glowTarget.sortingOrder = sr.sortingOrder + sortOffset - 1;
+        glowTarget.sortingOrder = sr.sortingOrder + sortOffset + visualSorting.coreBurstAfterimageGlowSortingOrderOffset;
         glowTarget.transform.position = snap.position;
         glowTarget.transform.localScale = snap.scale * Mathf.Max(1f, coreBurstAfterimageGlowScale);
         Color glow = coreBurstAfterimageGlowColor * glowStrength;
@@ -1551,10 +1552,16 @@ public class PlayerController : BasePlayerController
         {
             renderer.sharedMaterial = sr.sharedMaterial;
             renderer.sortingLayerID = sr.sortingLayerID;
-            renderer.sortingOrder = sr.sortingOrder - 2;
+            int minOffset = Mathf.Min(visualSorting.coreBurstAfterimage1SortingOrderOffset, visualSorting.coreBurstAfterimage2SortingOrderOffset);
+            renderer.sortingOrder = sr.sortingOrder + minOffset;
         }
         renderer.enabled = false;
         return renderer;
+    }
+
+    protected override void OnValidate()
+    {
+        base.OnValidate();
     }
 
     void EnsureCoreBurstOutlineRenderer()
@@ -1579,7 +1586,7 @@ public class PlayerController : BasePlayerController
         {
             _coreBurstOutlineRenderer.sharedMaterial = sr.sharedMaterial;
             _coreBurstOutlineRenderer.sortingLayerID = sr.sortingLayerID;
-            _coreBurstOutlineRenderer.sortingOrder = sr.sortingOrder - 1;
+            _coreBurstOutlineRenderer.sortingOrder = sr.sortingOrder + visualSorting.coreBurstOutlineSortingOrderOffset;
         }
 
         _coreBurstOutlineRenderer.enabled = false;

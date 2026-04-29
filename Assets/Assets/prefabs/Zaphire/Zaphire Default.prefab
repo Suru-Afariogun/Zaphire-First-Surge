@@ -229,6 +229,8 @@ MonoBehaviour:
   regularDashSpeed: 70
   regularDashDistance: 10
   dashCooldown: 0.001
+  dashSmoothStopDuration: 0.08
+  dashEndSpeedMultiplier: 0
   chargedDashSpeed: 80
   chargedDashDistance: 21
   chargedDashDamage: 20
@@ -357,7 +359,7 @@ MonoBehaviour:
   healingCoreFlickerColor: {r: 0, g: 1, b: 0, a: 1}
   powerCoreFlickerDuration: 0.6
   powerCoreFlickerColor: {r: 0.96183205, g: 1, b: 0, a: 1}
-  flickerGlowScale: 1.6
+  flickerGlowScale: 1.2
   flickerRate: 12
   defaultKnockbackForce: 2
   rb: {fileID: 9008292680296763661}

@@ -181,11 +181,13 @@ MonoBehaviour:
   maxDistance: 25
   projectileTypeId: Player Bullet
   maxOnScreen: 4
+  playerSortingOrderOffset: 0
   animator: {fileID: 452510006390091892}
+  autoDriveAnimatorTriggers: 1
   triggerFiredProjectile: FiredProjectile
   triggerAirborneProjectile: AirborneProjectile
   triggerOnHit: OnHit
-  impactDestroyDelay: 0.15
+  impactDestroyDelay: 0.35
 --- !u!95 &452510006390091892
 Animator:
   serializedVersion: 7

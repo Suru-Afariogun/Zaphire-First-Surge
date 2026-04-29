@@ -19,6 +19,8 @@ public class BubbleBlumPlayerController : PlayerController
     [Header("Bubble Blum heavy rotation")]
     [Tooltip("Ground heavy order: Hammer Slam -> Gum Drop Summon -> Jaw Breaker Summon (repeats).")]
     public bool cycleGroundHeavyVariants = true;
+    [Tooltip("When enabled, logs the selected heavy variant each time HeavyAttack is pressed.")]
+    public bool debugLogHeavyVariantSelection = false;
 
     [Tooltip("State name used by hammer slam heavy.")]
     public string hammerSlamStateName = "Bubble Blum playable candy hammer slam";
@@ -57,7 +59,7 @@ public class BubbleBlumPlayerController : PlayerController
     [Range(0, 5)] public int gumDropPowerBarsRequired = 3;
 
     [Tooltip("Power bars required to cast jaw breaker summon heavy.")]
-    [Range(0, 5)] public int jawBreakerPowerBarsRequired = 3;
+    [Range(0, 5)] public int jawBreakerPowerBarsRequired = 4;
 
     [Tooltip("Gum drop summon: projectile from Fire Point 5 (forward) when that transform is set; else Fire Point 1. Same gameplay as second prefab slot; use two prefabs only for different visuals.")]
     public Projectile gumDropSummonProjectilePrefab;
@@ -65,14 +67,16 @@ public class BubbleBlumPlayerController : PlayerController
     [Tooltip("Gum drop summon: optional second projectile from Fire Point 6 (backward) when set; else Fire Point 2 / first prefab.")]
     public Projectile gumDropSummonProjectilePrefab2;
 
-    [Tooltip("Projectile used by jaw breaker summon heavy.")]
+    [Tooltip("Jaw breaker summon: projectile from Fire Point 3 (forward).")]
     public Projectile jawBreakerSummonProjectilePrefab;
+    [Tooltip("Jaw breaker summon: optional second projectile from Fire Point 4 (backward). If empty, Fire Point 4 uses the first jaw breaker prefab.")]
+    public Projectile jawBreakerSummonProjectilePrefab2;
 
     [Tooltip("How many gum drops spawn when delayed heavy spawning runs. If Gum Drop Prefab 2 is assigned, spawn count is at least 2 automatically.")]
     [Range(1, 8)] public int gumDropProjectileCount = 1;
 
-    [Tooltip("How many projectiles to spawn for jaw breaker summon when delayed heavy spawning is enabled.")]
-    [Range(1, 8)] public int jawBreakerProjectileCount = 1;
+    [Tooltip("How many projectiles to spawn for jaw breaker summon when delayed heavy spawning is enabled. Jaw breaker summon enforces at least 2 so both Fire Point 3 and 4 are used.")]
+    [Range(1, 8)] public int jawBreakerProjectileCount = 2;
 
     [Header("Summon heavy fire points")]
     [Tooltip("Jaw breaker summon: forward / first alternating spawn (pairs with Fire Point 4 for opposite). Falls back to Fire Point 1 / 2 if unset.")]
@@ -198,6 +202,28 @@ public class BubbleBlumPlayerController : PlayerController
         return jumpForce;
     }
 
+    protected override void TryJump()
+    {
+        bool wasGrounded = isGrounded;
+        int bonusBefore = _bonusAirJumpsRemaining;
+
+        base.TryJump();
+
+        bool usedBonusJump = !wasGrounded && bonusBefore > _bonusAirJumpsRemaining;
+        if (!usedBonusJump)
+            return;
+
+        // After a double jump, Bubble Blum should immediately be able to act again.
+        CancelInvoke(nameof(EndLightAttackWindow));
+        CancelInvoke(nameof(EndHeavyAttackWindow));
+        EndLightAttackWindow();
+        EndHeavyAttackWindow();
+        StopAirHammerDive();
+        StopHammerSlamDamageWindow();
+        ResetHammerSlamAnimatorBool();
+        characterAnimator?.ClearJumpStateForActionCancel();
+    }
+
     protected override bool ShouldLockMovementDuringProjectileAttacks()
     {
         return true;
@@ -231,6 +257,7 @@ public class BubbleBlumPlayerController : PlayerController
             return;
 
         QueueHeavyVariantForNextHeavy();
+        LogQueuedHeavyVariantSelection();
         base.TryHeavyAttack();
     }
 
@@ -265,7 +292,7 @@ public class BubbleBlumPlayerController : PlayerController
                 return false;
         }
 
-        if (_queuedHeavyAdvanceCycle && cycleGroundHeavyVariants && !_queuedHeavyIsAir)
+        if (_queuedHeavyAdvanceCycle && cycleGroundHeavyVariants)
             _nextGroundHeavyVariantIndex = (_nextGroundHeavyVariantIndex + 1) % 3;
 
         return true;
@@ -427,21 +454,27 @@ public class BubbleBlumPlayerController : PlayerController
 
     void QueueHeavyVariantForNextHeavy()
     {
-        bool useAirVariant = ComputeUseAirCombatMoves();
-
-        _queuedHeavyIsAir = useAirVariant;
+        _queuedHeavyIsAir = ComputeUseAirCombatMoves();
         _queuedHeavyAdvanceCycle = false;
 
-        if (useAirVariant)
-        {
-            _queuedHeavyVariant = HeavyVariant.HammerSlam;
-            return;
-        }
+        // Bubble Blum heavy priority is power-tier based (not alternating cycle):
+        // - 4+ bars: Jaw Breaker
+        // - 3 bars: Gum Drop
+        // - below 3: Hammer Slam
+        _queuedHeavyVariant = ResolveHeavyVariantByPowerTier();
+    }
 
-        HeavyVariant requested = (HeavyVariant)Mathf.Abs(_nextGroundHeavyVariantIndex % 3);
-        HeavyVariant resolved = ResolveGroundHeavyByPower(requested, out bool shouldAdvanceOnSuccess);
-        _queuedHeavyVariant = resolved;
-        _queuedHeavyAdvanceCycle = shouldAdvanceOnSuccess;
+    HeavyVariant ResolveHeavyVariantByPowerTier()
+    {
+        int powerLevel = CoreManager.Instance != null ? CoreManager.Instance.GetPowerLevel() : 0;
+        int jawCost = Mathf.Max(0, jawBreakerPowerBarsRequired);
+        int gumCost = Mathf.Max(0, gumDropPowerBarsRequired);
+
+        if (powerLevel >= jawCost)
+            return HeavyVariant.JawBreakerSummon;
+        if (powerLevel >= gumCost)
+            return HeavyVariant.GumDropSummon;
+        return HeavyVariant.HammerSlam;
     }
 
     HeavyVariant ResolveGroundHeavyByPower(HeavyVariant requested, out bool shouldAdvanceOnSuccess)
@@ -462,6 +495,15 @@ public class BubbleBlumPlayerController : PlayerController
         }
 
         return requested;
+    }
+
+    void LogQueuedHeavyVariantSelection()
+    {
+        if (!debugLogHeavyVariantSelection)
+            return;
+
+        int powerLevel = CoreManager.Instance != null ? CoreManager.Instance.GetPowerLevel() : 0;
+        Debug.Log($"[BubbleBlum] Heavy queued: variant={_queuedHeavyVariant}, air={_queuedHeavyIsAir}, power={powerLevel}, cycleIndex={_nextGroundHeavyVariantIndex}");
     }
 
     string GetVariantStateName(HeavyVariant variant)
@@ -723,9 +765,25 @@ public class BubbleBlumPlayerController : PlayerController
 
         if (variant == HeavyVariant.JawBreakerSummon)
         {
-            SetSummonProjectileProfile(jawBreakerSummonProjectilePrefab, jawBreakerProjectileCount);
+            SetJawBreakerSummonProjectileProfile();
             return;
         }
+    void SetJawBreakerSummonProjectileProfile()
+    {
+        Projectile p1 = jawBreakerSummonProjectilePrefab != null
+            ? jawBreakerSummonProjectilePrefab
+            : _defaultHeavyAttackProjectilePrefab;
+        Projectile p2 = jawBreakerSummonProjectilePrefab2 != null
+            ? jawBreakerSummonProjectilePrefab2
+            : p1;
+
+        heavyAttackProjectilePrefab = p1;
+        heavyAttackStrongProjectilePrefab = p1;
+        heavyAttackFirePoint1ProjectilePrefab = p1;
+        heavyAttackFirePoint2ProjectilePrefab = p2;
+        heavyProjectileCount = Mathf.Max(2, jawBreakerProjectileCount);
+    }
+
 
         RestoreDefaultHeavyProjectileProfile();
     }

@@ -166,6 +166,14 @@ public class Projectile : MonoBehaviour
     [Tooltip("Max number of this type allowed on screen. Player might have 3, boss 6; upgradeable later.")]
     public int maxOnScreen = 3;
 
+    [Header("Player sorting sync")]
+    [Tooltip("When true, projectile sorting follows the player SpriteRenderer instead of ground.")]
+    public bool syncSpriteSortingWithPlayer = true;
+    [Tooltip("Optional explicit player reference for sorting source. If empty, tries owner first, then any BasePlayerController in scene.")]
+    public Transform playerSortingReference;
+    [Tooltip("Added on top of the player's sorting order. Default 1 puts projectile in front of player.")]
+    public int playerSortingOrderOffset = 1;
+
     [Header("Animation")]
     public Animator animator;
     [Tooltip("If false, this script will not set any Animator triggers. Use Animator transitions/events manually.")]
@@ -189,6 +197,8 @@ public class Projectile : MonoBehaviour
 
     Rigidbody2D _rb;
     Collider2D _col;
+    SpriteRenderer _sr;
+    SpriteRenderer _playerSortingSourceRenderer;
     ContactFilter2D _castFilter;
     readonly RaycastHit2D[] _castHits = new RaycastHit2D[8];
     float _spawnTime;
@@ -223,6 +233,8 @@ public class Projectile : MonoBehaviour
     BoulderMotionState _boulderState;
     ContactFilter2D _boulderFilterWithGround;
     ContactFilter2D _boulderFilterNoGround;
+    bool _boulderPassThroughCollisionDisabled;
+    bool _boulderOriginalIsTrigger;
     bool _bombSequenceRunning;
     float _fbVx;
     float _fbVy;
@@ -231,6 +243,9 @@ public class Projectile : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<Collider2D>();
+        _sr = GetComponent<SpriteRenderer>();
+        if (_sr == null)
+            _sr = GetComponentInChildren<SpriteRenderer>(true);
         if (_rb != null)
         {
             _rb.gravityScale = 0f;
@@ -295,6 +310,8 @@ public class Projectile : MonoBehaviour
         _patternStartTime = Time.time;
         _distanceTraveled = 0f;
         _impacted = false;
+        _boulderPassThroughCollisionDisabled = false;
+        _boulderOriginalIsTrigger = _col != null && _col.isTrigger;
         _ricochetReversalCount = 0;
         _bounceHorizontalTravel = 0f;
         _bounceBaseY = transform.position.y;
@@ -337,6 +354,8 @@ public class Projectile : MonoBehaviour
 
     void OnDisable()
     {
+        if (_boulderPassThroughCollisionDisabled && _col != null)
+            _col.isTrigger = _boulderOriginalIsTrigger;
         Unregister(projectileTypeId);
     }
 
@@ -473,8 +492,65 @@ public class Projectile : MonoBehaviour
             Dissipate();
     }
 
+    void LateUpdate()
+    {
+        SyncSpriteSortingWithPlayer();
+    }
+
+    void SyncSpriteSortingWithPlayer()
+    {
+        if (!syncSpriteSortingWithPlayer || _sr == null)
+            return;
+
+        SpriteRenderer playerRenderer = GetPlayerSortingSourceRenderer();
+        if (playerRenderer == null)
+            return;
+
+        _sr.sortingLayerID = playerRenderer.sortingLayerID;
+        _sr.sortingOrder = playerRenderer.sortingOrder + playerSortingOrderOffset;
+    }
+
+    SpriteRenderer GetPlayerSortingSourceRenderer()
+    {
+        if (_playerSortingSourceRenderer != null)
+            return _playerSortingSourceRenderer;
+
+        if (playerSortingReference != null)
+        {
+            _playerSortingSourceRenderer = playerSortingReference.GetComponent<SpriteRenderer>();
+            if (_playerSortingSourceRenderer == null)
+                _playerSortingSourceRenderer = playerSortingReference.GetComponentInChildren<SpriteRenderer>(true);
+            if (_playerSortingSourceRenderer != null)
+                return _playerSortingSourceRenderer;
+        }
+
+        if (owner != null)
+        {
+            _playerSortingSourceRenderer = owner.GetComponentInParent<SpriteRenderer>();
+            if (_playerSortingSourceRenderer == null)
+                _playerSortingSourceRenderer = owner.GetComponentInChildren<SpriteRenderer>(true);
+            if (_playerSortingSourceRenderer != null)
+                return _playerSortingSourceRenderer;
+        }
+
+        BasePlayerController anyPlayer = FindFirstObjectByType<BasePlayerController>();
+        if (anyPlayer != null)
+        {
+            _playerSortingSourceRenderer = anyPlayer.GetComponent<SpriteRenderer>();
+            if (_playerSortingSourceRenderer == null)
+                _playerSortingSourceRenderer = anyPlayer.GetComponentInChildren<SpriteRenderer>(true);
+        }
+
+        return _playerSortingSourceRenderer;
+    }
+
     bool CheckLifetimeDissipate()
     {
+        // Falling bombs and boulders are culled by their dedicated state flow
+        // (ground/fuse/explosion for bombs, off-camera while pass-through for boulders).
+        if (travelType == ProjectileTravelType.FallingBomb || travelType == ProjectileTravelType.Boulder)
+            return false;
+
         if (travelType == ProjectileTravelType.Wave || travelType == ProjectileTravelType.Bouncing)
         {
             float cap = GetActiveWaveTuning().waveLifetime;
@@ -792,6 +868,12 @@ public class Projectile : MonoBehaviour
             return;
         }
 
+        // Projectiles from the same shooter should pass through each other.
+        // Different shooters are still allowed to collide.
+        Projectile otherProjectile = other.GetComponentInParent<Projectile>();
+        if (ShouldIgnoreProjectileCollision(otherProjectile))
+            return;
+
         Debug.Log($"Projectile hit via {source} on '{other.name}' (isPlayerProjectile={isPlayerProjectile})");
 
         if (isPlayerProjectile)
@@ -853,6 +935,21 @@ public class Projectile : MonoBehaviour
 
         if (travelType != ProjectileTravelType.Wave || _activeBouncePattern != ProjectileBouncePattern.RicochetReverse)
             Dissipate();
+    }
+
+    bool ShouldIgnoreProjectileCollision(Projectile otherProjectile)
+    {
+        if (otherProjectile == null || otherProjectile == this) return false;
+        if (owner == null || otherProjectile.owner == null) return false;
+
+        return IsSameShooter(owner, otherProjectile.owner);
+    }
+
+    static bool IsSameShooter(Transform a, Transform b)
+    {
+        if (a == null || b == null) return false;
+        if (a == b) return true;
+        return a.root == b.root;
     }
 
     void Impact()
@@ -933,7 +1030,7 @@ public class Projectile : MonoBehaviour
         _gbVy -= g * Time.fixedDeltaTime;
 
         if (_boulderState == BoulderMotionState.RisingAfterFirstGround && _gbVy <= 0f)
-            _boulderState = BoulderMotionState.PassThroughFall;
+            EnterBoulderPassThroughFall();
 
         ContactFilter2D filter = _boulderState == BoulderMotionState.PassThroughFall ? _boulderFilterNoGround : _boulderFilterWithGround;
 
@@ -972,6 +1069,13 @@ public class Projectile : MonoBehaviour
         if (TryBoulderDamageable(o))
             return true;
 
+        if (_boulderState == BoulderMotionState.PassThroughFall)
+        {
+            // After the bounce, pass through all non-damageable world/object colliders
+            // so the projectile can fall out of view while remaining dangerous.
+            return false;
+        }
+
         if (IsBoulderGroundCollider(o))
         {
             if (_boulderState == BoulderMotionState.FirstFall && _gbVy < 0f)
@@ -982,8 +1086,21 @@ public class Projectile : MonoBehaviour
             return false;
         }
 
-        Dissipate();
-        return true;
+        // Boulder is persistent: non-ground world hits should not dissipate it.
+        // It keeps moving and remains dangerous until off-camera cull.
+        return false;
+    }
+
+    void EnterBoulderPassThroughFall()
+    {
+        _boulderState = BoulderMotionState.PassThroughFall;
+
+        if (_col == null || _boulderPassThroughCollisionDisabled)
+            return;
+
+        _boulderOriginalIsTrigger = _col.isTrigger;
+        _col.isTrigger = true;
+        _boulderPassThroughCollisionDisabled = true;
     }
 
     bool IsBoulderGroundCollider(Collider2D o)
@@ -1040,7 +1157,6 @@ public class Projectile : MonoBehaviour
                     s_warnedMissingCoreManagerForPoints = true;
                     Debug.LogWarning("[Projectile] CoreManager.Instance is null, so enemy hits cannot award core points in this scene.");
                 }
-                Impact();
                 return true;
             }
         }
@@ -1053,13 +1169,13 @@ public class Projectile : MonoBehaviour
                 if (pc != null && pc.OnIncomingProjectile(this, o))
                     return true;
                 playerHealth.TakeDamage(dmg, transform.position, knockbackForceOnPlayer);
-                Impact();
                 return true;
             }
         }
 
         return false;
     }
+
 
     bool IsBoulderOffCamera()
     {

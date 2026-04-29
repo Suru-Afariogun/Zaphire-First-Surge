@@ -80,6 +80,18 @@ public class CharacterAnimator : MonoBehaviour
     }
 
     /// <summary>
+    /// Clears jump trigger/state so other actions can immediately interrupt jump animations
+    /// (used by Bubble Blum right after bonus air jump follow-up windows).
+    /// </summary>
+    public void ClearJumpStateForActionCancel()
+    {
+        if (anim == null) return;
+        ResetTriggerSafe(anim, "Jump");
+        SetBoolSafe(anim, "IsBubbleJumping", false);
+        SetBoolSafe(anim, "IsInAir", true);
+    }
+
+    /// <summary>
     /// Triggers the dash animation. Animator should have a trigger parameter named \"Dash\"
     /// and a transition from Any State (or appropriate state) to Dash when this trigger is set.
     /// Also sets IsDashing so the Animator can stay in Dash state until the dash finishes.

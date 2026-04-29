@@ -190,7 +190,7 @@ MonoBehaviour:
   defaultBouncePattern: 2
   speed: 15
   moveDirection: {x: 1, y: 0}
-  maxLifetime: 3
+  maxLifetime: 8
   maxDistance: 0
   lowForwardBounceHeight: 1
   highForwardBounceHeight: 2
@@ -239,7 +239,7 @@ MonoBehaviour:
   fallingBombGravity: 50
   fallingBombGroundLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   fallingBombDriftX: 0
   fallingBombFusePreExplosion: 0.5
   fallingBombExplosionRadius: 2
@@ -249,8 +249,9 @@ MonoBehaviour:
     m_Bits: 4294967295
   fallingBombDealsExplosionDamage: 1
   fallingBombGroundFuseTrigger: OnHit
-  projectileTypeId: Default
-  maxOnScreen: 3
+  projectileTypeId: GumDropBlue
+  maxOnScreen: 8
+  playerSortingOrderOffset: 0
   animator: {fileID: 0}
   autoDriveAnimatorTriggers: 0
   triggerFiredProjectile: FiredProjectile

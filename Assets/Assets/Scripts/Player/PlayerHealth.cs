@@ -53,6 +53,32 @@ public class PlayerHealth : MonoBehaviour
 
     private Coroutine _flickerCoroutine;
     private SpriteRenderer _flickerGlowRenderer;
+    BasePlayerController _playerController;
+
+    void LateUpdate()
+    {
+        SyncFlickerGlowSortingWithPlayerSprite();
+    }
+
+    int GetFlickerGlowSortingOrderOffset()
+    {
+        if (_playerController != null)
+            return _playerController.visualSorting.flickerGlowSortingOrderOffset;
+        return -1;
+    }
+
+    /// <summary>
+    /// Keeps flicker glow on the player's sorting layer and at the configured order offset every frame,
+    /// so animator or scene layer changes do not leave the glow on a stale layer/order.
+    /// </summary>
+    void SyncFlickerGlowSortingWithPlayerSprite()
+    {
+        if (_flickerGlowRenderer == null || !_flickerGlowRenderer.enabled) return;
+        if (spriteRenderer == null) return;
+
+        _flickerGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+        _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder + GetFlickerGlowSortingOrderOffset();
+    }
 
     private void Awake()
     {
@@ -60,6 +86,8 @@ public class PlayerHealth : MonoBehaviour
             Instance = this;
         else
             Destroy(gameObject);
+
+        _playerController = GetComponentInParent<BasePlayerController>();
     }
 
     private void Start()
@@ -183,7 +211,8 @@ public class PlayerHealth : MonoBehaviour
         _flickerGlowRenderer.flipX = spriteRenderer.flipX;
         _flickerGlowRenderer.flipY = spriteRenderer.flipY;
         _flickerGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
-        _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
+        // Keep flicker glow on the same sorting layer as player; offset is tunable in inspector.
+        _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder + GetFlickerGlowSortingOrderOffset();
         _flickerGlowRenderer.transform.localPosition = Vector3.zero;
         _flickerGlowRenderer.transform.localScale = Vector3.one * Mathf.Max(1f, flickerGlowScale);
         
@@ -227,7 +256,7 @@ public class PlayerHealth : MonoBehaviour
         {
             _flickerGlowRenderer.sharedMaterial = spriteRenderer.sharedMaterial;
             _flickerGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
-            _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
+            _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder + GetFlickerGlowSortingOrderOffset();
         }
         _flickerGlowRenderer.enabled = false;
     }

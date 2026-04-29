@@ -621,12 +621,13 @@ MonoBehaviour:
   allowLegacyBodyColliderFallback: 1
   hammerSlamEndFreezeDuration: 0.1
   gumDropPowerBarsRequired: 3
-  jawBreakerPowerBarsRequired: 3
+  jawBreakerPowerBarsRequired: 4
   gumDropSummonProjectilePrefab: {fileID: 8816758622496039661, guid: 86827353eb6377248ada337d2a41ded6, type: 3}
   gumDropSummonProjectilePrefab2: {fileID: 7546619455477986484, guid: a8009d726d40bce4b88d01921a40ffdd, type: 3}
   jawBreakerSummonProjectilePrefab: {fileID: 220825782711859981, guid: b4fdfb7f6250c064db533f505a990b7b, type: 3}
+  jawBreakerSummonProjectilePrefab2: {fileID: 220825782711859981, guid: b4fdfb7f6250c064db533f505a990b7b, type: 3}
   gumDropProjectileCount: 2
-  jawBreakerProjectileCount: 1
+  jawBreakerProjectileCount: 2
   projectileFirePoint3: {fileID: 2901539215661363422}
   projectileFirePoint4: {fileID: 2904780023174531103}
   projectileFirePoint5: {fileID: 7120606152832076560}

@@ -13,6 +13,22 @@ public abstract class BasePlayerController : MonoBehaviour
     public Transform groundCheck;
     public LayerMask groundLayer;
 
+    [Header("Visual sorting (shared)")]
+    [Tooltip("Core Burst outline/afterimage and flicker glow sorting offsets. Shared by every playable character; tune here instead of duplicating per script.")]
+    public PlayerVisualSortingSettings visualSorting = new PlayerVisualSortingSettings();
+
+    [Header("Ground sorting sync")]
+    [Tooltip("When true, the primary SpriteRenderer uses the same sorting layer and order as the ground in the current room (detected each frame).")]
+    public bool syncSpriteSortingWithGround = true;
+    [Tooltip("When the scene has no ground colliders on Ground Layer, assign a floor/wall object here. Sorting layer and order are copied from its Renderer (or first child Renderer). Takes priority over the Transform field below.")]
+    public GameObject groundSortingReferenceObject;
+    [Tooltip("Optional legacy. If Ground Sorting Reference Object is empty, sorting can use this transform's Renderer instead.")]
+    public Transform groundSortingReference;
+    [Tooltip("Downward ray length from the player when searching for ground colliders (ignored if a sorting reference object/transform is set).")]
+    public float groundSortingProbeDistance = 6f;
+    [Tooltip("Added on top of the ground renderer's sorting order (0 = same order as ground).")]
+    public int groundSortingOrderOffset = 0;
+
     protected Rigidbody2D rb;
     protected SpriteRenderer sr;
     protected Vector2 moveInput;
@@ -30,6 +46,50 @@ public abstract class BasePlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        if (sr == null)
+            sr = GetComponentInChildren<SpriteRenderer>(true);
+    }
+
+    /// <summary>
+    /// Matches the player sprite's sorting layer and order to the active room's ground so z-order stays consistent across scenes.
+    /// </summary>
+    protected void SyncSpriteSortingWithGround()
+    {
+        if (!syncSpriteSortingWithGround || sr == null)
+            return;
+
+        Renderer groundRenderer = null;
+        if (groundSortingReferenceObject != null)
+        {
+            groundRenderer = groundSortingReferenceObject.GetComponent<Renderer>();
+            if (groundRenderer == null)
+                groundRenderer = groundSortingReferenceObject.GetComponentInChildren<Renderer>(true);
+        }
+        else if (groundSortingReference != null)
+        {
+            groundRenderer = groundSortingReference.GetComponent<Renderer>();
+            if (groundRenderer == null)
+                groundRenderer = groundSortingReference.GetComponentInChildren<Renderer>(true);
+        }
+        else
+        {
+            int mask = groundLayer.value;
+            if (mask == 0)
+                return;
+
+            Vector2 origin = rb != null ? rb.position : (Vector2)transform.position;
+            origin += Vector2.up * 0.5f;
+            float dist = Mathf.Max(0.1f, groundSortingProbeDistance);
+            RaycastHit2D hit = Physics2D.Raycast(origin, Vector2.down, dist, mask);
+            if (hit.collider != null)
+                groundRenderer = hit.collider.GetComponentInParent<Renderer>();
+        }
+
+        if (groundRenderer == null)
+            return;
+
+        sr.sortingLayerID = groundRenderer.sortingLayerID;
+        sr.sortingOrder = groundRenderer.sortingOrder + groundSortingOrderOffset;
     }
 
     protected virtual void OnEnable()
@@ -89,6 +149,11 @@ public abstract class BasePlayerController : MonoBehaviour
     public virtual float GetHorizontalMoveInput()
     {
         return 0f;
+    }
+
+    protected virtual void OnValidate()
+    {
+        visualSorting?.OnValidate();
     }
 }
 
