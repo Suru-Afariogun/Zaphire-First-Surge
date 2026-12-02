@@ -27,6 +27,26 @@ public class PlayerController : BasePlayerController
     [Tooltip("Travel distance for regular dash.")]
     public float regularDashDistance = 2.4f;
     public float dashCooldown = 0.5f;             // Time before the player can dash again
+    [Tooltip("How long before dash end to ease horizontal speed down (0 = hard stop).")]
+    public float dashSmoothStopDuration = 0.08f;
+    [Tooltip("Minimum speed multiplier reached at dash end (0 = full stop).")]
+    [Range(0f, 1f)] public float dashEndSpeedMultiplier = 0f;
+
+    [Header("Slide (down + dash, shared by all characters)")]
+    [Tooltip("Horizontal slide speed (faster than regular dash).")]
+    public float slideSpeed = 20.5f;
+    [Tooltip("Slide travel distance (longer than regular dash).")]
+    public float slideDistance = 19.5f;
+    [Tooltip("Down input must be at or below this to turn dash into a slide.")]
+    public float slideDownInputThreshold = -0.35f;
+    [Tooltip("Optional animator state to play on slide start (empty = rely on IsSliding bool only).")]
+    public string slideAnimatorStateName = "";
+
+    [Header("Duck / slide collider (shared)")]
+    [Tooltip("BoxCollider2D height while ducking. Offset keeps the bottom planted.")]
+    public float duckColliderHeight = 1.5f;
+    [Tooltip("BoxCollider2D height while sliding. Offset keeps the bottom planted.")]
+    public float slideColliderHeight = 1.2680511f;
 
     [Header("Charged Dash Movement")]
     [Tooltip("Horizontal speed for charged dash.")]
@@ -52,9 +72,9 @@ public class PlayerController : BasePlayerController
     public Projectile lightAttackProjectilePrefab;
     [Tooltip("Optional: projectile for heavy attack. Spawn from Animation Event OnHeavyAttackSpawnProjectile when assigned.")]
     public Projectile heavyAttackProjectilePrefab;
-    [Tooltip("Primary fire point (FirePoint 1). Shoots in facing direction.")]
+    [Tooltip("Primary muzzle (facing-forward). For Zaphire this should be FirePoint 2. Light attacks and forward heavy shots use this.")]
     public Transform projectileFirePoint;
-    [Tooltip("Secondary fire point (FirePoint 2). Shoots opposite facing direction when used.")]
+    [Tooltip("Secondary / rear muzzle. For Zaphire this should be FirePoint 1. Opposite-direction heavy shots use this.")]
     public Transform projectileFirePoint2;
     [Tooltip("How long IsAttacking stays true after a light attack (should match or exceed clip length).")]
     public float lightAttackEndDelay = 0.6f;
@@ -70,8 +90,10 @@ public class PlayerController : BasePlayerController
     public float heavyAttackChainAttackTimer = 0.15f;
     [Tooltip("If vertical speed is above this (upward), use air light/heavy even when ground overlap is still true.")]
     public float airAttackVerticalSpeedThreshold = 0.12f;
-    [Tooltip("How long control/movement is locked after taking damage (seconds).")]
-    public float hurtStunDuration = 2f;
+    [Tooltip("How long controls stay locked after taking damage.")]
+    public float hurtStunDuration = 0.85f;
+    [Tooltip("Extra invincibility after stun ends (total i-frames = stun + this).")]
+    public float hurtInvincibilityDuration = 1.15f;
     [Tooltip("Approximate horizontal knockback distance when hurt.")]
     public float hurtKnockbackDistance = 2f;
     [Tooltip("Time used to travel knockback distance (smaller = snappier knockback).")]
@@ -80,6 +102,8 @@ public class PlayerController : BasePlayerController
     public string hurtTriggerName = "Hurt";
     [Tooltip("Optional exact hurt state name to force-play when transition conditions block Hurt trigger.")]
     public string hurtStateName = "Zaphire got hit";
+    [Tooltip("Animation used when body-bumping a boss (run / regular dash). Leave empty to use hurtStateName.")]
+    public string bossBodyBumpStunStateName = "";
     [Tooltip("While stunned, replay hurt animation every X seconds to keep it visible.")]
     public float hurtAnimationReplayInterval = 0.2f;
 
@@ -104,8 +128,8 @@ public class PlayerController : BasePlayerController
     public float heavyUnfreezeDelayAfterSpawn = 0.5f;
     [Tooltip("When enabled, heavy attack projectiles are spawned by delayed code path instead of animation event.")]
     public bool useDelayedHeavyProjectileSpawn = true;
-    [Tooltip("Layers heavy-freeze should phase through while frozen. Use broad mask if you want 'all things' to pass through.")]
-    public LayerMask heavyFreezePhaseThroughLayers = ~0;
+    [Tooltip("Layers heavy-freeze should phase through while frozen. Never include Ground — IgnoreLayerCollision is global per player layer.")]
+    public LayerMask heavyFreezePhaseThroughLayers = 0;
     
     [Header("Core Abilities (Hold to Charge)")]
     public float healingCoreHoldDuration = 8f;    // Time in seconds to hold HealingCore button
@@ -177,7 +201,7 @@ public class PlayerController : BasePlayerController
     // PRIVATE VARIABLES (Internal state)
     // ============================================
     
-    private bool wasMoving = false;               // Previous frame's movement state (for animation optimization)
+    protected bool wasMoving = false;               // Previous frame's movement state (for animation optimization)
     private float attackTimer = 0f;               // Countdown timer for attack cooldown
     private bool isAttacking = false;             // Whether attack animation is playing
 
@@ -190,22 +214,36 @@ public class PlayerController : BasePlayerController
     private bool isChargingPowerCore = false;     // Whether currently charging PowerCore
 
     // Dash state
-    private bool isDashing = false;               // Whether dash is currently active
+    protected bool isDashing = false;               // Whether dash is currently active
     private float dashTimer = 0f;                 // Remaining dash time
     private float dashCooldownTimer = 0f;         // Remaining cooldown before next dash
     private int dashDirection = 0;                // -1 = left, 1 = right
     private float _activeDashSpeed = 0f;          // Runtime speed of current dash variant
+    /// <summary>True when the current dash burst is a grounded slide (down + dash), not a normal/charged dash.</summary>
+    protected bool isSlideDashActive = false;
+
+    BoxCollider2D _sharedBodyCollider;
+    Vector2 _standingColliderSize = new Vector2(1f, 3.3f);
+    Vector2 _standingColliderOffset = Vector2.zero;
+    bool _standingColliderCached;
+    bool _crouchColliderApplied;
 
     // Sprint state (for logging transitions)
-    private bool wasSprinting = false;
+    protected bool wasSprinting = false;
 
     private float _nextLightAttackAllowedTime;
     private float _nextHeavyAttackAllowedTime;
     private Projectile.ProjectileBouncePattern _queuedLightBouncePattern = Projectile.ProjectileBouncePattern.RicochetReverse;
-    private bool _lightAttackAnimating;
+    protected bool _lightAttackAnimating;
+    /// <summary>True when this light shot should spawn from the animation event (standing ground shoot).</summary>
+    protected bool _lightShotUsesAnimEvent;
+    /// <summary>Prevents double-spawning if both immediate fire and an anim event happen.</summary>
+    protected bool _lightShotSpawnedThisWindow;
     private bool _heavyAttackAnimating;
     private bool _isDucking;
-    private float _hurtStunTimer = 0f;
+    protected float _hurtStunTimer = 0f;
+    protected float _hurtInvulnTimer = 0f;
+    bool _prevHurtStunnedActive;
     private float _hurtKnockbackTimer = 0f;
     private float _hurtKnockbackDuration = 0f;
     private float _hurtKnockbackPeakSpeed = 0f;
@@ -223,8 +261,12 @@ public class PlayerController : BasePlayerController
     private float _cachedGravityScale = 1f;
     private bool _gravitySuppressed = false;
     private bool _firePointLayoutInitialized = false;
-    private Vector3 _firePoint1RightLocalPos;
-    private Vector3 _firePoint2RightLocalPos;
+    /// <summary>Authored local pos of <see cref="projectileFirePoint"/> while facing left (Kit/Gameoverse-style).</summary>
+    private Vector3 _primaryFirePointLeftLocal;
+    /// <summary>Authored local pos of <see cref="projectileFirePoint2"/> while facing left.</summary>
+    private Vector3 _secondaryFirePointLeftLocal;
+    private bool _primaryFirePointCached;
+    private bool _secondaryFirePointCached;
     private readonly System.Collections.Generic.HashSet<int> _chargedDashHitTargetIds = new System.Collections.Generic.HashSet<int>();
     private readonly HashSet<Collider2D> _chargedDashIgnoredTargetColliders = new HashSet<Collider2D>();
     private bool _chargedDashPhaseThroughLayersHeld;
@@ -238,6 +280,7 @@ public class PlayerController : BasePlayerController
     private SpriteRenderer _coreBurstAfterimage1GlowRenderer;
     private SpriteRenderer _coreBurstAfterimage2GlowRenderer;
     private readonly List<CoreBurstAfterimageSnapshot> _coreBurstAfterimageSnapshots = new List<CoreBurstAfterimageSnapshot>();
+    PlayerHealth _playerHealth;
 
     struct CoreBurstAfterimageSnapshot
     {
@@ -279,16 +322,35 @@ public class PlayerController : BasePlayerController
         controls.Player.PowerCore.canceled += ctx => CancelChargingPowerCore();
 
         
-        // Combat Style Menu button is currently used to toggle the Pause popup.
+        // Pause (Esc / Start) and Combat Style Menu (Tab / Start) both toggle the Pause popup.
         controls.Player.CombatStyleMenu.performed += ctx =>
         {
+            if (LocalPlayerSlot != 0)
+                return;
+            if (PausePopupUI.Instance != null)
+                PausePopupUI.Instance.TogglePause();
+        };
+        controls.Player.Pause.performed += ctx =>
+        {
+            if (LocalPlayerSlot != 0)
+                return;
             if (PausePopupUI.Instance != null)
                 PausePopupUI.Instance.TogglePause();
         };
         
         // Combat Style Cycling (left/right triggers)
-        controls.Player.CombatStyleLeft.performed += ctx => CycleCombatStylePrevious();
-        controls.Player.CombatStyleRight.performed += ctx => CycleCombatStyleNext();
+        controls.Player.CombatStyleLeft.performed += ctx =>
+        {
+            if (LocalPlayerSlot != 0)
+                return;
+            CycleCombatStylePrevious();
+        };
+        controls.Player.CombatStyleRight.performed += ctx =>
+        {
+            if (LocalPlayerSlot != 0)
+                return;
+            CycleCombatStyleNext();
+        };
         
         // NOTE: Core Burst is activated by pressing HealingCore + PowerCore simultaneously
         // No separate input action needed - detected in Update() via combo
@@ -307,12 +369,14 @@ public class PlayerController : BasePlayerController
         base.OnDisable();
         CancelInvoke();
         isDashing = false;
+        isSlideDashActive = false;
         _isHeavyFrozen = false;
         _isChargedDashActive = false;
         _dashAirFreezeActive = false;
         _coreBurstAirFreezeActive = false;
         _coreBurstCastFreezeActive = false;
         _hurtStunTimer = 0f;
+        _hurtInvulnTimer = 0f;
         _hurtKnockbackTimer = 0f;
         _hurtKnockbackDuration = 0f;
         _hurtKnockbackPeakSpeed = 0f;
@@ -342,7 +406,7 @@ public class PlayerController : BasePlayerController
         characterAnimator?.SetHurtStunned(false);
     }
 
-    void OnDestroy()
+    protected override void OnDestroy()
     {
         if (_coreBurstAfterimage1Renderer != null)
             Destroy(_coreBurstAfterimage1Renderer.gameObject);
@@ -352,6 +416,7 @@ public class PlayerController : BasePlayerController
             Destroy(_coreBurstAfterimage1GlowRenderer.gameObject);
         if (_coreBurstAfterimage2GlowRenderer != null)
             Destroy(_coreBurstAfterimage2GlowRenderer.gameObject);
+        base.OnDestroy();
     }
 
     /// <summary>
@@ -360,22 +425,28 @@ public class PlayerController : BasePlayerController
     protected override void Start()
     {
         base.Start();
+        _playerHealth = GetComponent<PlayerHealth>();
         if (rb != null)
             _cachedGravityScale = rb.gravityScale;
         _playerColliders = GetComponentsInChildren<Collider2D>(true);
         InitializeFirePointLayout();
+        // Clear leftover IgnoreLayerCollision(Default/Player, Ground) from older heavy-freeze ~0 masks.
+        EnsureGroundCollisionsRestored();
     }
 
     // ============================================
     // UPDATE LOOP (Runs every frame)
     // ============================================
     
-    void LateUpdate()
+    protected override void LateUpdate()
     {
-        // Keep firepoint layout synced after Animator updates (prevents animation curves from overriding swaps).
+        // Keep firepoints mirrored with facing after Animator updates (Kit/Gameoverse-style).
         ApplyFirePointLayoutForFacing();
+        ApplyDuckSlideCollider();
         UpdateCoreBurstOutline();
         UpdateCoreBurstAfterimages();
+        SyncSpriteSortingWithGround();
+        base.LateUpdate(); // Scene Edge / playable-bounds clamp
     }
 
     /// <summary>
@@ -392,8 +463,15 @@ public class PlayerController : BasePlayerController
             attackTimer -= Time.deltaTime;
         if (_hurtStunTimer > 0f)
             _hurtStunTimer -= Time.deltaTime;
+        if (_hurtInvulnTimer > 0f)
+            _hurtInvulnTimer -= Time.deltaTime;
         bool hurtStunnedActive = _hurtStunTimer > 0f;
         characterAnimator?.SetHurtStunned(hurtStunnedActive);
+        if (hurtStunnedActive != _prevHurtStunnedActive)
+        {
+            _prevHurtStunnedActive = hurtStunnedActive;
+            OnHurtStunVisualsChanged(hurtStunnedActive);
+        }
         if (hurtStunnedActive && Time.time >= _nextHurtAnimationReplayTime)
         {
             PlayHurtAnimationRobust();
@@ -414,18 +492,15 @@ public class PlayerController : BasePlayerController
 
         DetectChargedDashTargets();
         
-        // Ground: circle at groundCheck OR rigidbody touching ground layers (circle alone can miss if the check is misaligned).
+        // Ground: floors via Ground layer; Wall only counts as ground on a real top face (not when embedded in the side).
         if (groundCheck != null)
-        {
-            bool circleHit = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-            bool bodyHit = rb != null && rb.IsTouchingLayers(groundLayer);
-            isGrounded = circleHit || bodyHit;
-        }
+            isGrounded = ComputeGroundedNow();
         // Fallback: if groundCheck isn't assigned, use collision-based detection
         // (OnCollisionEnter/Exit methods below handle this)
         
         // Update animator with grounded state (affects jump/fall animations)
         characterAnimator?.SetGrounded(isGrounded);
+        UpdateCharacterSpecificAnimAndVfx();
 
         if (isGrounded)
         {
@@ -472,6 +547,19 @@ public class PlayerController : BasePlayerController
     /// </summary>
     void MovePlayer()
     {
+        if (IsBubbleGumTrapped)
+        {
+            if (_bubbleGumTrap != null)
+                SnapToBubbleGumTrapCenter(_bubbleGumTrap.BubbleGumBarricadeCenter);
+            else if (rb != null)
+                rb.linearVelocity = Vector2.zero;
+            characterAnimator?.SetMoving(false);
+            characterAnimator?.SetSprinting(false);
+            wasSprinting = false;
+            wasMoving = false;
+            return;
+        }
+
         if (IsControlLocked())
         {
             if (rb != null)
@@ -503,22 +591,36 @@ public class PlayerController : BasePlayerController
         // If we're currently dashing, override horizontal velocity and skip normal movement logic
         if (isDashing)
         {
-            // Dash moves in a fixed direction at selected variant speed, but keeps current vertical velocity.
+            // Dash moves in a fixed direction, but eases out near the end for a smoother stop.
             float dashY = _dashAirFreezeActive ? 0f : rb.linearVelocity.y;
-            rb.linearVelocity = new Vector2(dashDirection * _activeDashSpeed, dashY);
+            float dashSpeedNow = GetCurrentDashHorizontalSpeed();
+            rb.linearVelocity = new Vector2(dashDirection * dashSpeedNow, dashY);
+            // Always face the travel direction (prevents backward-looking slides/dashes).
+            if (sr != null && dashDirection != 0)
+                sr.flipX = dashDirection > 0;
             return;
         }
 
-        // While ducking, lock horizontal movement.
+        // While ducking, default locks horizontal movement (characters can override for slide, etc.).
         if (_isDucking)
         {
+            if (TryUpdateWhileDucking())
+                return;
+
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             characterAnimator?.SetMoving(false);
             characterAnimator?.SetSprinting(false);
+            characterAnimator?.SetSliding(false);
             wasSprinting = false;
             wasMoving = false;
             return;
         }
+
+        characterAnimator?.SetSliding(false);
+
+        // Character-specific full movement takeover (e.g. Zaphire wall cling).
+        if (TryCharacterMovementOverride())
+            return;
 
         // Determine current movement / sprint state
         bool isMoving = Mathf.Abs(moveInput.x) > 0.1f;  // Small threshold to avoid jitter
@@ -557,6 +659,33 @@ public class PlayerController : BasePlayerController
     protected virtual bool ShouldLockMovementDuringProjectileAttacks()
     {
         return false;
+    }
+
+    /// <summary>
+    /// Per-character anim/VFX extras (fall pose, charge auras, etc.). Called after ground detection each frame.
+    /// </summary>
+    protected virtual void UpdateCharacterSpecificAnimAndVfx()
+    {
+    }
+
+    /// <summary>
+    /// When ducking, characters may handle movement themselves (e.g. Zaphire slide).
+    /// Return true if handled (skips the default duck lock).
+    /// </summary>
+    protected virtual bool TryUpdateWhileDucking()
+    {
+        return false;
+    }
+
+    protected bool IsDuckingActive => _isDucking;
+    protected bool IsChargingHealingCoreActive => isChargingHealingCore && isHoldingHealingCore;
+    protected bool IsChargingPowerCoreActive => isChargingPowerCore && isHoldingPowerCore;
+    protected bool IsLightAttackAnimating => _lightAttackAnimating;
+    protected bool IsHurtStunActive => _hurtStunTimer > 0f;
+
+    /// <summary>Character-specific hurt-stun VFX (sparks, etc.).</summary>
+    protected virtual void OnHurtStunVisualsChanged(bool hurtStunned)
+    {
     }
 
     /// <summary>
@@ -603,17 +732,79 @@ public class PlayerController : BasePlayerController
         return false;
     }
 
-    bool IsControlLocked()
+    float GetCurrentDashHorizontalSpeed()
+    {
+        float baseSpeed = Mathf.Max(0f, _activeDashSpeed);
+        float smoothWindow = Mathf.Max(0f, dashSmoothStopDuration);
+        if (smoothWindow <= 0.0001f)
+            return baseSpeed;
+
+        float remaining = Mathf.Max(0f, dashTimer);
+        if (remaining >= smoothWindow)
+            return baseSpeed;
+
+        float t = Mathf.Clamp01(remaining / smoothWindow); // 1 at smooth-window start, 0 at dash end
+        float easedMultiplier = Mathf.SmoothStep(Mathf.Clamp01(dashEndSpeedMultiplier), 1f, t);
+        return baseSpeed * easedMultiplier;
+    }
+
+    protected bool IsControlLocked()
     {
         return _hurtStunTimer > 0f || _isHeavyFrozen || _coreBurstCastFreezeActive;
     }
 
-    public override bool IsInvincible()
+    /// <summary>True while sealed inside a Bubble Gum Barricade (can still light-shoot to escape).</summary>
+    public bool IsBubbleGumTrapped => _bubbleGumTrap != null;
+
+    Projectile _bubbleGumTrap;
+
+    public virtual void EnterBubbleGumTrap(Projectile barricade)
     {
-        return _isChargedDashActive || _isHeavyFrozen;
+        if (barricade == null) return;
+        _bubbleGumTrap = barricade;
+        if (isDashing)
+            EndDash(cancelled: true);
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
+        characterAnimator?.SetMoving(false);
+        characterAnimator?.SetSprinting(false);
+        wasSprinting = false;
+        wasMoving = false;
+        SnapToBubbleGumTrapCenter(barricade.BubbleGumBarricadeCenter);
+        OnBubbleGumTrapChanged(true);
     }
 
-    bool IsFacingRight()
+    public virtual void ExitBubbleGumTrap(Projectile barricade)
+    {
+        if (_bubbleGumTrap != null && barricade != null && _bubbleGumTrap != barricade)
+            return;
+        _bubbleGumTrap = null;
+        OnBubbleGumTrapChanged(false);
+    }
+
+    /// <summary>Keep Zaphire locked to the barricade bubble center while trapped.</summary>
+    public void SnapToBubbleGumTrapCenter(Vector2 worldCenter)
+    {
+        if (!IsBubbleGumTrapped) return;
+        if (rb != null)
+        {
+            rb.position = worldCenter;
+            rb.linearVelocity = Vector2.zero;
+        }
+        else
+        {
+            transform.position = new Vector3(worldCenter.x, worldCenter.y, transform.position.z);
+        }
+    }
+
+    protected virtual void OnBubbleGumTrapChanged(bool trapped) { }
+
+    public override bool IsInvincible()
+    {
+        return _isChargedDashActive || _isHeavyFrozen || _hurtInvulnTimer > 0f;
+    }
+
+    protected bool IsFacingRight()
     {
         // In this project, sprites face left by default and flipX == true means facing right.
         return sr != null && sr.flipX;
@@ -627,39 +818,56 @@ public class PlayerController : BasePlayerController
 
     void InitializeFirePointLayout()
     {
-        if (projectileFirePoint == null || projectileFirePoint2 == null) return;
-        _firePoint1RightLocalPos = projectileFirePoint.localPosition;
-        _firePoint2RightLocalPos = projectileFirePoint2.localPosition;
-        _firePointLayoutInitialized = true;
+        // Kit/Gameoverse-style: each firepoint keeps its own authored left-facing local pose.
+        // Facing right mirrors each point's X about the character — slots are never swapped.
+        _primaryFirePointCached = false;
+        _secondaryFirePointCached = false;
+
+        if (projectileFirePoint != null)
+        {
+            _primaryFirePointLeftLocal = projectileFirePoint.localPosition;
+            _primaryFirePointCached = true;
+        }
+
+        if (projectileFirePoint2 != null)
+        {
+            _secondaryFirePointLeftLocal = projectileFirePoint2.localPosition;
+            _secondaryFirePointCached = true;
+        }
+
+        _firePointLayoutInitialized = _primaryFirePointCached || _secondaryFirePointCached;
     }
 
-    void ApplyFirePointLayoutForFacing()
+    protected void ApplyFirePointLayoutForFacing()
     {
-        if (projectileFirePoint == null || projectileFirePoint2 == null) return;
         if (!_firePointLayoutInitialized) InitializeFirePointLayout();
         if (!_firePointLayoutInitialized) return;
 
         bool facingRight = IsFacingRight();
-        if (facingRight)
+
+        if (_primaryFirePointCached && projectileFirePoint != null)
         {
-            projectileFirePoint.localPosition = _firePoint1RightLocalPos;
-            projectileFirePoint2.localPosition = _firePoint2RightLocalPos;
+            Vector3 local = _primaryFirePointLeftLocal;
+            if (facingRight) local.x = -local.x;
+            projectileFirePoint.localPosition = local;
         }
-        else
+
+        if (_secondaryFirePointCached && projectileFirePoint2 != null)
         {
-            // Swap places when facing left.
-            projectileFirePoint.localPosition = _firePoint2RightLocalPos;
-            projectileFirePoint2.localPosition = _firePoint1RightLocalPos;
+            Vector3 local = _secondaryFirePointLeftLocal;
+            if (facingRight) local.x = -local.x;
+            projectileFirePoint2.localPosition = local;
         }
     }
 
-    void SetDuckState(bool value)
+    protected void SetDuckState(bool value)
     {
         // Keep duck as a grounded-only animation state.
-        bool shouldDuck = value && isGrounded && !isDashing;
+        // Slide (down+dash) reuses the dash timer but should still count as ducking.
+        bool shouldDuck = value && isGrounded && (!isDashing || isSlideDashActive);
         if (_isDucking == shouldDuck) return;
         _isDucking = shouldDuck;
-        characterAnimator?.SetDucking(_isDucking);
+        characterAnimator?.SetDucking(_isDucking && !isSlideDashActive);
     }
 
     /// <summary>
@@ -668,14 +876,75 @@ public class PlayerController : BasePlayerController
     /// </summary>
     public override void ApplyHurtReaction(Vector2 hitFromPosition)
     {
-        PlayHurtAnimationRobust();
+        ApplyHurtReaction(hitFromPosition, -1f);
+    }
 
-        _hurtStunTimer = Mathf.Max(_hurtStunTimer, Mathf.Max(0f, hurtStunDuration));
+    /// <summary>
+    /// Hurt reaction with optional knockback distance override (e.g. boss final arc slam = 6 spaces).
+    /// Pass distanceOverride &lt;= 0 to use <see cref="hurtKnockbackDistance"/>.
+    /// </summary>
+    public void ApplyHurtKnockbackDistance(Vector2 hitFromPosition, float distanceOverride)
+    {
+        ApplyHurtReaction(hitFromPosition, distanceOverride);
+    }
+
+    /// <summary>True while a charged / powered dash burst is active (not regular dash or slide).</summary>
+    public bool IsChargedDashActive => _isChargedDashActive;
+
+    /// <summary>True while any dash/slide burst is active.</summary>
+    public bool IsDashBurstActive => isDashing;
+
+    /// <summary>
+    /// No-damage boss body bump: cancel regular dash, stun briefly, knock back a fixed distance.
+    /// Does not grant hurt invincibility frames.
+    /// </summary>
+    public void ApplyBossBodyBump(Vector2 bumpFromPosition, float knockbackDistance, float stunDuration)
+    {
+        if (IsChargedDashActive)
+            return;
+
+        if (isDashing)
+            EndDash(cancelled: true);
+
+        string animState = !string.IsNullOrWhiteSpace(bossBodyBumpStunStateName)
+            ? bossBodyBumpStunStateName
+            : hurtStateName;
+        ApplyHurtReaction(
+            bumpFromPosition,
+            knockbackDistance,
+            stunDurationOverride: stunDuration,
+            grantInvulnerability: false,
+            animationStateOverride: animState);
+    }
+
+    void ApplyHurtReaction(Vector2 hitFromPosition, float distanceOverride)
+    {
+        ApplyHurtReaction(hitFromPosition, distanceOverride, -1f, true, null);
+    }
+
+    void ApplyHurtReaction(
+        Vector2 hitFromPosition,
+        float distanceOverride,
+        float stunDurationOverride,
+        bool grantInvulnerability,
+        string animationStateOverride)
+    {
+        PlayHurtAnimationRobust(animationStateOverride);
+
+        float stun = stunDurationOverride >= 0f ? stunDurationOverride : hurtStunDuration;
+        _hurtStunTimer = Mathf.Max(_hurtStunTimer, Mathf.Max(0f, stun));
+        if (grantInvulnerability)
+        {
+            float invuln = Mathf.Max(0f, stun) + Mathf.Max(0f, hurtInvincibilityDuration);
+            _hurtInvulnTimer = Mathf.Max(_hurtInvulnTimer, invuln);
+        }
         characterAnimator?.SetHurtStunned(_hurtStunTimer > 0f);
         _nextHurtAnimationReplayTime = Time.time + Mathf.Max(0.05f, hurtAnimationReplayInterval);
         SetDuckState(false);
+        characterAnimator?.SetSliding(false);
 
-        if (rb == null || hurtKnockbackDistance <= 0f)
+        float distance = distanceOverride > 0f ? distanceOverride : hurtKnockbackDistance;
+        if (rb == null || distance <= 0f)
             return;
 
         Vector2 away = ((Vector2)transform.position - hitFromPosition).normalized;
@@ -683,7 +952,7 @@ public class PlayerController : BasePlayerController
             away = (sr != null && sr.flipX) ? Vector2.right : Vector2.left;
 
         float travelTime = Mathf.Max(0.01f, hurtKnockbackTravelTime);
-        float peakSpeed = (hurtKnockbackDistance * 2f) / travelTime;
+        float peakSpeed = (distance * 2f) / travelTime;
         _hurtKnockbackDirectionX = away.x >= 0f ? 1f : -1f;
         _hurtKnockbackDuration = travelTime;
         _hurtKnockbackTimer = travelTime;
@@ -691,16 +960,22 @@ public class PlayerController : BasePlayerController
         rb.linearVelocity = new Vector2(GetCurrentHurtKnockbackVelocityX(), rb.linearVelocity.y);
     }
 
-    void PlayHurtAnimationRobust()
+    public override float GetHorizontalMoveInput()
+    {
+        return moveInput.x;
+    }
+
+    void PlayHurtAnimationRobust(string stateOverride = null)
     {
         if (characterAnimator == null) return;
 
         if (!string.IsNullOrEmpty(hurtTriggerName))
             characterAnimator.TriggerByName(hurtTriggerName);
 
+        string state = !string.IsNullOrEmpty(stateOverride) ? stateOverride : hurtStateName;
         // Fallback: force-play a known hurt state if trigger transitions are blocked by Animator conditions.
-        if (!string.IsNullOrEmpty(hurtStateName))
-            characterAnimator.TryPlayStateByNameIfExists(hurtStateName, 0f);
+        if (!string.IsNullOrEmpty(state))
+            characterAnimator.TryPlayStateByNameIfExists(state, 0f);
     }
 
     float GetCurrentHurtKnockbackVelocityX()
@@ -721,6 +996,7 @@ public class PlayerController : BasePlayerController
     void ApplyBetterJump()
     {
         if (rb == null) return;
+        if (!ShouldApplyBetterJump()) return;
 
         // Only apply extra gravity when falling (y velocity is negative)
         if (rb.linearVelocity.y < 0)
@@ -731,12 +1007,25 @@ public class PlayerController : BasePlayerController
         }
     }
 
+    /// <summary>Override to fully replace normal move/flip for a frame (return true if handled).</summary>
+    protected virtual bool TryCharacterMovementOverride() => false;
+
+    /// <summary>Override to disable fall-multiplier gravity (e.g. while wall clinging).</summary>
+    protected virtual bool ShouldApplyBetterJump() => true;
+
     /// <summary>
     /// Makes player jump if grounded, or performs bonus air jumps when implemented. Called when jump button is pressed.
     /// </summary>
     protected virtual void TryJump()
     {
-        if (IsControlLocked()) return;
+        if (PausePopupUI.IsPaused) return;
+        if (IsControlLocked() || IsBubbleGumTrapped) return;
+
+        // Allow jump-cancel out of duck / slide (characters may restore crouch collider in overrides).
+        if (isSlideDashActive)
+            EndDash(cancelled: true);
+        if (_isDucking)
+            SetDuckState(false);
 
         if (isGrounded)
         {
@@ -757,16 +1046,50 @@ public class PlayerController : BasePlayerController
 
     /// <summary>
     /// Starts a horizontal dash if not already dashing and cooldown has expired.
-    /// Works on ground or in air.
+    /// Works on ground or in air. Characters can convert this into a slide (e.g. Zaphire down+dash).
     /// </summary>
     void TryDash()
     {
-        if (IsControlLocked()) return;
+        if (PausePopupUI.IsPaused) return;
+        if (IsControlLocked() || IsBubbleGumTrapped) return;
 
         // Only allow dash if not already dashing and off cooldown (ground or air)
         if (isDashing || dashCooldownTimer > 0f)
             return;
 
+        if (TryStartSlideFromDashInput())
+            return;
+
+        BeginDashBurst(
+            useChargedVariant: IsEmpoweredDashAvailable(),
+            asSlide: false,
+            overrideSpeed: -1f,
+            overrideDistance: -1f);
+    }
+
+    /// <summary>
+    /// Shared grounded slide: down + dash. Characters can override to disable or retune.
+    /// </summary>
+    protected virtual bool TryStartSlideFromDashInput()
+    {
+        if (!isGrounded) return false;
+        if (moveInput.y > slideDownInputThreshold) return false;
+
+        float speed = slideSpeed > 0f ? slideSpeed : 17.5f;
+        float distance = slideDistance > 0f ? slideDistance : 4.5f;
+        BeginDashBurst(
+            useChargedVariant: false,
+            asSlide: true,
+            overrideSpeed: speed,
+            overrideDistance: distance);
+        return true;
+    }
+
+    /// <summary>
+    /// Shared dash/slide burst start. Pass overrideSpeed/Distance &lt; 0 to use regular/charged defaults.
+    /// </summary>
+    protected void BeginDashBurst(bool useChargedVariant, bool asSlide, float overrideSpeed, float overrideDistance)
+    {
         // Determine dash direction: use input if available, otherwise use facing direction
         float dir = moveInput.x;
         if (Mathf.Abs(dir) < 0.1f)
@@ -776,22 +1099,37 @@ public class PlayerController : BasePlayerController
             dir = (sr != null && sr.flipX) ? 1f : -1f;
         }
         dashDirection = dir >= 0 ? 1 : -1;
+        // Face the direction we are about to travel (especially important for slides).
+        if (sr != null)
+            sr.flipX = dashDirection > 0;
 
-        bool isEmpoweredDash = IsEmpoweredDashAvailable();
-        SetEmpoweredDashAnimatorState(isEmpoweredDash);
+        bool isEmpoweredDash = useChargedVariant && !asSlide;
+        float selectedSpeed = overrideSpeed > 0f
+            ? overrideSpeed
+            : Mathf.Max(0.01f, isEmpoweredDash ? chargedDashSpeed : regularDashSpeed);
+        float selectedDistance = overrideDistance > 0f
+            ? overrideDistance
+            : Mathf.Max(0f, isEmpoweredDash ? chargedDashDistance : regularDashDistance);
+        float selectedDuration = selectedDistance / Mathf.Max(0.01f, selectedSpeed);
 
-        float selectedSpeed = Mathf.Max(0.01f, isEmpoweredDash ? chargedDashSpeed : regularDashSpeed);
-        float selectedDistance = Mathf.Max(0f, isEmpoweredDash ? chargedDashDistance : regularDashDistance);
-        float selectedDuration = selectedDistance / selectedSpeed;
-
-        // Explicitly request charged-vs-regular dash animation path.
-        // If Animator has "ChargedDash" trigger, it will be used for charged dashes.
-        // Otherwise it falls back to "Dash" and uses IsCharged bool conditions.
-        TriggerEmpoweredDashAnimation(isEmpoweredDash);
+        isSlideDashActive = asSlide;
+        if (asSlide)
+        {
+            characterAnimator?.SetDashing(false);
+            SetEmpoweredDashAnimatorState(false);
+            characterAnimator?.SetSliding(true);
+            OnSlideDashStarted();
+        }
+        else
+        {
+            characterAnimator?.SetSliding(false);
+            SetEmpoweredDashAnimatorState(isEmpoweredDash);
+            TriggerEmpoweredDashAnimation(isEmpoweredDash);
+        }
 
         _activeDashSpeed = selectedSpeed;
         _isChargedDashActive = isEmpoweredDash;
-        _dashAirFreezeActive = ShouldFreezeAirYDuringDash() && !isGrounded;
+        _dashAirFreezeActive = !asSlide && ShouldFreezeAirYDuringDash() && !isGrounded;
         if (_dashAirFreezeActive && rb != null)
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
         RefreshGravitySuppression();
@@ -801,10 +1139,13 @@ public class PlayerController : BasePlayerController
         if (!isDashing)
         {
             characterAnimator?.SetDashing(false);
+            characterAnimator?.SetSliding(false);
             SetEmpoweredDashAnimatorState(false);
             _isChargedDashActive = false;
+            isSlideDashActive = false;
             _dashAirFreezeActive = false;
             RefreshGravitySuppression();
+            OnSlideDashEnded();
         }
 
         if (_isChargedDashActive)
@@ -819,24 +1160,115 @@ public class PlayerController : BasePlayerController
             }
         }
 
-        Debug.Log($"Dash started. {GetEmpoweredDashLabel()}={isEmpoweredDash}, dir={dashDirection}, speed={selectedSpeed}, distance={selectedDistance}, duration={selectedDuration}, cooldown={dashCooldown}");
+        Debug.Log($"{(asSlide ? "Slide" : "Dash")} started. {GetEmpoweredDashLabel()}={isEmpoweredDash}, dir={dashDirection}, speed={selectedSpeed}, distance={selectedDistance}, duration={selectedDuration}, cooldown={dashCooldown}");
+    }
+
+    protected virtual void OnSlideDashStarted()
+    {
+        characterAnimator?.SetFalling(false);
+        characterAnimator?.SetGrounded(true);
+        if (!string.IsNullOrEmpty(slideAnimatorStateName))
+            characterAnimator?.TryPlayStateByNameIfExists(slideAnimatorStateName, 0f);
+    }
+
+    void CacheStandingCollider()
+    {
+        if (_standingColliderCached) return;
+        _sharedBodyCollider = GetComponent<BoxCollider2D>();
+        if (_sharedBodyCollider == null) return;
+
+        _standingColliderSize = new Vector2(
+            _sharedBodyCollider.size.x > 0.01f ? _sharedBodyCollider.size.x : 1f,
+            _sharedBodyCollider.size.y > 0.01f ? _sharedBodyCollider.size.y : 3.3f);
+        _standingColliderOffset = _sharedBodyCollider.offset;
+        _standingColliderCached = true;
+    }
+
+    /// <summary>
+    /// Shrinks the body collider toward the feet while ducking or sliding (shared by all characters).
+    /// </summary>
+    protected void ApplyDuckSlideCollider()
+    {
+        CacheStandingCollider();
+        if (_sharedBodyCollider == null || !_standingColliderCached) return;
+
+        bool crouch = IsDuckingActive || isSlideDashActive;
+        if (!crouch)
+        {
+            if (_crouchColliderApplied)
+            {
+                _sharedBodyCollider.size = _standingColliderSize;
+                _sharedBodyCollider.offset = _standingColliderOffset;
+                _crouchColliderApplied = false;
+            }
+            // Character hooks (e.g. Zaphire run forward-half) run only while not crouching/sliding.
+            ApplyCharacterBodyColliderOverride();
+            return;
+        }
+
+        float height = isSlideDashActive
+            ? Mathf.Max(0.2f, slideColliderHeight)
+            : Mathf.Max(0.2f, duckColliderHeight);
+
+        float standingBottom = _standingColliderOffset.y - _standingColliderSize.y * 0.5f;
+        float plantedOffsetY = standingBottom + height * 0.5f;
+
+        _sharedBodyCollider.size = new Vector2(_standingColliderSize.x, height);
+        _sharedBodyCollider.offset = new Vector2(_standingColliderOffset.x, plantedOffsetY);
+        _crouchColliderApplied = true;
+    }
+
+    /// <summary>
+    /// Optional per-character body collider shape while standing (not duck/slide).
+    /// Called every frame after duck/slide restore logic.
+    /// </summary>
+    protected virtual void ApplyCharacterBodyColliderOverride()
+    {
+    }
+
+    /// <summary>Restores the cached standing BoxCollider2D size/offset.</summary>
+    protected void RestoreStandingBodyCollider()
+    {
+        CacheStandingCollider();
+        if (_sharedBodyCollider == null || !_standingColliderCached) return;
+        _sharedBodyCollider.size = _standingColliderSize;
+        _sharedBodyCollider.offset = _standingColliderOffset;
+    }
+
+    /// <summary>Standing body collider cached from the prefab (before run/duck overrides).</summary>
+    protected bool TryGetStandingBodyCollider(out BoxCollider2D body, out Vector2 standingSize, out Vector2 standingOffset)
+    {
+        CacheStandingCollider();
+        body = _sharedBodyCollider;
+        standingSize = _standingColliderSize;
+        standingOffset = _standingColliderOffset;
+        return body != null && _standingColliderCached;
+    }
+
+    protected virtual void OnSlideDashEnded()
+    {
     }
 
     void CancelDashEarly()
     {
         if (!isDashing) return;
+        // Slides are distance/time bursts — releasing Dash must not abort them mid-slide.
+        if (isSlideDashActive) return;
         EndDash(cancelled: true);
     }
 
-    void EndDash(bool cancelled)
+    protected void EndDash(bool cancelled)
     {
+        bool wasSlide = isSlideDashActive;
         isDashing = false;
+        isSlideDashActive = false;
         _activeDashSpeed = 0f;
         _dashAirFreezeActive = false;
         RefreshGravitySuppression();
 
         // End dash animation state immediately when dash stops (natural or cancelled).
         characterAnimator?.SetDashing(false);
+        characterAnimator?.SetSliding(false);
         SetEmpoweredDashAnimatorState(false);
 
         if (_isChargedDashActive)
@@ -850,8 +1282,11 @@ public class PlayerController : BasePlayerController
             }
         }
 
+        if (wasSlide)
+            OnSlideDashEnded();
+
         if (cancelled)
-            Debug.Log("Dash cancelled early by button release.");
+            Debug.Log(wasSlide ? "Slide cancelled early by button release." : "Dash cancelled early by button release.");
     }
 
     /// <summary>
@@ -863,20 +1298,49 @@ public class PlayerController : BasePlayerController
         if (groundCheck == null)
             return isGrounded;
 
+        // Floors: Ground layer only. Do NOT treat any Wall overlap as grounded (that caused
+        // infinite jumps after sinking into a Wall volume).
         bool circleHit = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         bool bodyHit = rb != null && rb.IsTouchingLayers(groundLayer);
-        return circleHit || bodyHit;
+        if (circleHit || bodyHit)
+            return true;
+
+        return IsStandingOnWallTop();
+    }
+
+    /// <summary>
+    /// True only when a short downward probe hits a Wall top face (upward normal) after traveling.
+    /// Rejects start-inside hits so being embedded in a Wall does not count as grounded.
+    /// </summary>
+    bool IsStandingOnWallTop()
+    {
+        int wall = LayerMask.NameToLayer("Wall");
+        if (wall < 0 || groundCheck == null)
+            return false;
+
+        // Start slightly above the ground check so an embedded probe is not a zero-distance hit.
+        Vector2 origin = (Vector2)groundCheck.position + Vector2.up * 0.05f;
+        float distance = Mathf.Max(0.05f, groundCheckRadius) + 0.05f;
+        RaycastHit2D hit = Physics2D.Raycast(origin, Vector2.down, distance, 1 << wall);
+        if (hit.collider == null)
+            return false;
+        // Must travel before contact (not already inside) and land on a top-ish face.
+        if (hit.distance <= 0.011f)
+            return false;
+        return hit.normal.y >= 0.5f;
     }
 
     /// <summary>
     /// True when light/heavy (and Bubble Blum air hammer queue) should use air variants:
-    /// not overlapping ground, or moving vertically enough (jump / double-jump / fall) while overlap is ambiguous.
+    /// not overlapping ground, or rising fast enough while still overlapping (real jump takeoff).
+    /// Downward/landing jitter must NOT count — that was flipping standing rapid-fire into Jump Shoot.
     /// </summary>
     protected bool ComputeUseAirCombatMoves()
     {
         if (!ComputeGroundedNow())
             return true;
-        if (rb != null && Mathf.Abs(rb.linearVelocity.y) > airAttackVerticalSpeedThreshold)
+        // Match tooltip: upward-only while ground overlap is still true.
+        if (rb != null && rb.linearVelocity.y > airAttackVerticalSpeedThreshold)
             return true;
         return false;
     }
@@ -907,6 +1371,7 @@ public class PlayerController : BasePlayerController
     /// </summary>
     protected virtual void TryLightAttack()
     {
+        if (PausePopupUI.IsPaused) return;
         if (!CanUseOffensiveAbilities()) return;
         if (!TryBeginLightAttackWindow())
             return;
@@ -914,9 +1379,33 @@ public class PlayerController : BasePlayerController
         bool useAirVariant = ComputeUseAirCombatMoves();
         characterAnimator?.SetGrounded(!useAirVariant);
         _queuedLightBouncePattern = ResolveLightAttackBouncePatternFromInput();
+        _lightShotSpawnedThisWindow = false;
+        _lightShotUsesAnimEvent = UsesAnimEventForCurrentLightShot(useAirVariant);
         PlayLightAttackAnimation(useAirVariant);
+        OnLightAttackStarted();
+
+        // Free-fire forms spawn immediately; standing-ground-idle waits for the anim event.
+        if (!_lightShotUsesAnimEvent)
+            TrySpawnLightAttackProjectile();
 
         Invoke(nameof(EndLightAttackWindow), GetLightAttackWindowDuration());
+    }
+
+    /// <summary>Called once per successful light-attack press (including rapid consecutive shots).</summary>
+    protected virtual void OnLightAttackStarted()
+    {
+        // While sealed in a barricade, each light shot counts as a pop hit (more reliable than collider overlap).
+        if (IsBubbleGumTrapped && _bubbleGumTrap != null)
+            _bubbleGumTrap.RegisterBubbleGumBarricadeHitFromTrappedPlayer();
+    }
+
+    /// <summary>
+    /// When true, light projectile waits for <see cref="OnLightAttackSpawnProjectile"/>.
+    /// Override per character (Zaphire: only standing still on ground).
+    /// </summary>
+    protected virtual bool UsesAnimEventForCurrentLightShot(bool useAirVariant)
+    {
+        return true;
     }
 
     /// <summary>Guards and shared state when starting a light attack window.</summary>
@@ -970,10 +1459,12 @@ public class PlayerController : BasePlayerController
 
     /// <summary>
     /// Animation Event: call from light attack clip at the frame the shot should appear.
+    /// Only used when <see cref="_lightShotUsesAnimEvent"/> is true for this press.
     /// </summary>
     public void OnLightAttackSpawnProjectile()
     {
-        FireLightAttackProjectile();
+        if (!_lightShotUsesAnimEvent) return;
+        TrySpawnLightAttackProjectile();
     }
 
     protected void EndLightAttackWindow()
@@ -982,7 +1473,17 @@ public class PlayerController : BasePlayerController
         EndAttack();
     }
 
-    protected void FireLightAttackProjectile()
+    /// <summary>Spawns at most one light projectile for the current attack window.</summary>
+    protected void TrySpawnLightAttackProjectile()
+    {
+        if (_lightShotSpawnedThisWindow) return;
+        if (lightAttackProjectilePrefab == null || projectileFirePoint == null) return;
+
+        _lightShotSpawnedThisWindow = true;
+        FireLightAttackProjectile();
+    }
+
+    protected virtual void FireLightAttackProjectile()
     {
         if (lightAttackProjectilePrefab == null || projectileFirePoint == null) return;
 
@@ -1000,8 +1501,9 @@ public class PlayerController : BasePlayerController
     /// </summary>
     protected virtual void TryHeavyAttack()
     {
+        if (PausePopupUI.IsPaused) return;
         if (!CanUseOffensiveAbilities()) return;
-        if (IsControlLocked()) return;
+        if (IsControlLocked() || IsBubbleGumTrapped) return;
 
         if (isChargingHealingCore || isChargingPowerCore)
             return;
@@ -1163,15 +1665,25 @@ public class PlayerController : BasePlayerController
         EndAttack();
     }
 
+    /// <summary>
+    /// Transforms for heavy projectiles: first = forward, second = opposite. Override for character-specific origins.
+    /// </summary>
+    protected virtual void GetHeavyAttackFirePointPair(out Transform point1, out Transform point2)
+    {
+        point1 = projectileFirePoint;
+        point2 = projectileFirePoint2;
+    }
+
     protected void FireHeavyAttackProjectile()
     {
-        if (projectileFirePoint == null) return;
+        GetHeavyAttackFirePointPair(out Transform fp1, out Transform fp2);
+        if (fp1 == null) return;
 
         Projectile fp1Prefab = GetHeavyProjectileForPoint(true);
         Projectile fp2Prefab = GetHeavyProjectileForPoint(false);
 
-        bool spawned1 = SpawnProjectile(fp1Prefab, projectileFirePoint, GetForwardDirection());
-        bool spawned2 = projectileFirePoint2 != null && SpawnProjectile(fp2Prefab, projectileFirePoint2, -GetForwardDirection());
+        bool spawned1 = SpawnProjectile(fp1Prefab, fp1, GetForwardDirection());
+        bool spawned2 = fp2 != null && SpawnProjectile(fp2Prefab, fp2, -GetForwardDirection());
 
         if (CoreManager.Instance != null)
         {
@@ -1183,7 +1695,8 @@ public class PlayerController : BasePlayerController
 
     void SpawnHeavyProjectilesDelayed()
     {
-        if (projectileFirePoint == null) return;
+        GetHeavyAttackFirePointPair(out Transform p1, out Transform p2);
+        if (p1 == null) return;
 
         int count = Mathf.Max(1, heavyProjectileCount);
         float spacing = Mathf.Max(0f, heavyProjectileVerticalSpacing);
@@ -1193,10 +1706,10 @@ public class PlayerController : BasePlayerController
 
         for (int i = 0; i < count; i++)
         {
-            if (projectileFirePoint2 != null)
+            if (p2 != null)
             {
-                // FirePoint1 shoots forward, FirePoint2 shoots opposite.
-                Transform point = (i % 2 == 0) ? projectileFirePoint : projectileFirePoint2;
+                // Primary muzzle shoots forward; secondary shoots opposite.
+                Transform point = (i % 2 == 0) ? p1 : p2;
                 Vector2 dir = (i % 2 == 0) ? forward : -forward;
                 Projectile prefabToUse = (i % 2 == 0) ? GetHeavyProjectileForPoint(true) : GetHeavyProjectileForPoint(false);
                 if (SpawnProjectile(prefabToUse, point, dir))
@@ -1206,7 +1719,7 @@ public class PlayerController : BasePlayerController
             {
                 // Fallback layout when only one fire point exists.
                 float yOffset = (i - centerOffset) * spacing;
-                Vector3 spawnPos = projectileFirePoint.position + new Vector3(0f, yOffset, 0f);
+                Vector3 spawnPos = p1.position + new Vector3(0f, yOffset, 0f);
                 Projectile prefabToUse = GetHeavyProjectileForPoint(true);
                 if (prefabToUse != null)
                 {
@@ -1294,14 +1807,40 @@ public class PlayerController : BasePlayerController
         }
     }
 
+    void EnsureGroundCollisionsRestored()
+    {
+        int playerLayer = gameObject.layer;
+        int groundNamed = LayerMask.NameToLayer("Ground");
+        if (groundNamed >= 0)
+            Physics2D.IgnoreLayerCollision(playerLayer, groundNamed, false);
+        int wallNamed = LayerMask.NameToLayer("Wall");
+        if (wallNamed >= 0)
+            Physics2D.IgnoreLayerCollision(playerLayer, wallNamed, false);
+
+        int solidBits = GetGroundAndWallMask().value;
+        for (int layer = 0; layer < 32; layer++)
+        {
+            if (((solidBits >> layer) & 1) == 0) continue;
+            Physics2D.IgnoreLayerCollision(playerLayer, layer, false);
+        }
+    }
+
     void SetPhaseThroughLayers(LayerMask mask, bool enable)
     {
         int playerLayer = gameObject.layer;
         int bits = mask.value;
+        // Safety: never phase through ground/wall (IgnoreLayerCollision is global for the player layer,
+        // so a ~0 / Everything mask would drop every character through the floor).
+        int solidBits = GetGroundAndWallMask().value;
+        int groundNamed = LayerMask.NameToLayer("Ground");
+        int wallNamed = LayerMask.NameToLayer("Wall");
         for (int layer = 0; layer < 32; layer++)
         {
             int bit = 1 << layer;
             if ((bits & bit) == 0) continue;
+            if ((solidBits & bit) != 0) continue;
+            if (groundNamed >= 0 && layer == groundNamed) continue;
+            if (wallNamed >= 0 && layer == wallNamed) continue;
 
             if (enable)
             {
@@ -1339,8 +1878,13 @@ public class PlayerController : BasePlayerController
         _coreBurstOutlineRenderer.flipX = sr.flipX;
         _coreBurstOutlineRenderer.flipY = sr.flipY;
         _coreBurstOutlineRenderer.sortingLayerID = sr.sortingLayerID;
-        _coreBurstOutlineRenderer.sortingOrder = sr.sortingOrder - 1;
+        // Keep outline behind the body sprite but still visible (weakened red pulse included).
+        int outlineOrderOffset = visualSorting.coreBurstOutlineSortingOrderOffset;
+        if (!coreBurstActive && weakenedActive && outlineOrderOffset == 0)
+            outlineOrderOffset = -1;
+        _coreBurstOutlineRenderer.sortingOrder = sr.sortingOrder + outlineOrderOffset;
         _coreBurstOutlineRenderer.transform.localPosition = Vector3.zero;
+        _coreBurstOutlineRenderer.enabled = true;
         
         Color outlineColor;
         float minA;
@@ -1357,6 +1901,7 @@ public class PlayerController : BasePlayerController
         }
         else
         {
+            // Weakened red outline — always restored when CoreManager reports weakened.
             outlineColor = weakenedOutlineColor;
             minA = Mathf.Min(weakenedOutlineMinAlpha, weakenedOutlineMaxAlpha);
             maxA = Mathf.Max(weakenedOutlineMinAlpha, weakenedOutlineMaxAlpha);
@@ -1416,7 +1961,7 @@ public class PlayerController : BasePlayerController
             Mathf.Clamp01(coreBurstAfterimage1Alpha),
             Mathf.Max(0f, coreBurstAfterimage1Brightness),
             Mathf.Max(0f, coreBurstAfterimage1GlowStrength),
-            -2
+            visualSorting.coreBurstAfterimage1SortingOrderOffset
         );
         ApplyCoreBurstAfterimage(
             _coreBurstAfterimage2Renderer,
@@ -1425,7 +1970,7 @@ public class PlayerController : BasePlayerController
             Mathf.Clamp01(coreBurstAfterimage2Alpha),
             Mathf.Max(0f, coreBurstAfterimage2Brightness),
             Mathf.Max(0f, coreBurstAfterimage2GlowStrength),
-            -3
+            visualSorting.coreBurstAfterimage2SortingOrderOffset
         );
     }
 
@@ -1471,7 +2016,7 @@ public class PlayerController : BasePlayerController
         glowTarget.flipX = snap.flipX;
         glowTarget.flipY = snap.flipY;
         glowTarget.sortingLayerID = sr.sortingLayerID;
-        glowTarget.sortingOrder = sr.sortingOrder + sortOffset - 1;
+        glowTarget.sortingOrder = sr.sortingOrder + sortOffset + visualSorting.coreBurstAfterimageGlowSortingOrderOffset;
         glowTarget.transform.position = snap.position;
         glowTarget.transform.localScale = snap.scale * Mathf.Max(1f, coreBurstAfterimageGlowScale);
         Color glow = coreBurstAfterimageGlowColor * glowStrength;
@@ -1514,10 +2059,16 @@ public class PlayerController : BasePlayerController
         {
             renderer.sharedMaterial = sr.sharedMaterial;
             renderer.sortingLayerID = sr.sortingLayerID;
-            renderer.sortingOrder = sr.sortingOrder - 2;
+            int minOffset = Mathf.Min(visualSorting.coreBurstAfterimage1SortingOrderOffset, visualSorting.coreBurstAfterimage2SortingOrderOffset);
+            renderer.sortingOrder = sr.sortingOrder + minOffset;
         }
         renderer.enabled = false;
         return renderer;
+    }
+
+    protected override void OnValidate()
+    {
+        base.OnValidate();
     }
 
     void EnsureCoreBurstOutlineRenderer()
@@ -1542,7 +2093,7 @@ public class PlayerController : BasePlayerController
         {
             _coreBurstOutlineRenderer.sharedMaterial = sr.sharedMaterial;
             _coreBurstOutlineRenderer.sortingLayerID = sr.sortingLayerID;
-            _coreBurstOutlineRenderer.sortingOrder = sr.sortingOrder - 1;
+            _coreBurstOutlineRenderer.sortingOrder = sr.sortingOrder + visualSorting.coreBurstOutlineSortingOrderOffset;
         }
 
         _coreBurstOutlineRenderer.enabled = false;
@@ -1557,6 +2108,7 @@ public class PlayerController : BasePlayerController
     /// </summary>
     void StartChargingHealingCore()
     {
+        if (PausePopupUI.IsPaused) return;
         if (IsControlLocked()) return;
 
         // Don't start charging if already attacking or on cooldown
@@ -1600,6 +2152,7 @@ public class PlayerController : BasePlayerController
     /// </summary>
     void StartChargingPowerCore()
     {
+        if (PausePopupUI.IsPaused) return;
         if (IsControlLocked()) return;
 
         // Don't start charging if already attacking or on cooldown
@@ -1644,8 +2197,11 @@ public class PlayerController : BasePlayerController
     /// </summary>
     void UpdateCoreAbilityCharging()
     {
+        bool healingCharging = isChargingHealingCore && isHoldingHealingCore;
+        bool powerCharging = isChargingPowerCore && isHoldingPowerCore;
+
         // Update HealingCore charging
-        if (isChargingHealingCore && isHoldingHealingCore)
+        if (healingCharging)
         {
             healingCoreHoldTimer += Time.deltaTime;
             
@@ -1666,7 +2222,7 @@ public class PlayerController : BasePlayerController
         }
 
         // Update PowerCore charging
-        if (isChargingPowerCore && isHoldingPowerCore)
+        if (powerCharging)
         {
             powerCoreHoldTimer += Time.deltaTime;
             
@@ -1685,6 +2241,18 @@ public class PlayerController : BasePlayerController
             // Not charging - reset animator parameters
             characterAnimator?.SetPowerCoreCharging(false, 0f);
         }
+
+        // Re-evaluate after Activate* may have cleared charge flags.
+        healingCharging = isChargingHealingCore && isHoldingHealingCore;
+        powerCharging = isChargingPowerCore && isHoldingPowerCore;
+        OnCoreChargeVisualsChanged(healingCharging, powerCharging);
+    }
+
+    /// <summary>
+    /// Character-specific heal/power charge VFX (child auras, etc.). Core Burst visuals are separate.
+    /// </summary>
+    protected virtual void OnCoreChargeVisualsChanged(bool healingCharging, bool powerCharging)
+    {
     }
 
     /// <summary>
@@ -1699,7 +2267,7 @@ public class PlayerController : BasePlayerController
         }
 
         // Spend a core to heal (updates PlayerHealth and core UI)
-        if (CoreManager.Instance == null || !CoreManager.Instance.UseCoreForHeal())
+        if (CoreManager.Instance == null || !CoreManager.Instance.UseCoreForHeal(_playerHealth))
         {
             Debug.Log("HealingCore tried to activate but no charged cores were available.");
             ResetHealingCoreCharge();
@@ -1714,8 +2282,8 @@ public class PlayerController : BasePlayerController
 
         // Trigger the ability
         characterAnimator?.TriggerHealingCore();
-        if (PlayerHealth.Instance != null)
-            PlayerHealth.Instance.PlayHealingCoreFlicker();
+        if (_playerHealth != null)
+            _playerHealth.PlayHealingCoreFlicker();
         Debug.Log("HealingCore activated!");
 
         // Small camera shake at the end of a successful charge
@@ -1756,8 +2324,8 @@ public class PlayerController : BasePlayerController
 
         // Trigger the ability
         characterAnimator?.TriggerPowerCore();
-        if (PlayerHealth.Instance != null)
-            PlayerHealth.Instance.PlayPowerCoreFlicker();
+        if (_playerHealth != null)
+            _playerHealth.PlayPowerCoreFlicker();
         Debug.Log("PowerCore activated!");
 
         // Small camera shake at the end of a successful charge
@@ -1817,6 +2385,7 @@ public class PlayerController : BasePlayerController
     /// </summary>
     void TryCoreBurst()
     {
+        if (PausePopupUI.IsPaused) return;
         if (!CanUseCoreBurstAbility()) return;
         if (IsControlLocked()) return;
 

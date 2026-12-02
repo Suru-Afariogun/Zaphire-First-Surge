@@ -59,8 +59,8 @@ using UnityEngine;
 /// <summary>
 /// Legacy PauseMenuManager. Currently unused; kept only so you can restore
 /// the old global pause-prefab system later if you want.
-/// Pause is now driven by PlayerController (CombatStyleMenu button) +
-/// GameManager-spawned PausePopupUI / PauseMenu.
+/// Pause is now driven by PlayerController (Pause / CombatStyleMenu) +
+/// GameManager-spawned PausePopupUI.
 /// </summary>
 public class PauseMenuManager : MonoBehaviour
 {

@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 8da1a09bc8a8cd241b556e3059ccd532
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4587590241465568278
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_0
+  - first:
+      213: 5076299931326982929
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_1
+  - first:
+      213: -3240184585906747580
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_2
+  - first:
+      213: -7261037521914009145
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_3
+  - first:
+      213: 6681241687683913546
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_4
+  - first:
+      213: -8005775514896237
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_5
+  - first:
+      213: 1838606127758335257
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_6
+  - first:
+      213: 5845319602447927669
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_7
+  - first:
+      213: 5774647013689472166
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_8
+  - first:
+      213: 8710012192749899109
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_9
+  - first:
+      213: -6646985936909513352
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_10
+  - first:
+      213: -5548105793942728798
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_11
+  - first:
+      213: -7827638573266896088
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_12
+  - first:
+      213: 1668293674672321040
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_13
+  - first:
+      213: -3381238427805879125
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_14
+  - first:
+      213: 5165433181688506913
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_15
+  - first:
+      213: -3314124595437657621
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_16
+  - first:
+      213: 7075637987885552844
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_17
+  - first:
+      213: 6159655628855704902
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_18
+  - first:
+      213: -1168430876698385564
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_19
+  - first:
+      213: -6234676850397761097
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_20
+  - first:
+      213: -7004147208337086552
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_21
+  - first:
+      213: -3171902622339458171
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_22
+  - first:
+      213: 3899936339268073292
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_23
+  - first:
+      213: -7314423487820957475
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_24
+  - first:
+      213: -3202807893060181342
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_25
+  - first:
+      213: 2313528715204738273
+    second: Zaphire First Surge intro stage enemies incomplete sprite sheet_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_0
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 5588
+        width: 138
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae375624bfa9550c0800000000000000
+      internalID: -4587590241465568278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_1
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 5603
+        width: 219
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ba51464e3a27640800000000000000
+      internalID: 5076299931326982929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_2
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 5599
+        width: 219
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 447055e494d8803d0800000000000000
+      internalID: -3240184585906747580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 5586
+        width: 270
+        height: 355
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9688d28dc9b3b90800000000000000
+      internalID: -7261037521914009145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1855
+        y: 5578
+        width: 270
+        height: 356
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a475eec8ae988bc50800000000000000
+      internalID: 6681241687683913546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_5
+      rect:
+        serializedVersion: 2
+        x: 2521
+        y: 5375
+        width: 685
+        height: 527
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39878422ace83eff0800000000000000
+      internalID: -8005775514896237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_6
+      rect:
+        serializedVersion: 2
+        x: 3329
+        y: 5366
+        width: 685
+        height: 527
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d54e6288a048910800000000000000
+      internalID: 1838606127758335257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_7
+      rect:
+        serializedVersion: 2
+        x: 2865
+        y: 4988
+        width: 146
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5794986653fbe1150800000000000000
+      internalID: 5845319602447927669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_8
+      rect:
+        serializedVersion: 2
+        x: 3070
+        y: 4988
+        width: 146
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a43b321ddaa32050800000000000000
+      internalID: 5774647013689472166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_9
+      rect:
+        serializedVersion: 2
+        x: 3255
+        y: 4984
+        width: 146
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56dcd2211fd20e870800000000000000
+      internalID: 8710012192749899109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_10
+      rect:
+        serializedVersion: 2
+        x: 3440
+        y: 4976
+        width: 149
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87dcd73f18921c3a0800000000000000
+      internalID: -6646985936909513352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_11
+      rect:
+        serializedVersion: 2
+        x: 3625
+        y: 4981
+        width: 149
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afc1cfec2b2103b0800000000000000
+      internalID: -5548105793942728798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_12
+      rect:
+        serializedVersion: 2
+        x: 3805
+        y: 4977
+        width: 149
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82bf742b034ae5390800000000000000
+      internalID: -7827638573266896088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_13
+      rect:
+        serializedVersion: 2
+        x: 4024
+        y: 5011
+        width: 166
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 012ffd31248f62710800000000000000
+      internalID: 1668293674672321040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_14
+      rect:
+        serializedVersion: 2
+        x: 4326
+        y: 5011
+        width: 166
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4fab1809d6311d0800000000000000
+      internalID: -3381238427805879125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_15
+      rect:
+        serializedVersion: 2
+        x: 4606
+        y: 4981
+        width: 112
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a2f817c1e4fa740800000000000000
+      internalID: 5165433181688506913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_16
+      rect:
+        serializedVersion: 2
+        x: 4814
+        y: 4969
+        width: 109
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be1ad8b4d3dd102d0800000000000000
+      internalID: -3314124595437657621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_17
+      rect:
+        serializedVersion: 2
+        x: 5056
+        y: 4978
+        width: 112
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc49d2bf247b13260800000000000000
+      internalID: 7075637987885552844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_18
+      rect:
+        serializedVersion: 2
+        x: 5264
+        y: 4966
+        width: 109
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64dfda0c82e7b7550800000000000000
+      internalID: 6159655628855704902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_19
+      rect:
+        serializedVersion: 2
+        x: 5465
+        y: 4949
+        width: 240
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4636bc9ee46e8cfe0800000000000000
+      internalID: -1168430876698385564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_20
+      rect:
+        serializedVersion: 2
+        x: 5751
+        y: 4938
+        width: 240
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b1b0b2ff6af979a0800000000000000
+      internalID: -6234676850397761097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 2606
+        width: 3170
+        height: 1946
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7268c39354cce90800000000000000
+      internalID: -7004147208337086552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_22
+      rect:
+        serializedVersion: 2
+        x: 4708
+        y: 3839
+        width: 1080
+        height: 807
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b9355de532bf3d0800000000000000
+      internalID: -3171902622339458171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_23
+      rect:
+        serializedVersion: 2
+        x: 4627
+        y: 2595
+        width: 330
+        height: 344
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47f5b4107b5f1630800000000000000
+      internalID: 3899936339268073292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_24
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 1667
+        width: 1080
+        height: 807
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd878af5792fd7a90800000000000000
+      internalID: -7314423487820957475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_25
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 278
+        width: 3170
+        height: 1946
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2a452c0375d83d0800000000000000
+      internalID: -3202807893060181342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge intro stage enemies incomplete sprite sheet_26
+      rect:
+        serializedVersion: 2
+        x: 4624
+        y: 1554
+        width: 1080
+        height: 856
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ecb17fdb1e4b1020800000000000000
+      internalID: 2313528715204738273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_0: -4587590241465568278
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_1: 5076299931326982929
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_10: -6646985936909513352
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_11: -5548105793942728798
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_12: -7827638573266896088
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_13: 1668293674672321040
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_14: -3381238427805879125
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_15: 5165433181688506913
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_16: -3314124595437657621
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_17: 7075637987885552844
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_18: 6159655628855704902
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_19: -1168430876698385564
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_2: -3240184585906747580
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_20: -6234676850397761097
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_21: -7004147208337086552
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_22: -3171902622339458171
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_23: 3899936339268073292
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_24: -7314423487820957475
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_25: -3202807893060181342
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_26: 2313528715204738273
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_3: -7261037521914009145
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_4: 6681241687683913546
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_5: -8005775514896237
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_6: 1838606127758335257
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_7: 5845319602447927669
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_8: 5774647013689472166
+      Zaphire First Surge intro stage enemies incomplete sprite sheet_9: 8710012192749899109
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

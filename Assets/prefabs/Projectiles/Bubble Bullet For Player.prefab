@@ -130,7 +130,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.4950398
+  m_Radius: 1.18
 --- !u!50 &4148059577736197903
 Rigidbody2D:
   serializedVersion: 5
@@ -175,7 +175,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   knockbackForceOnPlayer: 5
   knockbackForceOnEnemy: 6
-  travelType: 1
+  travelType: 2
   useAllBounceForms: 1
   defaultBouncePattern: 2
   speed: 17
@@ -186,8 +186,62 @@ MonoBehaviour:
   highForwardBounceHeight: 2
   forwardBounceWavelength: 2
   maxRicochetReversals: 12
+  lowForwardWave:
+    horizontalSpeed: 0
+    waveLifetime: 0
+    wavelength: 0
+  highForwardWave:
+    horizontalSpeed: 0
+    waveLifetime: 0
+    wavelength: 0
+  ricochetWave:
+    horizontalSpeed: 0
+    waveLifetime: 0
+    wavelength: 0
+  groundBounceGravity: 45
+  groundBounceLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundBounceHalvingApexCount: 2
+  lowForwardGroundBounce:
+    maxBounces: 12
+    settledBounceHeight: 1
+    horizontalSpeed: 0
+  highForwardGroundBounce:
+    maxBounces: 12
+    settledBounceHeight: 3
+    horizontalSpeed: 0
+  ricochetGroundBounce:
+    maxBounces: 12
+    settledBounceHeight: 1
+    horizontalSpeed: 0
+  boulderGravity: 50
+  boulderGroundLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  boulderHorizontalSpeed: 2
+  boulderBounceHeight: 2.5
+  boulderCameraShakeAmplitude: 0.12
+  boulderCameraShakeDuration: 0.2
+  boulderCullingViewportMargin: 0.12
+  boulderContactDamage: 0
+  boulderCullingCamera: {fileID: 0}
+  fallingBombGravity: 50
+  fallingBombGroundLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  fallingBombDriftX: 0
+  fallingBombFusePreExplosion: 0.5
+  fallingBombExplosionRadius: 2
+  fallingBombExplosionDamage: 0
+  fallingBombHurtMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  fallingBombDealsExplosionDamage: 1
+  fallingBombGroundFuseTrigger: OnHit
   projectileTypeId: Bubble Bullet
   maxOnScreen: 4
+  playerSortingOrderOffset: 0
   animator: {fileID: 7214470054768035529}
   autoDriveAnimatorTriggers: 1
   triggerFiredProjectile: FiredProjectile

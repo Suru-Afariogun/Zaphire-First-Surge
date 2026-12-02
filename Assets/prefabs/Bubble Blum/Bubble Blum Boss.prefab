@@ -253,11 +253,11 @@ MonoBehaviour:
     m_Bits: 64
   spawnPoint: {fileID: 0}
   characterAnimator: {fileID: 2901589614514139620}
-  moveSpeed: 9
-  jumpForce: 10
+  moveSpeed: 11
+  jumpForce: 14
   jumpHorizontalSpeed: 11
   attackCooldown: 1.2
-  maxHealth: 100
+  maxHealth: 800
   damage: 30
   groundLightAttackDistance: 1.5
   groundHeavyAttackDistance: 3
@@ -289,11 +289,14 @@ MonoBehaviour:
   popShockwaveKnockbackForce: 12
   bubbleShieldPopDuration: 0.4
   groundCheckRadius: 0.12
-  fallMultiplier: 2.5
+  fallMultiplier: 3.7
   flickerDuration: 0.5
   flickerColor: {r: 1, g: 0.1716981, b: 0.45893648, a: 1}
   knockbackForce: 8
   bodyBumpForce: 9
+  playerBodyBumpKnockbackDistance: 5
+  playerBodyBumpStunDuration: 0.3
+  playerBodyBumpCooldown: 0.35
   bodyBumpHopForce: 6
   slamDirectHitKnockbackForce: 10
   bounceSpeedMultiplier: 4
@@ -301,6 +304,121 @@ MonoBehaviour:
   slamBounceHeight: 5
   finalSlamBounceHeight: 0.3
   bubbleShieldHitsToBreak: 3
+  enablePlayableStyleTestCycle: 1
+  hurtInvincibilityDuration: 0.8
+  hammerAfterHitsTaken: 3
+  hammerSlamStateName: Boss Bubble Blum candy hammer slam
+  gumDropSummonStateName: Boss Bubble Blum summon gum drop bombs
+  jawBreakerSummonStateName: Boss Bubble Blum Jaw breaker summon
+  androidRushCastStateName: Boss Bubble Blum Android Rush
+  hammerSlamDuration: 0.9
+  hammerSlamDamage: 20
+  hammerSlamKnockback: 8
+  hammerSlamHitboxCollider: {fileID: 0}
+  gumDropSummonProjectilePrefab: {fileID: 8816758622496039661, guid: 86827353eb6377248ada337d2a41ded6, type: 3}
+  gumDropSummonProjectilePrefab2: {fileID: 7546619455477986484, guid: a8009d726d40bce4b88d01921a40ffdd, type: 3}
+  jawBreakerSummonProjectilePrefab: {fileID: 220825782711859981, guid: 7aabe8e0cbd64da9b6fc7d51259c27aa, type: 3}
+  jawBreakerSummonProjectilePrefab2: {fileID: 220825782711859981, guid: 7aabe8e0cbd64da9b6fc7d51259c27aa, type: 3}
+  bubbleGumBarricadePrefab: {fileID: 6342583903615500435, guid: 9ef2954a47f14fb7986788272d23909d, type: 3}
+  bubbleGumBarricadeAttackStateName: Boss Bubble Blum FireingBubbleShot
+  bubbleGumBarricadeTelegraph: 0.35
+  projectileFirePoint3: {fileID: 0}
+  projectileFirePoint4: {fileID: 0}
+  projectileFirePoint5: {fileID: 0}
+  projectileFirePoint6: {fileID: 0}
+  summonHoldDuration: 0.55
+  androidRushHealthFraction: 0.5
+  androidRushCooldown: 8
+  androidRushCastDuration: 0.45
+  androidRushDashDuration: 0.55
+  androidRushDashSpeed: 22
+  androidRushContactDamage: 28
+  androidRushContactKnockback: 14
+  androidRushInvincibilityDuration: 1.3
+  androidRushBonusProjectileCount: 3
+  androidRushBonusProjectileDamageMultiplier: 1.5
+  enableRunDashChase: 1
+  runChaseSpeed: 13
+  dashSpeed: 25
+  dashDuration: 0.22
+  dashCooldown: 1.1
+  preferDashDistance: 4.5
+  preferJumpChaseDistance: 14
+  jumpChaseChanceWhenFar: 0.2
+  runAnimatorStateName: Boss Bubble Blum run
+  dashAnimatorStateName: Boss Bubble Blum dash
+  jumpAnimatorStateName: BubbleJump
+  fallAnimatorStateName: Boss Bubble Blum fall
+  wallPlatformLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  wallProbeDistance: 0.55
+  androidRushIsPersistentPhase: 1
+  androidRushSpeedMultiplier: 2
+  androidRushJumpMultiplier: 1.65
+  androidRushFallMultiplier: 1.85
+  androidRushExtraInvincibility: 0.2
+  androidRushShortStagger: 0.12
+  androidRushSpecialEveryNAttacks: 5
+  bubbleShieldEveryHitsTaken: 9
+  shieldSlamChanceWhenReady: 0.12
+  latePhaseHealthFraction: 0.2
+  latePhaseBubbleShieldEveryHits: 2
+  latePhaseOverallSpeedBonus: 3
+  latePhaseActionSpeedBonus: 6
+  androidRushActivateStateName: Boss Bubble Blum Android Rush Activate
+  androidRushActivateDuration: 0.55
+  androidRushBubbleFireIntervalMultiplier: 0.55
+  androidRushBubbleBurstCount: 2
+  androidRushBubbleBurstGap: 0.1
+  androidRushBubbleSpeedMultiplier: 1.7
+  summonHoverHeight: 7
+  summonMaxHorizontalDistance: 8
+  summonJawAbovePlayerHeight: 12
+  summonBombAbovePlayerHeight: 7
+  summonJawSpacing: 1
+  regularJawSummonCount: 3
+  summonBombSpacing: 1
+  regularBombSummonCount: 7
+  nonSpecialJumpGravityMul: 1.85
+  aerialHammerChance: 0.7
+  aerialHammerHoverHeight: 3
+  aerialHammerDropSpeed: 150
+  specialHoverLockYOffset: 13
+  specialSideOffset: 13
+  specialFrontOffset: 4
+  specialDashSpeed: 26
+  specialRiseSpeed: 110
+  specialAirPatternSpeedMultiplier: 6
+  shieldSlamMaxHopDistance: 4
+  shieldSlamHopCount: 8
+  shieldSlamHopHeight: 5
+  shieldSlamMaxBounceHeight: 5
+  shieldSlamSpeedMultiplier: 2.4
+  shieldSlamFallSpeed: 34
+  shieldSlamPauseAtPeak: 0.02
+  specialJawCount: 6
+  specialJawMinSpacing: 1.5
+  specialHammerCount: 9
+  specialHammerSets: 3
+  specialHammersPerSet: 3
+  specialHammerSetDashDistance: 15
+  specialHammerSetDashSpeedMultiplier: 6
+  specialHammerForwardStep: 2
+  specialHammerInterval: 0.02
+  specialHammerAnimSpeed: 4.5
+  specialFinaleBarricadeJumpHeight: 10
+  specialFinaleBarricadeRiseSpeed: 120
+  specialFinaleBarricadeHang: 0.12
+  bossJawbreakerHoldPrefab: {fileID: 220825782711859981, guid: 7aabe8e0cbd64da9b6fc7d51259c27aa, type: 3}
+  showAndroidRushAfterimages: 1
+  androidRushAfterimageColor: {r: 1, g: 0.92, b: 0.2, a: 1}
+  androidRushAfterimage1Delay: 0.05
+  androidRushAfterimage2Delay: 0.1
+  androidRushAfterimage1Alpha: 0.55
+  androidRushAfterimage2Alpha: 0.3
+  androidRushAfterimage1Brightness: 1.1
+  androidRushAfterimage2Brightness: 0.9
   thankYouSceneName: Thank you for playing screen
   thankYouSceneDelay: 0.5
   isBubbleShieldActive: 0

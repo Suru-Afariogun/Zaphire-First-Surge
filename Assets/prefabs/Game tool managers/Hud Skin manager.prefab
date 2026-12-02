@@ -49,18 +49,18 @@ MonoBehaviour:
   - playableCharacterId: Zaphire
     uiSkinKind: 0
     lifeBarSprites:
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    coreChargedSprite: {fileID: 0}
-    coreDischargedSprite: {fileID: 0}
+    - {fileID: 8498087590302425925, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: 7023350944169688745, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: 2815783903897529053, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: -6875122689818154097, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: 4464564417251545853, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: -3612600621728500525, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: -7603397520905283131, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: 8839160654479623292, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: 4574389853717104566, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    - {fileID: -5804754667617451585, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    coreChargedSprite: {fileID: 6080259036468306598, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
+    coreDischargedSprite: {fileID: 6215175630728055528, guid: 61a00d5bb64482d448e2f8c642f17350, type: 3}
     powerBarSprites: []
   - playableCharacterId: Bubble Blum
     uiSkinKind: 1

@@ -31,6 +31,143 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4871912901932583251}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1563696086287221629
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4449993669597559297}
+  - component: {fileID: 5681863319689157934}
+  - component: {fileID: 264831790188541408}
+  m_Layer: 0
+  m_Name: HitBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4449993669597559297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563696086287221629}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.27, y: 2.25, z: 0}
+  m_LocalScale: {x: 11, y: 8, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4871912901932583251}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &5681863319689157934
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563696086287221629}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
+--- !u!50 &264831790188541408
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563696086287221629}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!1 &1864452443063785905
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7120606152832076560}
+  m_Layer: 0
+  m_Name: FirePoint 5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7120606152832076560
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864452443063785905}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.8492126, y: 4.946808, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4871912901932583251}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2446899327130925646
 GameObject:
   m_ObjectHideFlags: 0
@@ -93,6 +230,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4871912901932583251}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2955110339363245489
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8131379336288158977}
+  m_Layer: 0
+  m_Name: FirePoint 6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8131379336288158977
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2955110339363245489}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 9.03, y: 4.946808, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4871912901932583251}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5265479534007380411
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2901539215661363422}
+  m_Layer: 0
+  m_Name: FirePoint 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2901539215661363422
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5265479534007380411}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 9.538971, y: 0.05, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4871912901932583251}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5529368781075787984
 GameObject:
   m_ObjectHideFlags: 0
@@ -105,9 +304,9 @@ GameObject:
   - component: {fileID: 7375650882856714701}
   - component: {fileID: 5500096946262459072}
   - component: {fileID: 1321001649145915758}
-  - component: {fileID: 6025349844383905331}
   - component: {fileID: 4232107296691355209}
   - component: {fileID: 5161412252603905905}
+  - component: {fileID: 2708997072738624203}
   - component: {fileID: 1058020037880291892}
   m_Layer: 0
   m_Name: Playable Bubble Blum
@@ -133,6 +332,11 @@ Transform:
   - {fileID: 594227634468167758}
   - {fileID: 1267894532606072177}
   - {fileID: 5534799463609285904}
+  - {fileID: 4449993669597559297}
+  - {fileID: 2901539215661363422}
+  - {fileID: 2904780023174531103}
+  - {fileID: 7120606152832076560}
+  - {fileID: 8131379336288158977}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7375650882856714701
@@ -228,7 +432,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.13}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -267,104 +471,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &6025349844383905331
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5529368781075787984}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c072c5648aabbdc4682f7d1f5887e12d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  characterAnimator: {fileID: 5161412252603905905}
-  groundCheck: {fileID: 6648385226222198429}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  moveSpeed: 10
-  jumpForce: 50
-  fallMultiplier: 5
-  groundCheckRadius: 0.8
-  sprintMoveSpeed: 17
-  regularDashSpeed: 50
-  regularDashDistance: 5
-  dashCooldown: 0.001
-  chargedDashSpeed: 70
-  chargedDashDistance: 7
-  chargedDashDamage: 20
-  chargedDashKnockbackForceOnEnemy: 8
-  chargedDashPhaseThroughLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  chargedDashHitRadius: 0.7
-  chargedDashDamageLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  attackCooldown: 0
-  lightAttackProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
-  heavyAttackProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
-  projectileFirePoint: {fileID: 594227634468167758}
-  projectileFirePoint2: {fileID: 1267894532606072177}
-  lightAttackEndDelay: 0.25
-  heavyAttackEndDelay: 0.3
-  lightAttackInputMinInterval: 0.05
-  lightAttackChainAttackTimer: 0.12
-  heavyAttackInputMinInterval: 0.05
-  heavyAttackChainAttackTimer: 0.15
-  airAttackVerticalSpeedThreshold: 0.12
-  hurtStunDuration: 2
-  hurtKnockbackDistance: 2
-  hurtKnockbackTravelTime: 0.2
-  hurtTriggerName: Hurt
-  hurtStateName: Zaphire got hit
-  hurtAnimationReplayInterval: 0.2
-  heavyAttackFirePoint1ProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
-  heavyAttackFirePoint2ProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
-  heavyAttackStrongProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
-  heavyProjectileCount: 2
-  heavyAttackCoreCost: 2
-  heavyProjectileVerticalSpacing: 4
-  heavyProjectileDelayAfterAnimation: 0.000001
-  heavyFreezeMinDuration: 0.3
-  heavyUnfreezeDelayAfterSpawn: 0.3
-  useDelayedHeavyProjectileSpawn: 1
-  heavyFreezePhaseThroughLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  healingCoreHoldDuration: 1.5
-  powerCoreHoldDuration: 1.5
-  showCoreBurstOutline: 1
-  coreBurstOutlineColor: {r: 0, g: 1, b: 0, a: 1}
-  coreBurstOutlineMinAlpha: 0.25
-  coreBurstOutlineMaxAlpha: 1.5
-  coreBurstOutlinePulseSpeed: 2.5
-  coreBurstOutlineScale: 1.06
-  showWeakenedOutline: 1
-  weakenedOutlineColor: {r: 1, g: 0, b: 0, a: 1}
-  weakenedOutlineMinAlpha: 0.2
-  weakenedOutlineMaxAlpha: 1.2
-  weakenedOutlinePulseSpeed: 2
-  weakenedOutlineScale: 1.05
-  coreBurstAirFallDelayAfterAnimation: 0.5
-  coreBurstAnimationDuration: 1
-  coreBurstCastFreezeDuration: 0.2
-  coreBurstCastReplayInterval: 0.05
-  showCoreBurstAfterimages: 1
-  coreBurstAfterimageColor: {r: 1, g: 0.7137255, b: 0.9058824, a: 1}
-  coreBurstAfterimage1Delay: 0.06
-  coreBurstAfterimage2Delay: 0.15
-  coreBurstAfterimage1Alpha: 0.636
-  coreBurstAfterimage2Alpha: 0.429
-  coreBurstAfterimage1Brightness: 1
-  coreBurstAfterimage2Brightness: 1
-  showCoreBurstAfterimageGlow: 1
-  coreBurstAfterimageGlowColor: {r: 0.49411768, g: 1, b: 0.9921569, a: 1}
-  coreBurstAfterimageGlowScale: 1.186
-  coreBurstAfterimage1GlowStrength: 2.57
-  coreBurstAfterimage2GlowStrength: 2.12
 --- !u!95 &4232107296691355209
 Animator:
   serializedVersion: 7
@@ -400,6 +506,146 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim: {fileID: 4232107296691355209}
+--- !u!114 &2708997072738624203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5529368781075787984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7487e5ced33217a44b379b03ab868573, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BubbleBlumPlayerController
+  characterAnimator: {fileID: 5161412252603905905}
+  groundCheck: {fileID: 6648385226222198429}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  moveSpeed: 10
+  jumpForce: 50
+  fallMultiplier: 5
+  groundCheckRadius: 0.8
+  sprintMoveSpeed: 17
+  regularDashSpeed: 50
+  regularDashDistance: 5
+  dashCooldown: 0.001
+  dashSmoothStopDuration: 0.08
+  dashEndSpeedMultiplier: 0
+  chargedDashSpeed: 70
+  chargedDashDistance: 7
+  chargedDashDamage: 20
+  chargedDashKnockbackForceOnEnemy: 8
+  chargedDashPhaseThroughLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  chargedDashHitRadius: 0.7
+  chargedDashDamageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  attackCooldown: 0
+  lightAttackProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
+  heavyAttackProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
+  projectileFirePoint: {fileID: 594227634468167758}
+  projectileFirePoint2: {fileID: 1267894532606072177}
+  lightAttackEndDelay: 0.25
+  heavyAttackEndDelay: 0.3
+  lightAttackInputMinInterval: 0.05
+  lightAttackChainAttackTimer: 0.12
+  heavyAttackInputMinInterval: 0.05
+  heavyAttackChainAttackTimer: 0.15
+  airAttackVerticalSpeedThreshold: 0.12
+  hurtStunDuration: 0.85
+  hurtInvincibilityDuration: 1.15
+  hurtKnockbackDistance: 2
+  hurtKnockbackTravelTime: 0.2
+  hurtTriggerName: Hurt
+  hurtStateName: Bubble Blum got hit
+  bossBodyBumpStunStateName:
+  hurtAnimationReplayInterval: 0.2
+  heavyAttackFirePoint1ProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
+  heavyAttackFirePoint2ProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
+  heavyAttackStrongProjectilePrefab: {fileID: 7953163717191986801, guid: abe9b329cab4187478a9368b2a2c9d16, type: 3}
+  heavyProjectileCount: 2
+  heavyAttackCoreCost: 2
+  heavyProjectileVerticalSpacing: 4
+  heavyProjectileDelayAfterAnimation: 0.000001
+  heavyFreezeMinDuration: 0.3
+  heavyUnfreezeDelayAfterSpawn: 0.3
+  useDelayedHeavyProjectileSpawn: 1
+  heavyFreezePhaseThroughLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  healingCoreHoldDuration: 1.5
+  powerCoreHoldDuration: 1.5
+  showCoreBurstOutline: 1
+  coreBurstOutlineColor: {r: 0, g: 1, b: 0, a: 1}
+  coreBurstOutlineMinAlpha: 0.25
+  coreBurstOutlineMaxAlpha: 1.5
+  coreBurstOutlinePulseSpeed: 2.5
+  coreBurstOutlineScale: 1.06
+  showWeakenedOutline: 1
+  weakenedOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  weakenedOutlineMinAlpha: 0.2
+  weakenedOutlineMaxAlpha: 1.2
+  weakenedOutlinePulseSpeed: 2
+  weakenedOutlineScale: 1.05
+  coreBurstAirFallDelayAfterAnimation: 0.5
+  coreBurstAnimationDuration: 1
+  coreBurstCastFreezeDuration: 0.2
+  coreBurstCastReplayInterval: 0.05
+  showCoreBurstAfterimages: 1
+  coreBurstAfterimageColor: {r: 1, g: 0.7137255, b: 0.9058824, a: 1}
+  coreBurstAfterimage1Delay: 0.06
+  coreBurstAfterimage2Delay: 0.15
+  coreBurstAfterimage1Alpha: 0.636
+  coreBurstAfterimage2Alpha: 0.429
+  coreBurstAfterimage1Brightness: 1
+  coreBurstAfterimage2Brightness: 1
+  showCoreBurstAfterimageGlow: 1
+  coreBurstAfterimageGlowColor: {r: 0.49411768, g: 1, b: 0.9921569, a: 1}
+  coreBurstAfterimageGlowScale: 1.186
+  coreBurstAfterimage1GlowStrength: 2.57
+  coreBurstAfterimage2GlowStrength: 2.12
+  cycleGroundHeavyVariants: 1
+  hammerSlamStateName: Bubble Blum playable candy hammer slam
+  gumDropSummonStateName: Bubble Blum playable summon gum drop bombs
+  jawBreakerSummonStateName: Bubble Blum playable Jaw breaker summon
+  hammerSlamDuration: 0.9
+  hammerSlamDamage: 20
+  airHammerDiveSpeed: 40
+  airHammerSlamBodyKnockback: 7
+  airHammerDamageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hammerSlamHitboxCollider: {fileID: 5681863319689157934}
+  allowLegacyBodyColliderFallback: 1
+  hammerSlamEndFreezeDuration: 0.1
+  gumDropPowerBarsRequired: 3
+  jawBreakerPowerBarsRequired: 4
+  gumDropSummonProjectilePrefab: {fileID: 8816758622496039661, guid: 86827353eb6377248ada337d2a41ded6, type: 3}
+  gumDropSummonProjectilePrefab2: {fileID: 7546619455477986484, guid: a8009d726d40bce4b88d01921a40ffdd, type: 3}
+  jawBreakerSummonProjectilePrefab: {fileID: 220825782711859981, guid: b4fdfb7f6250c064db533f505a990b7b, type: 3}
+  jawBreakerSummonProjectilePrefab2: {fileID: 220825782711859981, guid: b4fdfb7f6250c064db533f505a990b7b, type: 3}
+  gumDropProjectileCount: 2
+  jawBreakerProjectileCount: 2
+  projectileFirePoint3: {fileID: 2901539215661363422}
+  projectileFirePoint4: {fileID: 2904780023174531103}
+  projectileFirePoint5: {fileID: 7120606152832076560}
+  projectileFirePoint6: {fileID: 8131379336288158977}
+  enableDoubleJump: 1
+  bonusAirJumpCount: 1
+  doubleJumpForce: 0
+  enablePowerCoreHeavyShieldCombo: 1
+  bubbleShieldActivateTrigger: ActivateBubbleShield
+  bubbleShieldPopTrigger: BubbleShieldPop
+  bubbleShieldHitsPerPowerBar: 3
+  bubbleShieldHitsAtZeroPower: 1
+  bubbleShieldReflectPowerThreshold: 5
+  shieldSpawner: {fileID: 2923624992580774423}
+  shieldDashPlayerBounceDistance: 1
+  shieldDashEnemyKnockbackDistance: 3
 --- !u!114 &1058020037880291892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,6 +671,37 @@ MonoBehaviour:
   defaultKnockbackForce: 2
   rb: {fileID: 1321001649145915758}
   spriteRenderer: {fileID: 7375650882856714701}
+--- !u!1 &7986315745896827503
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2904780023174531103}
+  m_Layer: 0
+  m_Name: FirePoint 4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2904780023174531103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7986315745896827503}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -10.74, y: 0.25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4871912901932583251}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8287046372508097228
 GameObject:
   m_ObjectHideFlags: 0

@@ -74,8 +74,7 @@ public class PlayerSpawner : MonoBehaviour
         if (prefab != null)
         {
             GameObject spawned = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
-            TryUseZaphireControllerForZaphirePrefabs(prefab.name, spawned);
-            TryUseBubbleBlumControllerForBubbleBlumPrefabs(prefab.name, spawned);
+            PlayerSpawnHelper.ApplyPlayableControllerSwapForPrefabName(prefab.name, spawned);
         }
         else
         {
@@ -83,52 +82,4 @@ public class PlayerSpawner : MonoBehaviour
         }
     }
 
-    void TryUseZaphireControllerForZaphirePrefabs(string prefabName, GameObject spawned)
-    {
-        if (spawned == null) return;
-        if (!IsZaphirePrefabName(prefabName)) return;
-
-        if (spawned.GetComponent<ZaphirePlayerController>() != null) return;
-
-        PlayerController baseController = spawned.GetComponent<PlayerController>();
-        if (baseController == null) return;
-
-        ZaphirePlayerController zaphireController = spawned.AddComponent<ZaphirePlayerController>();
-        JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(baseController), zaphireController);
-
-        baseController.enabled = false;
-        Destroy(baseController);
-    }
-
-    bool IsZaphirePrefabName(string prefabName)
-    {
-        return string.Equals(prefabName, "Zaphire", System.StringComparison.OrdinalIgnoreCase)
-            || string.Equals(prefabName, "Zaphire Default", System.StringComparison.OrdinalIgnoreCase);
-    }
-
-    void TryUseBubbleBlumControllerForBubbleBlumPrefabs(string prefabName, GameObject spawned)
-    {
-        if (spawned == null) return;
-        if (!IsBubbleBlumPrefabName(prefabName)) return;
-
-        if (spawned.GetComponent<BubbleBlumPlayerController>() != null) return;
-
-        PlayerController baseController = spawned.GetComponent<PlayerController>();
-        if (baseController == null) return;
-
-        BubbleBlumPlayerController bubbleBlumController = spawned.AddComponent<BubbleBlumPlayerController>();
-        JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(baseController), bubbleBlumController);
-
-        baseController.enabled = false;
-        Destroy(baseController);
-    }
-
-    bool IsBubbleBlumPrefabName(string prefabName)
-    {
-        if (string.IsNullOrWhiteSpace(prefabName)) return false;
-        string n = prefabName.Trim();
-        return string.Equals(n, "Bubble Blum", System.StringComparison.OrdinalIgnoreCase)
-            || string.Equals(n, "BubbleBlum", System.StringComparison.OrdinalIgnoreCase)
-            || n.IndexOf("Bubble Blum", System.StringComparison.OrdinalIgnoreCase) >= 0;
-    }
 }

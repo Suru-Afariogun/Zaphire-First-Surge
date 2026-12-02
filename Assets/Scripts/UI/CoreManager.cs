@@ -278,11 +278,20 @@ public class CoreManager : MonoBehaviour
     /// </summary>
     public bool UseCoreForHeal()
     {
+        return UseCoreForHeal(PlayerHealth.Instance);
+    }
+
+    /// <summary>
+    /// Spend one core (2 points) to heal the given local player. Falls back to <see cref="PlayerHealth.Instance"/> when null.
+    /// </summary>
+    public bool UseCoreForHeal(PlayerHealth targetHealth)
+    {
         if (corePoints < 2) return false;
         corePoints -= 2;
         RefreshCoreUI();
-        if (PlayerHealth.Instance != null)
-            PlayerHealth.Instance.Heal(healPerCore);
+        PlayerHealth h = targetHealth != null ? targetHealth : PlayerHealth.Instance;
+        if (h != null)
+            h.Heal(healPerCore);
         Debug.Log($"Used 1 core to heal {healPerCore} HP. Points left: {corePoints}");
         return true;
     }

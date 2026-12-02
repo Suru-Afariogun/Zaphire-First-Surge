@@ -181,6 +181,7 @@ MonoBehaviour:
   maxDistance: 15
   projectileTypeId: Bubble Bullet
   maxOnScreen: 6
+  playerSortingOrderOffset: 0
   animator: {fileID: 1082576372944974858}
   triggerFiredProjectile: FiredProjectile
   triggerAirborneProjectile: AirborneProjectile

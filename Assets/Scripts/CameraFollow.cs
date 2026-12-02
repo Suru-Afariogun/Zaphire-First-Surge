@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Simple 2D camera follow for the player.
@@ -32,12 +31,9 @@ public class CameraFollow : MonoBehaviour
     [Tooltip("Target aspect ratio (width/height). 16:9 ≈ 1.78.")]
     public float targetAspectRatio = 16f / 9f;
 
-    [Header("Test room — background bounds")]
-    [Tooltip("When the active scene name matches, apply clamp + edge freeze (see below).")]
-    public string testRoomSceneName = "Test room";
-
-    [Tooltip("SpriteRenderer, Collider2D, or Renderer whose world bounds define the playable art. Assign on the Test room camera.")]
-    public Component backgroundBoundsSource;
+    [Header("Background bounds")]
+    [Tooltip("GameObject that defines playable background bounds. The camera will use SpriteRenderer, Renderer, Collider2D, or Collider on this object (or children).")]
+    public GameObject backgroundBoundsObject;
 
     [Tooltip("Camera view must stay inside this rect; player follow is clamped so the orthographic frustum does not show past the art.")]
     public bool clampCameraViewToBackgroundBounds = true;
@@ -59,6 +55,9 @@ public class CameraFollow : MonoBehaviour
     private bool _followFrozen;
     private Vector2 _frozenCamBaseXY;
 
+    private Bounds _playableBounds;
+    private bool _hasPlayableBounds;
+
     void Awake()
     {
         if (Instance == null)
@@ -71,6 +70,7 @@ public class CameraFollow : MonoBehaviour
     {
         TryFindTarget();
         ApplyViewportScale();
+        RefreshPlayableBounds();
         _lastScreenWidth = Screen.width;
         _lastScreenHeight = Screen.height;
     }
@@ -93,7 +93,10 @@ public class CameraFollow : MonoBehaviour
             if (target == null) return;
         }
 
-        Vector3 baseDesired = target.position + offset;
+        Vector3 focusWorld = target.position;
+        if (CoopPlayerGroup.TryGetAverageWorldPosition(out Vector3 avgPos))
+            focusWorld = avgPos;
+        Vector3 baseDesired = focusWorld + offset;
 
         if (_shakeTimeRemaining > 0f)
         {
@@ -109,16 +112,18 @@ public class CameraFollow : MonoBehaviour
         }
 
         Camera cam = GetComponent<Camera>();
-        bool testRoom = IsTestRoom();
-        Bounds bg = default;
-        bool haveBounds = testRoom && TryGetBackgroundBounds(out bg) && backgroundBoundsSource != null;
+        if (!_hasPlayableBounds)
+            RefreshPlayableBounds();
 
-        if (!testRoom || !haveBounds)
+        Bounds bg = _playableBounds;
+        bool haveBounds = _hasPlayableBounds;
+
+        if (!haveBounds)
             _followFrozen = false;
 
         float distToEdge = -1f;
         if (haveBounds && target != null)
-            distToEdge = DistanceInsideBoundsToNearestEdge(target.position, bg);
+            distToEdge = DistanceInsideBoundsToNearestEdge(focusWorld, bg);
 
         if (haveBounds && distToEdge >= 0f)
         {
@@ -145,13 +150,14 @@ public class CameraFollow : MonoBehaviour
         {
             Vector3 p = new Vector3(_frozenCamBaseXY.x + _shakeOffset.x, _frozenCamBaseXY.y + _shakeOffset.y, desiredWithShake.z);
             p = ClampCameraCenterToBackground(p, bg, cam);
-            transform.position = p;
+            transform.position = ApplySceneEdgeLimits(p);
             return;
         }
 
         Vector3 toReach = desiredWithShake;
         if (haveBounds && cam != null && cam.orthographic && clampCameraViewToBackgroundBounds)
             toReach = ClampCameraCenterToBackground(toReach, bg, cam);
+        toReach = ApplySceneEdgeLimits(toReach);
 
         if (smoothTime <= 0f)
             transform.position = toReach;
@@ -160,36 +166,158 @@ public class CameraFollow : MonoBehaviour
 
         if (haveBounds && cam != null && cam.orthographic && clampCameraViewToBackgroundBounds)
             transform.position = ClampCameraCenterToBackground(transform.position, bg, cam);
+        transform.position = ApplySceneEdgeLimits(transform.position);
     }
 
-    bool IsTestRoom()
+    /// <summary>Rebuild playable bounds from background art and/or Scene Edge markers.</summary>
+    public void RefreshPlayableBounds()
     {
-        return string.Equals(SceneManager.GetActiveScene().name, testRoomSceneName, System.StringComparison.Ordinal);
+        _hasPlayableBounds = false;
+
+        if (TryGetBackgroundBounds(out Bounds bg))
+        {
+            _playableBounds = bg;
+            _hasPlayableBounds = true;
+        }
+
+        // No background assigned — Scene Edges define the playable / camera box (Gameoverse style).
+        if (!_hasPlayableBounds && SceneEdge.TryBuildFallbackBounds(out Bounds edgeBounds))
+        {
+            _playableBounds = edgeBounds;
+            _hasPlayableBounds = true;
+        }
+    }
+
+    /// <summary>
+    /// World rectangle characters should stay inside (same box the camera uses when possible).
+    /// </summary>
+    public bool TryGetPlayableBounds(out Bounds playable)
+    {
+        if (!_hasPlayableBounds)
+            RefreshPlayableBounds();
+
+        playable = _playableBounds;
+        return _hasPlayableBounds;
+    }
+
+    /// <summary>
+    /// Keeps a body inside the same edges the camera cannot cross.
+    /// Zeros outward velocity on contact so dashes do not push through.
+    /// </summary>
+    public bool ClampRigidbodyToPlayableBounds(
+        Rigidbody2D body,
+        Collider2D bodyCollider = null,
+        float extraPadding = 0f,
+        bool clampMinY = true)
+    {
+        if (body == null || !TryGetPlayableBounds(out Bounds playable))
+            return false;
+
+        float padX = Mathf.Max(0f, extraPadding);
+        float padY = Mathf.Max(0f, extraPadding);
+        if (bodyCollider != null)
+        {
+            Bounds b = bodyCollider.bounds;
+            padX += b.extents.x;
+            padY += b.extents.y;
+        }
+
+        float minX = playable.min.x + padX;
+        float maxX = playable.max.x - padX;
+        float minY = playable.min.y + padY;
+        float maxY = playable.max.y - padY;
+
+        Vector2 pos = body.position;
+        Vector2 vel = body.linearVelocity;
+        bool clamped = false;
+
+        if (minX <= maxX)
+        {
+            if (pos.x < minX)
+            {
+                pos.x = minX;
+                if (vel.x < 0f) vel.x = 0f;
+                clamped = true;
+            }
+            else if (pos.x > maxX)
+            {
+                pos.x = maxX;
+                if (vel.x > 0f) vel.x = 0f;
+                clamped = true;
+            }
+        }
+
+        if (minY <= maxY)
+        {
+            if (clampMinY && pos.y < minY)
+            {
+                pos.y = minY;
+                if (vel.y < 0f) vel.y = 0f;
+                clamped = true;
+            }
+            else if (pos.y > maxY)
+            {
+                pos.y = maxY;
+                if (vel.y > 0f) vel.y = 0f;
+                clamped = true;
+            }
+        }
+
+        if (!clamped)
+            return false;
+
+        body.position = pos;
+        body.linearVelocity = vel;
+        return true;
+    }
+
+    static Vector3 ApplySceneEdgeLimits(Vector3 desired)
+    {
+        SceneEdge.GetCameraLimits(
+            out bool hasFloor, out float floorY,
+            out bool hasCeiling, out float ceilingY,
+            out bool hasLeft, out float leftX,
+            out bool hasRight, out float rightX);
+
+        if (hasFloor && desired.y < floorY)
+            desired.y = floorY;
+        if (hasCeiling && desired.y > ceilingY)
+            desired.y = ceilingY;
+        if (hasLeft && desired.x < leftX)
+            desired.x = leftX;
+        if (hasRight && desired.x > rightX)
+            desired.x = rightX;
+
+        return desired;
     }
 
     bool TryGetBackgroundBounds(out Bounds bounds)
     {
         bounds = default;
-        if (backgroundBoundsSource == null) return false;
+        if (backgroundBoundsObject == null) return false;
 
-        if (backgroundBoundsSource is SpriteRenderer sr)
+        SpriteRenderer sr = backgroundBoundsObject.GetComponentInChildren<SpriteRenderer>(true);
+        if (sr != null)
         {
             bounds = sr.bounds;
             return true;
         }
-        if (backgroundBoundsSource is Renderer r)
-        {
-            bounds = r.bounds;
-            return true;
-        }
-        if (backgroundBoundsSource is Collider2D c2)
+        Collider2D c2 = backgroundBoundsObject.GetComponentInChildren<Collider2D>(true);
+        if (c2 != null)
         {
             bounds = c2.bounds;
             return true;
         }
-        if (backgroundBoundsSource is Collider c3)
+        Collider c3 = backgroundBoundsObject.GetComponentInChildren<Collider>(true);
+        if (c3 != null)
         {
             bounds = c3.bounds;
+            return true;
+        }
+        Renderer r = backgroundBoundsObject.GetComponentInChildren<Renderer>(true);
+        if (r != null)
+        {
+            bounds = r.bounds;
             return true;
         }
         return false;

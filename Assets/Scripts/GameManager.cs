@@ -345,6 +345,73 @@ public class GameManager : MonoBehaviour
         return GetSelectedCombatStylePrefab_Legacy();
     }
 
+    /// <summary>
+    /// Returns a spawn prefab for a second local player: a different playable character than
+    /// <see cref="selectedPlayableCharacterId"/> when using <see cref="playableCharacters"/>, or a different legacy
+    /// combat-style prefab than <see cref="selectedCombatStyle"/>. Temporary co-op rule until character select supports P2.
+    /// </summary>
+    public GameObject GetCoopBuddyPlayerPrefabDifferentFromPrimary()
+    {
+        EnsureDefaultPlayerSelection();
+        if (UsesPlayableCharacterRoster())
+        {
+            if (playableCharacters == null || playableCharacters.Length < 2)
+                return null;
+
+            for (int i = 0; i < playableCharacters.Length; i++)
+            {
+                PlayableCharacterDefinition def = playableCharacters[i];
+                if (def == null) continue;
+                if (string.Equals(GetEffectiveCharacterId(def), selectedPlayableCharacterId, System.StringComparison.OrdinalIgnoreCase))
+                    continue;
+                return GetSpawnPrefabForPlayableDefinition(def);
+            }
+
+            return null;
+        }
+
+        return GetCoopBuddyPrefab_Legacy();
+    }
+
+    GameObject GetSpawnPrefabForPlayableDefinition(PlayableCharacterDefinition def)
+    {
+        if (def == null) return null;
+
+        if (def.styleVariantPrefabs != null && def.styleVariantPrefabs.Length > 0)
+        {
+            int idx = IndexOfStyleInCharacter(def, selectedCombatStyle);
+            if (idx >= 0 && def.styleVariantPrefabs[idx] != null)
+                return def.styleVariantPrefabs[idx];
+
+            GameObject fallback = FirstNonNullInArray(def.styleVariantPrefabs);
+            if (fallback != null)
+                return fallback;
+        }
+
+        return def.playerPrefab;
+    }
+
+    GameObject GetCoopBuddyPrefab_Legacy()
+    {
+        if (CombatStylePrefabs == null || CombatStylePrefabs.Length == 0)
+            return null;
+
+        if (!string.IsNullOrEmpty(selectedCombatStyle))
+        {
+            foreach (GameObject p in CombatStylePrefabs)
+            {
+                if (p == null) continue;
+                if (!string.Equals(p.name, selectedCombatStyle, System.StringComparison.OrdinalIgnoreCase))
+                    return p;
+            }
+        }
+
+        if (CombatStylePrefabs.Length >= 2 && CombatStylePrefabs[1] != null)
+            return CombatStylePrefabs[1];
+
+        return null;
+    }
+
     /// <summary>Same as <see cref="GetSelectedPlayerPrefab"/>; kept for older call sites.</summary>
     public GameObject GetSelectedCombatStylePrefab()
     {

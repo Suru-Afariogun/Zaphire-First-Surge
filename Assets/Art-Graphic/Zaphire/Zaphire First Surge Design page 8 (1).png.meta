@@ -167,12 +167,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_0
       rect:
         serializedVersion: 2
-        x: 36
-        y: 3586
-        width: 423
-        height: 369
+        x: 2
+        y: 1722
+        width: 805
+        height: 367
       alignment: 9
-      pivot: {x: 0.5, y: 0.46}
+      pivot: {x: 0.5, y: 0.467302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -189,12 +189,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_1
       rect:
         serializedVersion: 2
-        x: 580
-        y: 3582
-        width: 374
-        height: 369
+        x: 809
+        y: 1722
+        width: 805
+        height: 367
       alignment: 9
-      pivot: {x: 0.43, y: 0.46}
+      pivot: {x: 0.5, y: 0.467302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -211,12 +211,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_2
       rect:
         serializedVersion: 2
-        x: 1076
-        y: 3577
-        width: 349
-        height: 370
+        x: 1616
+        y: 1721
+        width: 805
+        height: 368
       alignment: 9
-      pivot: {x: 0.382, y: 0.46}
+      pivot: {x: 0.5, y: 0.466033}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -233,12 +233,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_3
       rect:
         serializedVersion: 2
-        x: 1553
-        y: 3572
-        width: 374
-        height: 369
+        x: 2423
+        y: 1722
+        width: 805
+        height: 367
       alignment: 9
-      pivot: {x: 0.43, y: 0.46}
+      pivot: {x: 0.5, y: 0.467302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -255,12 +255,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_4
       rect:
         serializedVersion: 2
-        x: 18
-        y: 2779
-        width: 589
-        height: 668
+        x: 3230
+        y: 1423
+        width: 805
+        height: 666
       alignment: 9
-      pivot: {x: 0.5, y: 0.25}
+      pivot: {x: 0.5, y: 0.257508}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -277,12 +277,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_5
       rect:
         serializedVersion: 2
-        x: 651
-        y: 2764
-        width: 684
-        height: 439
+        x: 2
+        y: 984
+        width: 805
+        height: 437
       alignment: 9
-      pivot: {x: 0.54, y: 0.39}
+      pivot: {x: 0.5, y: 0.392449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -299,12 +299,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_6
       rect:
         serializedVersion: 2
-        x: 1379
-        y: 2765
-        width: 615
-        height: 490
+        x: 809
+        y: 933
+        width: 805
+        height: 488
       alignment: 9
-      pivot: {x: 0.54, y: 0.35}
+      pivot: {x: 0.5, y: 0.351434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -321,11 +321,11 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_7
       rect:
         serializedVersion: 2
-        x: 62
-        y: 2123
-        width: 444
-        height: 262
-      alignment: 0
+        x: 1616
+        y: 1078
+        width: 805
+        height: 343
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -343,11 +343,11 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_8
       rect:
         serializedVersion: 2
-        x: 706
-        y: 2109
-        width: 350
-        height: 318
-      alignment: 0
+        x: 2423
+        y: 1078
+        width: 805
+        height: 343
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -365,12 +365,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_9
       rect:
         serializedVersion: 2
-        x: 1241
-        y: 2054
-        width: 738
-        height: 430
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 3230
+        y: 993
+        width: 805
+        height: 428
+      alignment: 9
+      pivot: {x: 0.5, y: 0.400701}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -387,11 +387,11 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_10
       rect:
         serializedVersion: 2
-        x: 57
-        y: 1381
-        width: 807
-        height: 298
-      alignment: 0
+        x: 2
+        y: 588
+        width: 805
+        height: 343
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -409,12 +409,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_11
       rect:
         serializedVersion: 2
-        x: 1197
-        y: 1398
-        width: 795
-        height: 389
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 809
+        y: 544
+        width: 805
+        height: 387
+      alignment: 9
+      pivot: {x: 0.5, y: 0.443152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -431,12 +431,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_12
       rect:
         serializedVersion: 2
-        x: 79
-        y: 662
-        width: 584
-        height: 484
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 1616
+        y: 449
+        width: 805
+        height: 482
+      alignment: 9
+      pivot: {x: 0.5, y: 0.355809}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -453,12 +453,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_13
       rect:
         serializedVersion: 2
-        x: 817
-        y: 704
-        width: 601
-        height: 491
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 2423
+        y: 442
+        width: 805
+        height: 489
+      alignment: 9
+      pivot: {x: 0.5, y: 0.350716}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -475,12 +475,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_14
       rect:
         serializedVersion: 2
-        x: 1596
-        y: 724
-        width: 366
-        height: 361
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 3230
+        y: 572
+        width: 805
+        height: 359
+      alignment: 9
+      pivot: {x: 0.5, y: 0.477716}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -497,12 +497,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_15
       rect:
         serializedVersion: 2
-        x: 105
-        y: 87
-        width: 413
-        height: 361
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 2
+        y: 81
+        width: 805
+        height: 359
+      alignment: 9
+      pivot: {x: 0.5, y: 0.477716}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -519,12 +519,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_16
       rect:
         serializedVersion: 2
-        x: 696
-        y: 73
-        width: 417
-        height: 440
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 809
+        y: 2
+        width: 805
+        height: 438
+      alignment: 9
+      pivot: {x: 0.5, y: 0.391553}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -541,12 +541,12 @@ TextureImporter:
       name: Zaphire First Surge Design page 8 (1)_17
       rect:
         serializedVersion: 2
-        x: 1230
-        y: 66
-        width: 478
-        height: 361
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 1616
+        y: 81
+        width: 805
+        height: 359
+      alignment: 9
+      pivot: {x: 0.5, y: 0.477716}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

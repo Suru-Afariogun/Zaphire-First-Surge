@@ -24,13 +24,33 @@ public class CharacterAnimator : MonoBehaviour
     // Track grounded state so attack methods can choose the right animation
     private bool isGrounded = false;
 
+    /// <summary>
+    /// Reads animator parameters without throwing during teardown (OnDestroy / scene unload),
+    /// when <see cref="Animator.GetParameter"/> can IndexOutOfRange even if parameterCount looks valid.
+    /// </summary>
+    static bool TryGetParameters(Animator a, out AnimatorControllerParameter[] parameters)
+    {
+        parameters = null;
+        if (a == null || a.runtimeAnimatorController == null)
+            return false;
+        try
+        {
+            parameters = a.parameters;
+            return parameters != null;
+        }
+        catch (System.Exception)
+        {
+            return false;
+        }
+    }
+
     /// <summary>Only set a bool if the Animator has that parameter (avoids errors when boss uses a different controller).</summary>
     static bool SetBoolSafe(Animator a, string name, bool value)
     {
-        if (a == null) return false;
-        for (int i = 0; i < a.parameterCount; i++)
+        if (!TryGetParameters(a, out var parameters)) return false;
+        for (int i = 0; i < parameters.Length; i++)
         {
-            var p = a.GetParameter(i);
+            var p = parameters[i];
             if (p.name == name && p.type == AnimatorControllerParameterType.Bool)
             {
                 a.SetBool(name, value);
@@ -80,16 +100,28 @@ public class CharacterAnimator : MonoBehaviour
     }
 
     /// <summary>
+    /// Clears jump trigger/state so other actions can immediately interrupt jump animations
+    /// (used by Bubble Blum right after bonus air jump follow-up windows).
+    /// </summary>
+    public void ClearJumpStateForActionCancel()
+    {
+        if (anim == null) return;
+        ResetTriggerSafe(anim, "Jump");
+        SetBoolSafe(anim, "IsBubbleJumping", false);
+        SetBoolSafe(anim, "IsInAir", true);
+    }
+
+    /// <summary>
     /// Triggers the dash animation. Animator should have a trigger parameter named \"Dash\"
     /// and a transition from Any State (or appropriate state) to Dash when this trigger is set.
     /// Also sets IsDashing so the Animator can stay in Dash state until the dash finishes.
     /// </summary>
     static bool SetTriggerSafe(Animator a, string name)
     {
-        if (a == null) return false;
-        for (int i = 0; i < a.parameterCount; i++)
+        if (!TryGetParameters(a, out var parameters)) return false;
+        for (int i = 0; i < parameters.Length; i++)
         {
-            var p = a.GetParameter(i);
+            var p = parameters[i];
             if (p.name == name && p.type == AnimatorControllerParameterType.Trigger)
             {
                 a.SetTrigger(name);
@@ -101,10 +133,10 @@ public class CharacterAnimator : MonoBehaviour
 
     static bool ResetTriggerSafe(Animator a, string name)
     {
-        if (a == null) return false;
-        for (int i = 0; i < a.parameterCount; i++)
+        if (!TryGetParameters(a, out var parameters)) return false;
+        for (int i = 0; i < parameters.Length; i++)
         {
-            var p = a.GetParameter(i);
+            var p = parameters[i];
             if (p.name == name && p.type == AnimatorControllerParameterType.Trigger)
             {
                 a.ResetTrigger(name);
@@ -126,14 +158,17 @@ public class CharacterAnimator : MonoBehaviour
             return;
         }
         bool found = false;
-        for (int i = 0; i < anim.parameterCount; i++)
+        if (TryGetParameters(anim, out var parameters))
         {
-            var p = anim.GetParameter(i);
-            if (p.type != AnimatorControllerParameterType.Trigger) continue;
-            if (!string.Equals(p.name, triggerName, System.StringComparison.OrdinalIgnoreCase)) continue;
-            anim.SetTrigger(p.name);
-            found = true;
-            break;
+            for (int i = 0; i < parameters.Length; i++)
+            {
+                var p = parameters[i];
+                if (p.type != AnimatorControllerParameterType.Trigger) continue;
+                if (!string.Equals(p.name, triggerName, System.StringComparison.OrdinalIgnoreCase)) continue;
+                anim.SetTrigger(p.name);
+                found = true;
+                break;
+            }
         }
         if (found)
             Debug.Log($"[CharacterAnimator] Trigger set: \"{triggerName}\" (case-insensitive match supported)");
@@ -217,6 +252,42 @@ public class CharacterAnimator : MonoBehaviour
     }
 
     /// <summary>
+    /// Sets IsFalling (airborne and moving downward). Safe no-op if the Animator has no such parameter.
+    /// </summary>
+    public void SetFalling(bool value)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsFalling", value);
+    }
+
+    /// <summary>
+    /// Sets IsSliding (grounded slide). Safe no-op if the Animator has no such parameter.
+    /// </summary>
+    public void SetSliding(bool value)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsSliding", value);
+    }
+
+    /// <summary>
+    /// Sets IsWallCling (Mega Man X-style wall cling). Safe no-op if missing.
+    /// </summary>
+    public void SetWallCling(bool value)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsWallCling", value);
+    }
+
+    /// <summary>
+    /// Sets IsWeakened (post Core Burst fatigue pose). Safe no-op if missing.
+    /// </summary>
+    public void SetWeakened(bool value)
+    {
+        if (anim == null) return;
+        SetBoolSafe(anim, "IsWeakened", value);
+    }
+
+    /// <summary>
     /// Sets IsHurtStunned so hurt animation/state can persist for the full stun duration.
     /// </summary>
     public void SetHurtStunned(bool value)
@@ -282,6 +353,7 @@ public class CharacterAnimator : MonoBehaviour
     /// <summary>
     /// Re-triggers light attack so a new swing can start mid-chain.
     /// If useAirVariant is true, force LightAttackAir even if grounded state still reads true.
+    /// If false, force grounded light flags so stale IsInAir cannot steal Jump Shoot.
     /// </summary>
     public void RestartLightAttack(bool useAirVariant = false)
     {
@@ -297,10 +369,13 @@ public class CharacterAnimator : MonoBehaviour
             isGrounded = false;
             SetTriggerSafe(anim, "LightAttackAir");
         }
-        else if (isGrounded)
-            SetTriggerSafe(anim, "LightAttackGround");
         else
-            SetTriggerSafe(anim, "LightAttackAir");
+        {
+            SetBoolSafe(anim, "IsGrounded", true);
+            SetBoolSafe(anim, "IsInAir", false);
+            isGrounded = true;
+            SetTriggerSafe(anim, "LightAttackGround");
+        }
 
         // Consume trigger immediately so input timing doesn't delay state change.
         anim.Update(0f);
@@ -321,7 +396,7 @@ public class CharacterAnimator : MonoBehaviour
 
     /// <summary>
     /// Re-triggers heavy attack for rapid same-button presses.
-    /// If useAirVariant is true, force HeavyAttackAir.
+    /// Mirrors light: sync grounded/air flags before the trigger so Volt Bang cannot miss its Any State edge.
     /// </summary>
     public void RestartHeavyAttack(bool useAirVariant = false)
     {
@@ -330,11 +405,19 @@ public class CharacterAnimator : MonoBehaviour
         anim.ResetTrigger("HeavyAttackAir");
         SetBoolSafe(anim, "IsAttacking", true);
         if (useAirVariant)
+        {
+            SetBoolSafe(anim, "IsGrounded", false);
+            SetBoolSafe(anim, "IsInAir", true);
+            isGrounded = false;
             SetTriggerSafe(anim, "HeavyAttackAir");
-        else if (isGrounded)
-            SetTriggerSafe(anim, "HeavyAttackGround");
+        }
         else
-            SetTriggerSafe(anim, "HeavyAttackAir");
+        {
+            SetBoolSafe(anim, "IsGrounded", true);
+            SetBoolSafe(anim, "IsInAir", false);
+            isGrounded = true;
+            SetTriggerSafe(anim, "HeavyAttackGround");
+        }
 
         anim.Update(0f);
     }
@@ -392,10 +475,10 @@ public class CharacterAnimator : MonoBehaviour
 
     static bool SetFloatSafe(Animator a, string name, float value)
     {
-        if (a == null) return false;
-        for (int i = 0; i < a.parameterCount; i++)
+        if (!TryGetParameters(a, out var parameters)) return false;
+        for (int i = 0; i < parameters.Length; i++)
         {
-            var p = a.GetParameter(i);
+            var p = parameters[i];
             if (p.name == name && p.type == AnimatorControllerParameterType.Float)
             {
                 a.SetFloat(name, value);

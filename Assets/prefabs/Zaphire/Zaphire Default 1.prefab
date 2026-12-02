@@ -243,8 +243,8 @@ MonoBehaviour:
   attackCooldown: 0
   lightAttackProjectilePrefab: {fileID: 2801636139909453805, guid: 2231fa5debf24e4478c72132c4f9f3e9, type: 3}
   heavyAttackProjectilePrefab: {fileID: 2801636139909453805, guid: 8d2ba3c7d24f63a459e49fb58201757a, type: 3}
-  projectileFirePoint: {fileID: 879548081328515302}
-  projectileFirePoint2: {fileID: 285838694461015838}
+  projectileFirePoint: {fileID: 285838694461015838}
+  projectileFirePoint2: {fileID: 879548081328515302}
   lightAttackEndDelay: 0.6
   heavyAttackEndDelay: 0.8
   lightAttackInputMinInterval: 0.05
@@ -252,11 +252,13 @@ MonoBehaviour:
   heavyAttackInputMinInterval: 0.05
   heavyAttackChainAttackTimer: 0.15
   airAttackVerticalSpeedThreshold: 0.12
-  hurtStunDuration: 2
+  hurtStunDuration: 0.85
+  hurtInvincibilityDuration: 1.15
   hurtKnockbackDistance: 2
   hurtKnockbackTravelTime: 0.2
   hurtTriggerName: Hurt
   hurtStateName: Zaphire got hit
+  bossBodyBumpStunStateName: Zaphire stunned got hit from front
   hurtAnimationReplayInterval: 0.2
   heavyAttackFirePoint1ProjectilePrefab: {fileID: 2801636139909453805, guid: 8d2ba3c7d24f63a459e49fb58201757a, type: 3}
   heavyAttackFirePoint2ProjectilePrefab: {fileID: 2801636139909453805, guid: 8d2ba3c7d24f63a459e49fb58201757a, type: 3}
@@ -270,7 +272,7 @@ MonoBehaviour:
   useDelayedHeavyProjectileSpawn: 1
   heavyFreezePhaseThroughLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   healingCoreHoldDuration: 1.5
   powerCoreHoldDuration: 1.5
   showCoreBurstOutline: 1

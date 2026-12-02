@@ -71,7 +71,7 @@ MonoBehaviour:
   overrideResourcesAfterCoreBurst: 1
   corePointsAfterCoreBurst: 0
   powerLevelAfterCoreBurst: 0
-  weakenedMoveSpeedMultiplier: 5
+  weakenedMoveSpeedMultiplier: 0.4
   weakenedDamageMultiplier: 0.5
   weakenedDuration: 9
   fallbackPlayableCharacterId: Zaphire

@@ -19,6 +19,8 @@ public class BubbleBlumPlayerController : PlayerController
     [Header("Bubble Blum heavy rotation")]
     [Tooltip("Ground heavy order: Hammer Slam -> Gum Drop Summon -> Jaw Breaker Summon (repeats).")]
     public bool cycleGroundHeavyVariants = true;
+    [Tooltip("When enabled, logs the selected heavy variant each time HeavyAttack is pressed.")]
+    public bool debugLogHeavyVariantSelection = false;
 
     [Tooltip("State name used by hammer slam heavy.")]
     public string hammerSlamStateName = "Bubble Blum playable candy hammer slam";
@@ -44,28 +46,47 @@ public class BubbleBlumPlayerController : PlayerController
 
     [Tooltip("Layers considered valid for hammer slam body-hit checks.")]
     public LayerMask airHammerDamageLayers = ~0;
+    [Tooltip("Same hierarchy as FirePoint 1 / FirePoint 2: a direct child under this character root (no extra container). Trigger Collider2D recommended. If empty, Awake picks a direct child named HammerSlamHitbox or HitBox.")]
+    public Collider2D hammerSlamHitboxCollider;
+    [Tooltip("Fallback to old behavior (all child colliders) when no dedicated hitbox is assigned.")]
+    public bool allowLegacyBodyColliderFallback = true;
 
     [Tooltip("Tiny end-stop freeze after Hammer Slam ends.")]
     public float hammerSlamEndFreezeDuration = 0.1f;
 
     [Header("Summon requirements and projectiles")]
-    [Tooltip("Power bars required to cast gum drop summon heavy.")]
-    [Range(0, 5)] public int gumDropPowerBarsRequired = 2;
+    [Tooltip("Power bars required to cast gum drop summon heavy (two colored gum drops use one extra bar vs a single prefab).")]
+    [Range(0, 5)] public int gumDropPowerBarsRequired = 3;
 
     [Tooltip("Power bars required to cast jaw breaker summon heavy.")]
-    [Range(0, 5)] public int jawBreakerPowerBarsRequired = 3;
+    [Range(0, 5)] public int jawBreakerPowerBarsRequired = 4;
 
-    [Tooltip("Projectile used by gum drop summon heavy.")]
+    [Tooltip("Gum drop summon: projectile from Fire Point 5 (forward) when that transform is set; else Fire Point 1. Same gameplay as second prefab slot; use two prefabs only for different visuals.")]
     public Projectile gumDropSummonProjectilePrefab;
 
-    [Tooltip("Projectile used by jaw breaker summon heavy.")]
-    public Projectile jawBreakerSummonProjectilePrefab;
+    [Tooltip("Gum drop summon: optional second projectile from Fire Point 6 (backward) when set; else Fire Point 2 / first prefab.")]
+    public Projectile gumDropSummonProjectilePrefab2;
 
-    [Tooltip("How many projectiles to spawn for gum drop summon when delayed heavy spawning is enabled.")]
+    [Tooltip("Jaw breaker summon: projectile from Fire Point 3 (forward).")]
+    public Projectile jawBreakerSummonProjectilePrefab;
+    [Tooltip("Jaw breaker summon: optional second projectile from Fire Point 4 (backward). If empty, Fire Point 4 uses the first jaw breaker prefab.")]
+    public Projectile jawBreakerSummonProjectilePrefab2;
+
+    [Tooltip("How many gum drops spawn when delayed heavy spawning runs. If Gum Drop Prefab 2 is assigned, spawn count is at least 2 automatically.")]
     [Range(1, 8)] public int gumDropProjectileCount = 1;
 
-    [Tooltip("How many projectiles to spawn for jaw breaker summon when delayed heavy spawning is enabled.")]
-    [Range(1, 8)] public int jawBreakerProjectileCount = 1;
+    [Tooltip("How many projectiles to spawn for jaw breaker summon when delayed heavy spawning is enabled. Jaw breaker summon enforces at least 2 so both Fire Point 3 and 4 are used.")]
+    [Range(1, 8)] public int jawBreakerProjectileCount = 2;
+
+    [Header("Summon heavy fire points")]
+    [Tooltip("Jaw breaker summon: forward / first alternating spawn (pairs with Fire Point 4 for opposite). Falls back to Fire Point 1 / 2 if unset.")]
+    public Transform projectileFirePoint3;
+    [Tooltip("Jaw breaker summon: opposite-direction spawn. Falls back to Fire Point 2 if unset.")]
+    public Transform projectileFirePoint4;
+    [Tooltip("Gum drop summon: forward / first alternating spawn (pairs with Fire Point 6 for opposite). Falls back to Fire Point 1 / 2 if unset.")]
+    public Transform projectileFirePoint5;
+    [Tooltip("Gum drop summon: opposite-direction spawn. Falls back to Fire Point 2 if unset.")]
+    public Transform projectileFirePoint6;
 
     [Header("Movement")]
     [Tooltip("If true, Bubble Blum can jump again once while airborne.")]
@@ -117,6 +138,7 @@ public class BubbleBlumPlayerController : PlayerController
     Collider2D[] _bodyHitColliders;
     readonly Collider2D[] _bodyHitBuffer = new Collider2D[24];
     readonly HashSet<int> _airHammerHitEnemyIds = new HashSet<int>();
+    bool _warnedMissingHammerHitbox;
 
     bool _isBubbleShieldActive;
     int _bubbleShieldHitsRemaining;
@@ -137,15 +159,36 @@ public class BubbleBlumPlayerController : PlayerController
         CacheDefaultHeavyProjectileProfile();
         if (shieldSpawner == null)
             shieldSpawner = GetComponentInChildren<ShieldSpawner>(true);
+        TryResolveHammerSlamHitboxFromHierarchy();
+        if (hammerSlamHitboxCollider != null)
+            hammerSlamHitboxCollider.enabled = false;
     }
 
-    void OnDestroy()
+    /// <summary>
+    /// Hammer slam uses a dedicated trigger collider. There is no special prefab "container" — use the same pattern as
+    /// <see cref="PlayerController.projectileFirePoint"/>: a direct child under the character root. If the inspector slot is empty,
+    /// we pick a direct child named HammerSlamHitbox or HitBox so existing prefabs wire up without hunting the field.
+    /// </summary>
+    void TryResolveHammerSlamHitboxFromHierarchy()
+    {
+        if (hammerSlamHitboxCollider != null)
+            return;
+
+        Transform t = transform.Find("HammerSlamHitbox");
+        if (t == null)
+            t = transform.Find("HitBox");
+        if (t != null)
+            hammerSlamHitboxCollider = t.GetComponent<Collider2D>();
+    }
+
+    protected override void OnDestroy()
     {
         CancelInvoke(nameof(StopHammerSlamDamageWindow));
         CancelInvoke(nameof(ResetHammerSlamAnimatorBool));
         StopHammerSlamDamageWindow();
         characterAnimator?.SetHammerSlamActive(false);
         DestroyShieldVisualInstance();
+        base.OnDestroy();
     }
 
     protected override int GetMaxBonusAirJumps()
@@ -160,25 +203,48 @@ public class BubbleBlumPlayerController : PlayerController
         return jumpForce;
     }
 
+    protected override void TryJump()
+    {
+        bool wasGrounded = isGrounded;
+        int bonusBefore = _bonusAirJumpsRemaining;
+
+        base.TryJump();
+
+        bool usedBonusJump = !wasGrounded && bonusBefore > _bonusAirJumpsRemaining;
+        if (!usedBonusJump)
+            return;
+
+        // After a double jump, Bubble Blum should immediately be able to act again.
+        CancelInvoke(nameof(EndLightAttackWindow));
+        CancelInvoke(nameof(EndHeavyAttackWindow));
+        EndLightAttackWindow();
+        EndHeavyAttackWindow();
+        StopAirHammerDive();
+        StopHammerSlamDamageWindow();
+        ResetHammerSlamAnimatorBool();
+        characterAnimator?.ClearJumpStateForActionCancel();
+    }
+
     protected override bool ShouldLockMovementDuringProjectileAttacks()
     {
         return true;
     }
 
-    void FixedUpdate()
+    protected override void FixedUpdate()
     {
         SyncShieldCoreBurstBonusState();
 
         if (rb != null && _isAirHammerDiveActive)
             rb.linearVelocity = new Vector2(0f, -Mathf.Abs(airHammerDiveSpeed));
 
-        if (!_isHammerSlamDamageActive)
-            return;
+        if (_isHammerSlamDamageActive)
+        {
+            ApplyHammerSlamBodyDamage();
+            if (ComputeGroundedNow())
+                StopAirHammerDive();
+        }
 
-        ApplyHammerSlamBodyDamage();
-
-        if (ComputeGroundedNow())
-            StopAirHammerDive();
+        base.FixedUpdate();
     }
 
     protected override void TryHeavyAttack()
@@ -193,6 +259,7 @@ public class BubbleBlumPlayerController : PlayerController
             return;
 
         QueueHeavyVariantForNextHeavy();
+        LogQueuedHeavyVariantSelection();
         base.TryHeavyAttack();
     }
 
@@ -227,7 +294,7 @@ public class BubbleBlumPlayerController : PlayerController
                 return false;
         }
 
-        if (_queuedHeavyAdvanceCycle && cycleGroundHeavyVariants && !_queuedHeavyIsAir)
+        if (_queuedHeavyAdvanceCycle && cycleGroundHeavyVariants)
             _nextGroundHeavyVariantIndex = (_nextGroundHeavyVariantIndex + 1) % 3;
 
         return true;
@@ -280,6 +347,25 @@ public class BubbleBlumPlayerController : PlayerController
         if (_queuedHeavyVariant == HeavyVariant.HammerSlam)
             return Mathf.Max(0f, hammerSlamEndFreezeDuration);
         return 0f;
+    }
+
+    protected override void GetHeavyAttackFirePointPair(out Transform point1, out Transform point2)
+    {
+        if (_queuedHeavyVariant == HeavyVariant.GumDropSummon)
+        {
+            point1 = projectileFirePoint5 != null ? projectileFirePoint5 : projectileFirePoint;
+            point2 = projectileFirePoint6 != null ? projectileFirePoint6 : projectileFirePoint2;
+            return;
+        }
+
+        if (_queuedHeavyVariant == HeavyVariant.JawBreakerSummon)
+        {
+            point1 = projectileFirePoint3 != null ? projectileFirePoint3 : projectileFirePoint;
+            point2 = projectileFirePoint4 != null ? projectileFirePoint4 : projectileFirePoint2;
+            return;
+        }
+
+        base.GetHeavyAttackFirePointPair(out point1, out point2);
     }
 
     protected override bool IsEmpoweredDashAvailable()
@@ -370,21 +456,27 @@ public class BubbleBlumPlayerController : PlayerController
 
     void QueueHeavyVariantForNextHeavy()
     {
-        bool useAirVariant = ComputeUseAirCombatMoves();
-
-        _queuedHeavyIsAir = useAirVariant;
+        _queuedHeavyIsAir = ComputeUseAirCombatMoves();
         _queuedHeavyAdvanceCycle = false;
 
-        if (useAirVariant)
-        {
-            _queuedHeavyVariant = HeavyVariant.HammerSlam;
-            return;
-        }
+        // Bubble Blum heavy priority is power-tier based (not alternating cycle):
+        // - 4+ bars: Jaw Breaker
+        // - 3 bars: Gum Drop
+        // - below 3: Hammer Slam
+        _queuedHeavyVariant = ResolveHeavyVariantByPowerTier();
+    }
 
-        HeavyVariant requested = (HeavyVariant)Mathf.Abs(_nextGroundHeavyVariantIndex % 3);
-        HeavyVariant resolved = ResolveGroundHeavyByPower(requested, out bool shouldAdvanceOnSuccess);
-        _queuedHeavyVariant = resolved;
-        _queuedHeavyAdvanceCycle = shouldAdvanceOnSuccess;
+    HeavyVariant ResolveHeavyVariantByPowerTier()
+    {
+        int powerLevel = CoreManager.Instance != null ? CoreManager.Instance.GetPowerLevel() : 0;
+        int jawCost = Mathf.Max(0, jawBreakerPowerBarsRequired);
+        int gumCost = Mathf.Max(0, gumDropPowerBarsRequired);
+
+        if (powerLevel >= jawCost)
+            return HeavyVariant.JawBreakerSummon;
+        if (powerLevel >= gumCost)
+            return HeavyVariant.GumDropSummon;
+        return HeavyVariant.HammerSlam;
     }
 
     HeavyVariant ResolveGroundHeavyByPower(HeavyVariant requested, out bool shouldAdvanceOnSuccess)
@@ -405,6 +497,15 @@ public class BubbleBlumPlayerController : PlayerController
         }
 
         return requested;
+    }
+
+    void LogQueuedHeavyVariantSelection()
+    {
+        if (!debugLogHeavyVariantSelection)
+            return;
+
+        int powerLevel = CoreManager.Instance != null ? CoreManager.Instance.GetPowerLevel() : 0;
+        Debug.Log($"[BubbleBlum] Heavy queued: variant={_queuedHeavyVariant}, air={_queuedHeavyIsAir}, power={powerLevel}, cycleIndex={_nextGroundHeavyVariantIndex}");
     }
 
     string GetVariantStateName(HeavyVariant variant)
@@ -436,46 +537,68 @@ public class BubbleBlumPlayerController : PlayerController
 
     void ApplyHammerSlamBodyDamage()
     {
-        if (_bodyHitColliders == null || _bodyHitColliders.Length == 0)
-            _bodyHitColliders = GetComponentsInChildren<Collider2D>();
-
         ContactFilter2D filter = new ContactFilter2D();
         filter.useLayerMask = true;
         filter.layerMask = airHammerDamageLayers;
         filter.useTriggers = true;
 
+        if (hammerSlamHitboxCollider != null)
+        {
+            ProcessHammerSlamColliderOverlap(hammerSlamHitboxCollider, filter);
+            return;
+        }
+
+        if (!allowLegacyBodyColliderFallback)
+        {
+            if (!_warnedMissingHammerHitbox)
+            {
+                _warnedMissingHammerHitbox = true;
+                Debug.LogWarning("[BubbleBlum] Hammer Slam hitbox is not assigned. Assign hammerSlamHitboxCollider to apply slam damage.");
+            }
+            return;
+        }
+
+        if (_bodyHitColliders == null || _bodyHitColliders.Length == 0)
+            _bodyHitColliders = GetComponentsInChildren<Collider2D>();
+
         for (int i = 0; i < _bodyHitColliders.Length; i++)
         {
             Collider2D body = _bodyHitColliders[i];
             if (body == null || !body.enabled) continue;
+            ProcessHammerSlamColliderOverlap(body, filter);
+        }
+    }
 
-            int hits = body.Overlap(filter, _bodyHitBuffer);
-            for (int h = 0; h < hits; h++)
+    void ProcessHammerSlamColliderOverlap(Collider2D sourceCollider, ContactFilter2D filter)
+    {
+        if (sourceCollider == null || !sourceCollider.enabled) return;
+
+        int hits = sourceCollider.Overlap(filter, _bodyHitBuffer);
+        for (int h = 0; h < hits; h++)
+        {
+            Collider2D targetCol = _bodyHitBuffer[h];
+            if (targetCol == null) continue;
+
+            IPlayerDamageable damageable = targetCol.GetComponentInParent<IPlayerDamageable>();
+            if (damageable == null) continue;
+
+            Component damageableComponent = damageable as Component;
+            if (damageableComponent == null) continue;
+
+            int id = damageableComponent.gameObject.GetInstanceID();
+            if (_airHammerHitEnemyIds.Contains(id)) continue;
+            _airHammerHitEnemyIds.Add(id);
+
+            int finalDamage = Mathf.Max(1, hammerSlamDamage);
+            if (CoreManager.Instance != null)
             {
-                Collider2D targetCol = _bodyHitBuffer[h];
-                if (targetCol == null) continue;
-
-                IPlayerDamageable damageable = targetCol.GetComponentInParent<IPlayerDamageable>();
-                if (damageable == null) continue;
-
-                Component damageableComponent = damageable as Component;
-                if (damageableComponent == null) continue;
-
-                int id = damageableComponent.gameObject.GetInstanceID();
-                if (_airHammerHitEnemyIds.Contains(id)) continue;
-                _airHammerHitEnemyIds.Add(id);
-
-                int finalDamage = Mathf.Max(1, hammerSlamDamage);
-                if (CoreManager.Instance != null)
-                {
-                    float mult = Mathf.Max(0f, CoreManager.Instance.GetAttackMultiplier());
-                    finalDamage = Mathf.Max(1, Mathf.RoundToInt(finalDamage * mult));
-                }
-
-                damageable.TakeDamage(finalDamage, transform.position, airHammerSlamBodyKnockback);
-                if (CoreManager.Instance != null)
-                    CoreManager.Instance.AddCorePoint();
+                float mult = Mathf.Max(0f, CoreManager.Instance.GetAttackMultiplier());
+                finalDamage = Mathf.Max(1, Mathf.RoundToInt(finalDamage * mult));
             }
+
+            damageable.TakeDamage(finalDamage, transform.position, airHammerSlamBodyKnockback);
+            if (CoreManager.Instance != null)
+                CoreManager.Instance.AddCorePoint();
         }
     }
 
@@ -587,6 +710,8 @@ public class BubbleBlumPlayerController : PlayerController
         float duration = Mathf.Max(0.05f, hammerSlamDuration);
         _isHammerSlamDamageActive = true;
         _airHammerHitEnemyIds.Clear();
+        if (hammerSlamHitboxCollider != null)
+            hammerSlamHitboxCollider.enabled = true;
         CancelInvoke(nameof(StopHammerSlamDamageWindow));
         Invoke(nameof(StopHammerSlamDamageWindow), duration);
     }
@@ -595,6 +720,8 @@ public class BubbleBlumPlayerController : PlayerController
     {
         _isHammerSlamDamageActive = false;
         _airHammerHitEnemyIds.Clear();
+        if (hammerSlamHitboxCollider != null)
+            hammerSlamHitboxCollider.enabled = false;
     }
 
     void ResetHammerSlamAnimatorBool()
@@ -634,17 +761,53 @@ public class BubbleBlumPlayerController : PlayerController
 
         if (variant == HeavyVariant.GumDropSummon)
         {
-            SetSummonProjectileProfile(gumDropSummonProjectilePrefab, gumDropProjectileCount);
+            SetGumDropSummonProjectileProfile();
             return;
         }
 
         if (variant == HeavyVariant.JawBreakerSummon)
         {
-            SetSummonProjectileProfile(jawBreakerSummonProjectilePrefab, jawBreakerProjectileCount);
+            SetJawBreakerSummonProjectileProfile();
             return;
         }
+    void SetJawBreakerSummonProjectileProfile()
+    {
+        Projectile p1 = jawBreakerSummonProjectilePrefab != null
+            ? jawBreakerSummonProjectilePrefab
+            : _defaultHeavyAttackProjectilePrefab;
+        Projectile p2 = jawBreakerSummonProjectilePrefab2 != null
+            ? jawBreakerSummonProjectilePrefab2
+            : p1;
+
+        heavyAttackProjectilePrefab = p1;
+        heavyAttackStrongProjectilePrefab = p1;
+        heavyAttackFirePoint1ProjectilePrefab = p1;
+        heavyAttackFirePoint2ProjectilePrefab = p2;
+        heavyProjectileCount = Mathf.Max(2, jawBreakerProjectileCount);
+    }
+
 
         RestoreDefaultHeavyProjectileProfile();
+    }
+
+    void SetGumDropSummonProjectileProfile()
+    {
+        Projectile p1 = gumDropSummonProjectilePrefab != null
+            ? gumDropSummonProjectilePrefab
+            : _defaultHeavyAttackProjectilePrefab;
+        Projectile p2 = gumDropSummonProjectilePrefab2 != null
+            ? gumDropSummonProjectilePrefab2
+            : p1;
+
+        heavyAttackProjectilePrefab = p1;
+        heavyAttackStrongProjectilePrefab = p1;
+        heavyAttackFirePoint1ProjectilePrefab = p1;
+        heavyAttackFirePoint2ProjectilePrefab = p2;
+
+        int count = Mathf.Max(1, gumDropProjectileCount);
+        if (gumDropSummonProjectilePrefab2 != null)
+            count = Mathf.Max(count, 2);
+        heavyProjectileCount = count;
     }
 
     void SetSummonProjectileProfile(Projectile summonProjectile, int projectileCount)

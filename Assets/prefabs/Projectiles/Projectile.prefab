@@ -181,6 +181,7 @@ MonoBehaviour:
   maxDistance: 15
   projectileTypeId: Default
   maxOnScreen: 3
+  playerSortingOrderOffset: 0
   animator: {fileID: 2151086890950803526}
   triggerFiredProjectile: FiredProjectile
   triggerAirborneProjectile: AirborneProjectile

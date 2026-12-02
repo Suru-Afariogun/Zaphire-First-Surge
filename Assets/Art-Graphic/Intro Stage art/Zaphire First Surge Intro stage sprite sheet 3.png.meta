@@ -1,0 +1,1274 @@
+fileFormatVersion: 2
+guid: b7e623055db916c4d8016a136fd16f48
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1227020080952399663
+    second: Zaphire First Surge Intro stage sprite sheet 3_0
+  - first:
+      213: -3338730347728325918
+    second: Zaphire First Surge Intro stage sprite sheet 3_1
+  - first:
+      213: 1922900461520128577
+    second: Zaphire First Surge Intro stage sprite sheet 3_2
+  - first:
+      213: 6372648185370026553
+    second: Zaphire First Surge Intro stage sprite sheet 3_3
+  - first:
+      213: -3312721187675786239
+    second: Zaphire First Surge Intro stage sprite sheet 3_4
+  - first:
+      213: 9188739309975358359
+    second: Zaphire First Surge Intro stage sprite sheet 3_5
+  - first:
+      213: -7590202014834147525
+    second: Zaphire First Surge Intro stage sprite sheet 3_6
+  - first:
+      213: 5910112352407147847
+    second: Zaphire First Surge Intro stage sprite sheet 3_7
+  - first:
+      213: 8431263090554004829
+    second: Zaphire First Surge Intro stage sprite sheet 3_8
+  - first:
+      213: -4650924845672619815
+    second: Zaphire First Surge Intro stage sprite sheet 3_9
+  - first:
+      213: -277197762781322357
+    second: Zaphire First Surge Intro stage sprite sheet 3_10
+  - first:
+      213: 4934706308908366304
+    second: Zaphire First Surge Intro stage sprite sheet 3_11
+  - first:
+      213: -8049240527660979979
+    second: Zaphire First Surge Intro stage sprite sheet 3_12
+  - first:
+      213: -5058629228415291720
+    second: Zaphire First Surge Intro stage sprite sheet 3_13
+  - first:
+      213: -449057712598269034
+    second: Zaphire First Surge Intro stage sprite sheet 3_14
+  - first:
+      213: -2163244517281551917
+    second: Zaphire First Surge Intro stage sprite sheet 3_15
+  - first:
+      213: -174442843850790850
+    second: Zaphire First Surge Intro stage sprite sheet 3_16
+  - first:
+      213: -7887269199541846834
+    second: Zaphire First Surge Intro stage sprite sheet 3_17
+  - first:
+      213: 801367960293722976
+    second: Zaphire First Surge Intro stage sprite sheet 3_18
+  - first:
+      213: 874289073421710640
+    second: Zaphire First Surge Intro stage sprite sheet 3_19
+  - first:
+      213: 4040232189871930981
+    second: Zaphire First Surge Intro stage sprite sheet 3_20
+  - first:
+      213: -5599611646436096249
+    second: Zaphire First Surge Intro stage sprite sheet 3_21
+  - first:
+      213: 5459307148998817817
+    second: Zaphire First Surge Intro stage sprite sheet 3_22
+  - first:
+      213: 5300519319250354951
+    second: Zaphire First Surge Intro stage sprite sheet 3_23
+  - first:
+      213: -681732361412312490
+    second: Zaphire First Surge Intro stage sprite sheet 3_24
+  - first:
+      213: 7593532118962689536
+    second: Zaphire First Surge Intro stage sprite sheet 3_25
+  - first:
+      213: -1543310217177523690
+    second: Zaphire First Surge Intro stage sprite sheet 3_26
+  - first:
+      213: -3082742912774159283
+    second: Zaphire First Surge Intro stage sprite sheet 3_27
+  - first:
+      213: -254852240578854044
+    second: Zaphire First Surge Intro stage sprite sheet 3_28
+  - first:
+      213: 7014110243644310613
+    second: Zaphire First Surge Intro stage sprite sheet 3_29
+  - first:
+      213: 4803331427598561178
+    second: Zaphire First Surge Intro stage sprite sheet 3_30
+  - first:
+      213: 5659634700750412211
+    second: Zaphire First Surge Intro stage sprite sheet 3_31
+  - first:
+      213: -1806945373446335110
+    second: Zaphire First Surge Intro stage sprite sheet 3_32
+  - first:
+      213: -8890877870313082350
+    second: Zaphire First Surge Intro stage sprite sheet 3_33
+  - first:
+      213: -7752668998153319955
+    second: Zaphire First Surge Intro stage sprite sheet 3_34
+  - first:
+      213: 774793495256781202
+    second: Zaphire First Surge Intro stage sprite sheet 3_35
+  - first:
+      213: 4739890738777085526
+    second: Zaphire First Surge Intro stage sprite sheet 3_36
+  - first:
+      213: 6875539064259566908
+    second: Zaphire First Surge Intro stage sprite sheet 3_37
+  - first:
+      213: -3490834684813409198
+    second: Zaphire First Surge Intro stage sprite sheet 3_38
+  - first:
+      213: 1135932575905811630
+    second: Zaphire First Surge Intro stage sprite sheet 3_39
+  - first:
+      213: 2666737701906010421
+    second: Zaphire First Surge Intro stage sprite sheet 3_40
+  - first:
+      213: -8985826516461617400
+    second: Zaphire First Surge Intro stage sprite sheet 3_41
+  - first:
+      213: 3692452218025489319
+    second: Zaphire First Surge Intro stage sprite sheet 3_42
+  - first:
+      213: -2397322273474635511
+    second: Zaphire First Surge Intro stage sprite sheet 3_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_0
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 4835
+        width: 1952
+        height: 981
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2750793340470110800000000000000
+      internalID: 1227020080952399663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_1
+      rect:
+        serializedVersion: 2
+        x: 2398
+        y: 5421
+        width: 825
+        height: 551
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e236d620727aa1d0800000000000000
+      internalID: -3338730347728325918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_2
+      rect:
+        serializedVersion: 2
+        x: 3922
+        y: 5557
+        width: 321
+        height: 313
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14a875328c38faa10800000000000000
+      internalID: 1922900461520128577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_3
+      rect:
+        serializedVersion: 2
+        x: 4759
+        y: 5085
+        width: 1077
+        height: 771
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 932a487c2c1307850800000000000000
+      internalID: 6372648185370026553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_4
+      rect:
+        serializedVersion: 2
+        x: 2701
+        y: 5129
+        width: 219
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104bca0a1a9d602d0800000000000000
+      internalID: -3312721187675786239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_5
+      rect:
+        serializedVersion: 2
+        x: 3094
+        y: 5137
+        width: 570
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79bcfb8e7b5f48f70800000000000000
+      internalID: 9188739309975358359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_6
+      rect:
+        serializedVersion: 2
+        x: 3816
+        y: 5135
+        width: 343
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3f3b5c6b7f2aa690800000000000000
+      internalID: -7590202014834147525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_7
+      rect:
+        serializedVersion: 2
+        x: 2704
+        y: 4999
+        width: 219
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74550e31fdfe40250800000000000000
+      internalID: 5910112352407147847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_8
+      rect:
+        serializedVersion: 2
+        x: 3092
+        y: 5003
+        width: 570
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5565503c1dd10570800000000000000
+      internalID: 8431263090554004829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_9
+      rect:
+        serializedVersion: 2
+        x: 3815
+        y: 5001
+        width: 343
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d025a89e78947fb0800000000000000
+      internalID: -4650924845672619815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_10
+      rect:
+        serializedVersion: 2
+        x: 3551
+        y: 4889
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83e2e87a12372cf0800000000000000
+      internalID: -277197762781322357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_11
+      rect:
+        serializedVersion: 2
+        x: 4790
+        y: 4144
+        width: 817
+        height: 771
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9bc552e399b7440800000000000000
+      internalID: 4934706308908366304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_12
+      rect:
+        serializedVersion: 2
+        x: 3518
+        y: 4750
+        width: 61
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f8e615036a5b4090800000000000000
+      internalID: -8049240527660979979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_13
+      rect:
+        serializedVersion: 2
+        x: 3617
+        y: 4812
+        width: 72
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bee5edb4832cc9b0800000000000000
+      internalID: -5058629228415291720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_14
+      rect:
+        serializedVersion: 2
+        x: 3737
+        y: 4751
+        width: 60
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6934eecb360a4c9f0800000000000000
+      internalID: -449057712598269034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_15
+      rect:
+        serializedVersion: 2
+        x: 3212
+        y: 4733
+        width: 21
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d92f19a29c9af1e0800000000000000
+      internalID: -2163244517281551917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_16
+      rect:
+        serializedVersion: 2
+        x: 3255
+        y: 4733
+        width: 19
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e382aa26821449df0800000000000000
+      internalID: -174442843850790850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_17
+      rect:
+        serializedVersion: 2
+        x: 3289
+        y: 4729
+        width: 22
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eccbd69937aca8290800000000000000
+      internalID: -7887269199541846834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_18
+      rect:
+        serializedVersion: 2
+        x: 3621
+        y: 4727
+        width: 68
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06bcfaff9e70f1b00800000000000000
+      internalID: 801367960293722976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_19
+      rect:
+        serializedVersion: 2
+        x: 2445
+        y: 4356
+        width: 329
+        height: 344
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0357e44b749122c00800000000000000
+      internalID: 874289073421710640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_20
+      rect:
+        serializedVersion: 2
+        x: 3181
+        y: 4579
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e3a6745c9c11830800000000000000
+      internalID: 4040232189871930981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_21
+      rect:
+        serializedVersion: 2
+        x: 3266
+        y: 4580
+        width: 50
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707490620ee2a42b0800000000000000
+      internalID: -5599611646436096249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_22
+      rect:
+        serializedVersion: 2
+        x: 3350
+        y: 4360
+        width: 138
+        height: 294
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91833d76dea53cb40800000000000000
+      internalID: 5459307148998817817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_23
+      rect:
+        serializedVersion: 2
+        x: 3658
+        y: 4358
+        width: 138
+        height: 294
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703430dcc3a3f8940800000000000000
+      internalID: 5300519319250354951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_24
+      rect:
+        serializedVersion: 2
+        x: 3926
+        y: 4354
+        width: 270
+        height: 370
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652812e77000a86f0800000000000000
+      internalID: -681732361412312490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_25
+      rect:
+        serializedVersion: 2
+        x: 3180
+        y: 4536
+        width: 38
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0065a4dda35a16960800000000000000
+      internalID: 7593532118962689536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_26
+      rect:
+        serializedVersion: 2
+        x: 3270
+        y: 4546
+        width: 43
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a17e6c88f059ae0800000000000000
+      internalID: -1543310217177523690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_27
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 3678
+        width: 392
+        height: 854
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d444e3667a5e735d0800000000000000
+      internalID: -3082742912774159283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_28
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 3611
+        width: 1019
+        height: 927
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463c51acc35967cf0800000000000000
+      internalID: -254852240578854044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_29
+      rect:
+        serializedVersion: 2
+        x: 3153
+        y: 4434
+        width: 64
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55409dfaa10275160800000000000000
+      internalID: 7014110243644310613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_30
+      rect:
+        serializedVersion: 2
+        x: 3270
+        y: 4503
+        width: 50
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f6b78fb7cd8a240800000000000000
+      internalID: 4803331427598561178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_31
+      rect:
+        serializedVersion: 2
+        x: 3258
+        y: 4443
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b9d3b836cf0b8e40800000000000000
+      internalID: 5659634700750412211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_32
+      rect:
+        serializedVersion: 2
+        x: 3285
+        y: 4425
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a751237a1c07ce6e0800000000000000
+      internalID: -1806945373446335110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_33
+      rect:
+        serializedVersion: 2
+        x: 3237
+        y: 4416
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2127b9ecea14d9480800000000000000
+      internalID: -8890877870313082350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_34
+      rect:
+        serializedVersion: 2
+        x: 3271
+        y: 4389
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de943ef1f9cf86490800000000000000
+      internalID: -7752668998153319955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_35
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 3742
+        width: 122
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2915013349e90ca00800000000000000
+      internalID: 774793495256781202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_36
+      rect:
+        serializedVersion: 2
+        x: 4280
+        y: 3038
+        width: 1393
+        height: 920
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 656d8fe838977c140800000000000000
+      internalID: 4739890738777085526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_37
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 2692
+        width: 789
+        height: 676
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d538cc952da6f50800000000000000
+      internalID: 6875539064259566908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_38
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 2628
+        width: 789
+        height: 676
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 254851279501e8fc0800000000000000
+      internalID: -3490834684813409198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_39
+      rect:
+        serializedVersion: 2
+        x: 4441
+        y: 3030
+        width: 1106
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac09abc8a4a3cf00800000000000000
+      internalID: 1135932575905811630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_40
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 681
+        width: 559
+        height: 1222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531df379fc7220520800000000000000
+      internalID: 2666737701906010421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_41
+      rect:
+        serializedVersion: 2
+        x: 2210
+        y: 653
+        width: 560
+        height: 508
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ff409646eeb4380800000000000000
+      internalID: -8985826516461617400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_42
+      rect:
+        serializedVersion: 2
+        x: 4190
+        y: 1080
+        width: 1198
+        height: 1243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a333859ab93e3330800000000000000
+      internalID: 3692452218025489319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zaphire First Surge Intro stage sprite sheet 3_43
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 101
+        width: 5612
+        height: 367
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909996508100bbed0800000000000000
+      internalID: -2397322273474635511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Zaphire First Surge Intro stage sprite sheet 3_0: 1227020080952399663
+      Zaphire First Surge Intro stage sprite sheet 3_1: -3338730347728325918
+      Zaphire First Surge Intro stage sprite sheet 3_10: -277197762781322357
+      Zaphire First Surge Intro stage sprite sheet 3_11: 4934706308908366304
+      Zaphire First Surge Intro stage sprite sheet 3_12: -8049240527660979979
+      Zaphire First Surge Intro stage sprite sheet 3_13: -5058629228415291720
+      Zaphire First Surge Intro stage sprite sheet 3_14: -449057712598269034
+      Zaphire First Surge Intro stage sprite sheet 3_15: -2163244517281551917
+      Zaphire First Surge Intro stage sprite sheet 3_16: -174442843850790850
+      Zaphire First Surge Intro stage sprite sheet 3_17: -7887269199541846834
+      Zaphire First Surge Intro stage sprite sheet 3_18: 801367960293722976
+      Zaphire First Surge Intro stage sprite sheet 3_19: 874289073421710640
+      Zaphire First Surge Intro stage sprite sheet 3_2: 1922900461520128577
+      Zaphire First Surge Intro stage sprite sheet 3_20: 4040232189871930981
+      Zaphire First Surge Intro stage sprite sheet 3_21: -5599611646436096249
+      Zaphire First Surge Intro stage sprite sheet 3_22: 5459307148998817817
+      Zaphire First Surge Intro stage sprite sheet 3_23: 5300519319250354951
+      Zaphire First Surge Intro stage sprite sheet 3_24: -681732361412312490
+      Zaphire First Surge Intro stage sprite sheet 3_25: 7593532118962689536
+      Zaphire First Surge Intro stage sprite sheet 3_26: -1543310217177523690
+      Zaphire First Surge Intro stage sprite sheet 3_27: -3082742912774159283
+      Zaphire First Surge Intro stage sprite sheet 3_28: -254852240578854044
+      Zaphire First Surge Intro stage sprite sheet 3_29: 7014110243644310613
+      Zaphire First Surge Intro stage sprite sheet 3_3: 6372648185370026553
+      Zaphire First Surge Intro stage sprite sheet 3_30: 4803331427598561178
+      Zaphire First Surge Intro stage sprite sheet 3_31: 5659634700750412211
+      Zaphire First Surge Intro stage sprite sheet 3_32: -1806945373446335110
+      Zaphire First Surge Intro stage sprite sheet 3_33: -8890877870313082350
+      Zaphire First Surge Intro stage sprite sheet 3_34: -7752668998153319955
+      Zaphire First Surge Intro stage sprite sheet 3_35: 774793495256781202
+      Zaphire First Surge Intro stage sprite sheet 3_36: 4739890738777085526
+      Zaphire First Surge Intro stage sprite sheet 3_37: 6875539064259566908
+      Zaphire First Surge Intro stage sprite sheet 3_38: -3490834684813409198
+      Zaphire First Surge Intro stage sprite sheet 3_39: 1135932575905811630
+      Zaphire First Surge Intro stage sprite sheet 3_4: -3312721187675786239
+      Zaphire First Surge Intro stage sprite sheet 3_40: 2666737701906010421
+      Zaphire First Surge Intro stage sprite sheet 3_41: -8985826516461617400
+      Zaphire First Surge Intro stage sprite sheet 3_42: 3692452218025489319
+      Zaphire First Surge Intro stage sprite sheet 3_43: -2397322273474635511
+      Zaphire First Surge Intro stage sprite sheet 3_5: 9188739309975358359
+      Zaphire First Surge Intro stage sprite sheet 3_6: -7590202014834147525
+      Zaphire First Surge Intro stage sprite sheet 3_7: 5910112352407147847
+      Zaphire First Surge Intro stage sprite sheet 3_8: 8431263090554004829
+      Zaphire First Surge Intro stage sprite sheet 3_9: -4650924845672619815
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

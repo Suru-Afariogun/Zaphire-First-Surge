@@ -42,6 +42,8 @@ PlayerSettings:
   m_SplashScreenLogos:
   - logo: {fileID: -6379315351295072264, guid: 5c9b2d10df9c3f84d8500449409f69d1, type: 3}
     duration: 2
+  - logo: {fileID: -1420375204014077319, guid: 903f9274236514047acca36db9a61d42, type: 3}
+    duration: 2
   m_VirtualRealitySplashScreen: {fileID: 0}
   m_HolographicTrackingLossScreen: {fileID: 0}
   defaultScreenWidth: 1920
@@ -301,7 +303,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 5c9b2d10df9c3f84d8500449409f69d1, type: 3}
+      m_Icon: {fileID: 2800000, guid: 903f9274236514047acca36db9a61d42, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0
@@ -564,7 +566,7 @@ PlayerSettings:
   ps4IncludedModules: []
   ps4attribVROutputEnabled: 0
   monoEnv: 
-  splashScreenBackgroundSourceLandscape: {fileID: 0}
+  splashScreenBackgroundSourceLandscape: {fileID: -4398467887481883381, guid: 4c6c99ef679e7984cbb4f65aa3fad220, type: 3}
   splashScreenBackgroundSourcePortrait: {fileID: 0}
   blurSplashScreenBackground: 1
   spritePackerPolicy: 

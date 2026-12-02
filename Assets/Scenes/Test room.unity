@@ -389,8 +389,7 @@ MonoBehaviour:
   smallShakeAmplitude: 0.1
   scaleViewportWithWindow: 0
   targetAspectRatio: 1.7777778
-  testRoomSceneName: Test room
-  backgroundBoundsSource: {fileID: 582530775}
+  backgroundBoundsObject: {fileID: 582530774}
   clampCameraViewToBackgroundBounds: 1
   edgeFreezeDistance: 2.5
   edgeResumeDistance: 5

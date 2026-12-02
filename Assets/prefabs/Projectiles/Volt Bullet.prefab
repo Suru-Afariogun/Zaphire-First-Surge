@@ -90,7 +90,7 @@ SpriteRenderer:
   m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.99, y: 0.9900796}
+  m_Size: {x: 1.63, y: 0.59014416}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -175,17 +175,84 @@ MonoBehaviour:
   owner: {fileID: 0}
   knockbackForceOnPlayer: 5
   knockbackForceOnEnemy: 6
+  travelType: 0
+  useAllBounceForms: 1
+  defaultBouncePattern: 2
   speed: 40
   moveDirection: {x: 1, y: 0}
   maxLifetime: 0
   maxDistance: 25
+  lowForwardBounceHeight: 1
+  highForwardBounceHeight: 2
+  forwardBounceWavelength: 1.25
+  maxRicochetReversals: 12
+  lowForwardWave:
+    horizontalSpeed: 0
+    waveLifetime: 0
+    wavelength: 0
+  highForwardWave:
+    horizontalSpeed: 0
+    waveLifetime: 0
+    wavelength: 0
+  ricochetWave:
+    horizontalSpeed: 0
+    waveLifetime: 0
+    wavelength: 0
+  groundBounceGravity: 45
+  groundBounceLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundBounceHalvingApexCount: 2
+  lowForwardGroundBounce:
+    maxBounces: 12
+    settledBounceHeight: 0
+    horizontalSpeed: 0
+  highForwardGroundBounce:
+    maxBounces: 12
+    settledBounceHeight: 0
+    horizontalSpeed: 0
+  ricochetGroundBounce:
+    maxBounces: 12
+    settledBounceHeight: 0
+    horizontalSpeed: 0
+  boulderGravity: 50
+  boulderGroundLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  boulderHorizontalSpeed: 2
+  boulderBounceHeight: 2.5
+  boulderCameraShakeAmplitude: 0.12
+  boulderCameraShakeDuration: 0.2
+  boulderCullingViewportMargin: 0.12
+  boulderContactDamage: 0
+  boulderCullingCamera: {fileID: 0}
+  fallingBombGravity: 50
+  fallingBombGroundLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  fallingBombDriftX: 0
+  fallingBombFusePreExplosion: 0.5
+  fallingBombExplosionRadius: 2
+  fallingBombExplosionDamage: 0
+  fallingBombHurtMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  fallingBombDealsExplosionDamage: 1
+  fallingBombGroundFuseTrigger: OnHit
   projectileTypeId: Player Bullet
   maxOnScreen: 4
+  syncSpriteSortingWithPlayer: 1
+  playerSortingReference: {fileID: 0}
+  playerSortingOrderOffset: 0
   animator: {fileID: 452510006390091892}
+  autoDriveAnimatorTriggers: 1
   triggerFiredProjectile: FiredProjectile
   triggerAirborneProjectile: AirborneProjectile
   triggerOnHit: OnHit
-  impactDestroyDelay: 0.15
+  impactDestroyDelay: 0.35
+  debugDrawTrajectory: 0
+  debugTrajectoryColor: {r: 0, g: 1, b: 1, a: 1}
+  debugLineDuration: 0.35
 --- !u!95 &452510006390091892
 Animator:
   serializedVersion: 7

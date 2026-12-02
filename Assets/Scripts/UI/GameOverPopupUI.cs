@@ -37,7 +37,6 @@ public class GameOverPopupUI : MonoBehaviour
     [Tooltip("Name of the Boss Select scene.")]
     public string bossSelectSceneName = "Boss Select Screen";
 
-    private bool _subscribed;
     private PlayerSpawner _spawner;
     private BubbleBlumBoss _boss;
     private CanvasGroup _canvasGroupForHide;
@@ -64,6 +63,8 @@ public class GameOverPopupUI : MonoBehaviour
         _spawner = Object.FindFirstObjectByType<PlayerSpawner>();
         _boss = Object.FindFirstObjectByType<BubbleBlumBoss>();
 
+        PlayerHealth.OnAnyPlayerDeath += OnAnyPlayerDeath;
+
         // Wire buttons
         if (continueButton != null)
             continueButton.onClick.AddListener(OnContinueClicked);
@@ -71,26 +72,19 @@ public class GameOverPopupUI : MonoBehaviour
             returnToBossSelectButton.onClick.AddListener(OnReturnToBossSelectClicked);
     }
 
-    void Update()
-    {
-        if (_subscribed) return;
-        if (PlayerHealth.Instance == null) return;
-
-        PlayerHealth.Instance.OnDeath += OnPlayerDeath;
-        _subscribed = true;
-    }
-
     void OnDestroy()
     {
-        if (PlayerHealth.Instance != null)
-            PlayerHealth.Instance.OnDeath -= OnPlayerDeath;
+        PlayerHealth.OnAnyPlayerDeath -= OnAnyPlayerDeath;
     }
 
-    void OnPlayerDeath()
+    PlayerHealth _lastDeadPlayer;
+
+    void OnAnyPlayerDeath(PlayerHealth dead)
     {
-        // Hide or disable the player while they decide
-        if (PlayerHealth.Instance != null)
-            PlayerHealth.Instance.gameObject.SetActive(false);
+        if (dead == null) return;
+        _lastDeadPlayer = dead;
+
+        dead.gameObject.SetActive(false);
 
         // Pause the game while the popup is active
         Time.timeScale = 0f;
@@ -184,13 +178,16 @@ public class GameOverPopupUI : MonoBehaviour
         else if (PlayerHealth.Instance != null)
             spawnPos = PlayerHealth.Instance.transform.position; // fallback
 
-        if (PlayerHealth.Instance != null)
+        PlayerHealth revive = _lastDeadPlayer != null ? _lastDeadPlayer : PlayerHealth.Instance;
+        if (revive != null)
         {
-            var playerGO = PlayerHealth.Instance.gameObject;
+            var playerGO = revive.gameObject;
             playerGO.transform.position = spawnPos;
-            PlayerHealth.Instance.RestoreFullHealth();
+            revive.RestoreFullHealth();
             playerGO.SetActive(true);
         }
+
+        _lastDeadPlayer = null;
     }
 
     void OnReturnToBossSelectClicked()

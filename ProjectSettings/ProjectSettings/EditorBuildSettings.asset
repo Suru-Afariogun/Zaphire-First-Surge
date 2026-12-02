@@ -32,6 +32,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Thank you for playing screen.unity
     guid: 0f5bc08f70a65ff4b97598a71cfb42ca
+  - enabled: 1
+    path: Assets/Scenes/HQ lobby.unity
+    guid: 2d2e8c035fdcb2845b82452707ee4f54
+  - enabled: 1
+    path: Assets/Scenes/Intro Stage.unity
+    guid: d606b56669a64904e8aebb7c533a31fa
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -10,6 +10,9 @@ public class PlayerHealth : MonoBehaviour
 {
     public static PlayerHealth Instance;
 
+    /// <summary>Fired when any local player dies (co-op). Argument is the health instance that reached 0 HP.</summary>
+    public static event System.Action<PlayerHealth> OnAnyPlayerDeath;
+
     [Header("Health Settings")]
     [Tooltip("Total health. Life bar shows 10 'bars'; each bar = maxHealth/10.")]
     public int maxHealth = 100;
@@ -53,13 +56,42 @@ public class PlayerHealth : MonoBehaviour
 
     private Coroutine _flickerCoroutine;
     private SpriteRenderer _flickerGlowRenderer;
+    BasePlayerController _playerController;
+
+    void LateUpdate()
+    {
+        SyncFlickerGlowSortingWithPlayerSprite();
+    }
+
+    int GetFlickerGlowSortingOrderOffset()
+    {
+        if (_playerController != null)
+            return _playerController.visualSorting.flickerGlowSortingOrderOffset;
+        return -1;
+    }
+
+    /// <summary>
+    /// Keeps flicker glow on the player's sorting layer and at the configured order offset every frame,
+    /// so animator or scene layer changes do not leave the glow on a stale layer/order.
+    /// </summary>
+    void SyncFlickerGlowSortingWithPlayerSprite()
+    {
+        if (_flickerGlowRenderer == null || !_flickerGlowRenderer.enabled) return;
+        if (spriteRenderer == null) return;
+
+        _flickerGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+        _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder + GetFlickerGlowSortingOrderOffset();
+    }
 
     private void Awake()
     {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+        _playerController = GetComponentInParent<BasePlayerController>();
+        int slot = _playerController != null ? _playerController.LocalPlayerSlot : 0;
+        if (slot == 0)
+        {
+            if (Instance == null)
+                Instance = this;
+        }
     }
 
     private void Start()
@@ -183,7 +215,8 @@ public class PlayerHealth : MonoBehaviour
         _flickerGlowRenderer.flipX = spriteRenderer.flipX;
         _flickerGlowRenderer.flipY = spriteRenderer.flipY;
         _flickerGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
-        _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
+        // Keep flicker glow on the same sorting layer as player; offset is tunable in inspector.
+        _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder + GetFlickerGlowSortingOrderOffset();
         _flickerGlowRenderer.transform.localPosition = Vector3.zero;
         _flickerGlowRenderer.transform.localScale = Vector3.one * Mathf.Max(1f, flickerGlowScale);
         
@@ -227,7 +260,7 @@ public class PlayerHealth : MonoBehaviour
         {
             _flickerGlowRenderer.sharedMaterial = spriteRenderer.sharedMaterial;
             _flickerGlowRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
-            _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
+            _flickerGlowRenderer.sortingOrder = spriteRenderer.sortingOrder + GetFlickerGlowSortingOrderOffset();
         }
         _flickerGlowRenderer.enabled = false;
     }
@@ -270,6 +303,7 @@ public class PlayerHealth : MonoBehaviour
             GameManager.Instance.currentLives--;
         Debug.Log("Player died!");
         OnDeath?.Invoke();
+        OnAnyPlayerDeath?.Invoke(this);
     }
 
     /// <summary>
